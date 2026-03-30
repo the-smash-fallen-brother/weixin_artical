@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>使用教程 - 公众号智作</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #2563eb;
+        --primary-dark: #1d4ed8;
+        --gray-50: #f9fafb;
+        --gray-100: #f3f4f6;
+        --gray-200: #e5e7eb;
+        --gray-300: #d1d5db;
+        --gray-500: #6b7280;
+        --gray-600: #4b5563;
+        --gray-700: #374151;
+        --gray-800: #1f2937;
+        --gray-900: #111827;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", "Noto Sans SC", system-ui, sans-serif;
+        background: var(--gray-50);
+        color: var(--gray-800);
+        line-height: 1.6;
+      }
+
+      /* 导航栏 */
+      .navbar {
+        background: white;
+        border-bottom: 1px solid var(--gray-200);
+        padding: 0 24px;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .navbar-inner {
+        max-width: 1000px;
+        margin: 0 auto;
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--gray-900);
+        text-decoration: none;
+      }
+
+      .logo-icon {
+        width: 42px;
+        height: 42px;
+        background: linear-gradient(135deg, #1a1a2e, #16213e);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: -1px;
+      }
+
+      .logo-sub {
+        font-size: 10px;
+        color: var(--gray-500);
+        font-weight: 400;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+
+      .back-btn {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 16px;
+        background: var(--gray-100);
+        border-radius: 8px;
+        color: var(--gray-600);
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        transition: all 0.2s;
+      }
+
+      .back-btn:hover {
+        background: var(--gray-200);
+        color: var(--gray-900);
+      }
+
+      /* 主内容 */
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 48px 24px;
+      }
+
+      .page-header {
+        text-align: center;
+        margin-bottom: 48px;
+      }
+
+      .page-header h1 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--gray-900);
+        margin-bottom: 12px;
+      }
+
+      .page-header p {
+        font-size: 1.1rem;
+        color: var(--gray-500);
+      }
+
+      /* 目录 */
+      .toc {
+        background: white;
+        border-radius: 16px;
+        padding: 24px;
+        margin-bottom: 32px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      }
+
+      .toc h2 {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--gray-900);
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .toc-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 12px;
+      }
+
+      .toc-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        background: var(--gray-50);
+        border-radius: 8px;
+        text-decoration: none;
+        color: var(--gray-700);
+        font-size: 14px;
+        transition: all 0.2s;
+      }
+
+      .toc-item:hover {
+        background: var(--primary);
+        color: white;
+      }
+
+      .toc-num {
+        width: 24px;
+        height: 24px;
+        background: var(--gray-200);
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .toc-item:hover .toc-num {
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      /* 章节 */
+      .section {
+        background: white;
+        border-radius: 16px;
+        padding: 32px;
+        margin-bottom: 24px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      }
+
+      .section h2 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--gray-900);
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+        border-bottom: 2px solid var(--gray-100);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .section h2 .material-icons {
+        color: var(--primary);
+      }
+
+      .section h3 {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--gray-800);
+        margin: 24px 0 12px;
+      }
+
+      .section p {
+        color: var(--gray-600);
+        margin-bottom: 16px;
+        font-size: 15px;
+      }
+
+      /* 步骤 */
+      .steps {
+        counter-reset: step;
+      }
+
+      .step {
+        position: relative;
+        padding-left: 48px;
+        margin-bottom: 24px;
+      }
+
+      .step::before {
+        counter-increment: step;
+        content: counter(step);
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 32px;
+        height: 32px;
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-dark)
+        );
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .step h4 {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--gray-800);
+        margin-bottom: 8px;
+      }
+
+      .step p {
+        font-size: 14px;
+        margin: 0;
+      }
+
+      /* 代码块 */
+      .code-block {
+        background: #1f2937;
+        color: #e5e7eb;
+        padding: 16px 20px;
+        border-radius: 10px;
+        font-family: "Consolas", "Monaco", monospace;
+        font-size: 13px;
+        margin: 12px 0;
+        overflow-x: auto;
+      }
+
+      .code-block .comment {
+        color: #6b7280;
+      }
+      .code-block .cmd {
+        color: #60a5fa;
+      }
+      .code-block .string {
+        color: #34d399;
+      }
+
+      /* 提示框 */
+      .tip {
+        display: flex;
+        gap: 12px;
+        padding: 16px;
+        background: #eff6ff;
+        border-left: 4px solid var(--primary);
+        border-radius: 0 10px 10px 0;
+        margin: 16px 0;
+      }
+
+      .tip.warning {
+        background: #fef3c7;
+        border-color: #f59e0b;
+      }
+
+      .tip.danger {
+        background: #fef2f2;
+        border-color: #ef4444;
+      }
+
+      .tip-icon {
+        color: var(--primary);
+        font-size: 20px;
+      }
+
+      .tip.warning .tip-icon {
+        color: #f59e0b;
+      }
+      .tip.danger .tip-icon {
+        color: #ef4444;
+      }
+
+      .tip p {
+        margin: 0;
+        font-size: 14px;
+      }
+
+      /* 图片占位 */
+      .img-placeholder {
+        background: linear-gradient(135deg, var(--gray-100), var(--gray-200));
+        border-radius: 12px;
+        padding: 48px;
+        text-align: center;
+        color: var(--gray-500);
+        font-size: 14px;
+        margin: 16px 0;
+      }
+
+      /* Footer */
+      footer {
+        background: white;
+        border-top: 1px solid var(--gray-200);
+        padding: 32px 24px;
+        text-align: center;
+        color: var(--gray-500);
+        font-size: 14px;
+      }
+
+      footer a {
+        color: var(--primary);
+        text-decoration: none;
+      }
+
+      footer a:hover {
+        text-decoration: underline;
+      }
+
+      @media (max-width: 768px) {
+        .page-header h1 {
+          font-size: 2rem;
+        }
+        .section {
+          padding: 24px;
+        }
+        .toc-list {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+      <div class="navbar-inner">
+        <a href="/" class="logo">
+          <div class="logo-icon">YLR</div>
+          <div>
+            <div>公众号智作</div>
+            <div class="logo-sub">AI Content Studio</div>
+          </div>
+        </a>
+        <a href="/" class="back-btn">
+          <span class="material-icons" style="font-size: 16px">arrow_back</span>
+          返回首页
+        </a>
+      </div>
+    </nav>
+
+    <div class="container">
+      <div class="page-header">
+        <h1>使用教程</h1>
+        <p>快速上手 AI 公众号文章创作</p>
+      </div>
+
+      <!-- 目录 -->
+      <div class="toc" id="toc">
+        <h2><span class="material-icons">list</span> 目录</h2>
+        <div class="toc-list">
+          <a href="#register" class="toc-item"
+            ><span class="toc-num">1</span>注册账号</a
+          >
+          <a href="#wechat" class="toc-item"
+            ><span class="toc-num">2</span>微信公众号配置</a
+          >
+          <a href="#create" class="toc-item"
+            ><span class="toc-num">3</span>创建文章</a
+          >
+          <a href="#publish" class="toc-item"
+            ><span class="toc-num">4</span>发布草稿</a
+          >
+        </div>
+      </div>
+
+      <!-- 1. 注册账号 -->
+      <section class="section" id="register">
+        <h2><span class="material-icons">person_add</span> 1. 注册账号</h2>
+
+        <div class="steps">
+          <div class="step">
+            <h4>访问注册页面</h4>
+            <p>点击首页的「注册」按钮，进入注册页面。</p>
+          </div>
+          <div class="step">
+            <h4>填写邮箱和密码</h4>
+            <p>使用 QQ 邮箱注册，设置密码（至少6位）。</p>
+          </div>
+          <div class="step">
+            <h4>获取验证码</h4>
+            <p>点击「获取验证码」，验证码将发送到您的 QQ 邮箱。</p>
+          </div>
+          <div class="step">
+            <h4>完成注册</h4>
+            <p>输入6位验证码，点击注册即可完成账号创建。</p>
+          </div>
+        </div>
+
+        <div class="tip">
+          <span class="material-icons tip-icon">lightbulb</span>
+          <p>
+            注册时可选择填写微信公众号的 AppID 和
+            AppSecret，填写后首页将自动填充，无需重复输入。
+          </p>
+        </div>
+      </section>
+
+      <!-- 2. 微信公众号配置 -->
+      <section class="section" id="wechat">
+        <h2><span class="material-icons">wechat</span> 2. 微信公众号配置</h2>
+
+        <h3>获取 AppID 和 AppSecret</h3>
+        <div class="steps">
+          <div class="step">
+            <h4>登录微信公众平台</h4>
+            <p>
+              访问
+              <a href="https://mp.weixin.qq.com" target="_blank"
+                >mp.weixin.qq.com</a
+              >，使用公众号管理员账号登录。
+            </p>
+          </div>
+          <div class="step">
+            <h4>进入设置中心</h4>
+            <p>点击左侧菜单「设置与开发」→「基本配置」。</p>
+          </div>
+          <div class="step">
+            <h4>复制凭证</h4>
+            <p>
+              在「开发者ID」中找到 AppID（以 wx 开头），点击重置获取 AppSecret。
+            </p>
+          </div>
+        </div>
+
+        <div class="tip warning">
+          <span class="material-icons tip-icon">warning</span>
+          <p>
+            AppSecret
+            是非常重要的凭证，请勿泄露给他人。如果不慎泄露，请立即在公众平台重置。
+          </p>
+        </div>
+      </section>
+
+      <!-- 3. 创建文章 -->
+      <section class="section" id="create">
+        <h2><span class="material-icons">edit</span> 3. 创建文章</h2>
+
+        <div class="steps">
+          <div class="step">
+            <h4>登录账号</h4>
+            <p>使用注册的 QQ 邮箱和密码登录。</p>
+          </div>
+          <div class="step">
+            <h4>填写文章主题</h4>
+            <p>
+              在首页输入框中填写想要创作的文章主题，例如：「2026年AI发展趋势分析」。
+            </p>
+          </div>
+          <div class="step">
+            <h4>确认微信配置</h4>
+            <p>
+              如果注册时已填写 AppID 和
+              AppSecret，将自动填充。也可手动输入或修改。
+            </p>
+          </div>
+          <div class="step">
+            <h4>生成文章</h4>
+            <p>
+              点击「开始生成文章」，AI
+              将自动生成封面图、文章内容和配图。预计耗时 40~90 秒。
+            </p>
+          </div>
+        </div>
+
+        <div class="tip">
+          <span class="material-icons tip-icon">lightbulb</span>
+          <p>
+            文章主题越具体详细，生成的效果越好。建议包含关键词、行业或领域信息。
+          </p>
+        </div>
+      </section>
+
+      <!-- 4. 发布草稿 -->
+      <section class="section" id="publish">
+        <h2>
+          <span class="material-icons">cloud_upload</span> 4. 发布到公众号
+        </h2>
+
+        <h3>手机预览</h3>
+        <p>
+          文章生成后，点击「手机预览」按钮，可在模拟器中查看文章在手机端的显示效果。
+        </p>
+
+        <h3>复制 HTML</h3>
+        <p>
+          点击「复制 HTML」按钮，将完整 HTML
+          代码复制到剪贴板，可粘贴到公众号后台编辑器中。
+        </p>
+
+        <h3>直接发布草稿</h3>
+        <p>我们的系统会自动将封面图上传到微信素材库，并创建草稿。</p>
+
+        <div class="steps">
+          <div class="step">
+            <h4>登录公众号后台</h4>
+            <p>
+              访问
+              <a href="https://mp.weixin.qq.com" target="_blank"
+                >mp.weixin.qq.com</a
+              >。
+            </p>
+          </div>
+          <div class="step">
+            <h4>查看草稿箱</h4>
+            <p>点击「内容与互动」→「草稿箱」，可以看到自动创建的草稿。</p>
+          </div>
+          <div class="step">
+            <h4>编辑发布</h4>
+            <p>点击草稿进行编辑，确认无误后点击「发表」即可发布。</p>
+          </div>
+        </div>
+
+        <div class="tip warning">
+          <span class="material-icons tip-icon">warning</span>
+          <p>
+            草稿中的图片已上传到微信素材库，但内容仍需在后台检查排版是否正确。
+          </p>
+        </div>
+      </section>
+
+      <!-- 常见问题 -->
+      <section class="section">
+        <h2><span class="material-icons">help</span> 常见问题</h2>
+
+        <h3>Q: 生成文章需要多长时间？</h3>
+        <p>通常 40~90 秒，包含 AI 生成正文、配图和上传微信素材。</p>
+
+        <h3>Q: 图片上传失败？</h3>
+        <p>
+          检查 AppID 和 AppSecret 是否正确，以及微信公众号是否有对应的接口权限。
+        </p>
+
+        <h3>Q: 如何联系技术支持？</h3>
+        <p>
+          发送邮件至 <a href="mailto:2974788441@qq.com">2974788441@qq.com</a>
+        </p>
+      </section>
+    </div>
+
+    <footer>
+      <p>© 2026 公众号智作 · <a href="/">返回首页</a></p>
+    </footer>
+
+    <script>
+      // 平滑滚动
+      document.querySelectorAll(".toc-item").forEach((link) => {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          const target = document.querySelector(link.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

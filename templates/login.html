@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>登录 - 公众号智作</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #2563eb;
+        --primary-dark: #1d4ed8;
+        --gray-50: #f9fafb;
+        --gray-100: #f3f4f6;
+        --gray-200: #e5e7eb;
+        --gray-500: #6b7280;
+        --gray-600: #4b5563;
+        --gray-700: #374151;
+        --gray-800: #1f2937;
+        --gray-900: #111827;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", "Noto Sans SC", system-ui, sans-serif;
+        background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+
+      .login-container {
+        width: 100%;
+        max-width: 420px;
+      }
+
+      /* Logo区域 */
+      .logo-area {
+        text-align: center;
+        margin-bottom: 32px;
+      }
+
+      .logo-card {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        color: white;
+        font-size: 24px;
+        font-weight: 700;
+      }
+
+      .logo-icon {
+        width: 48px;
+        height: 48px;
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-dark)
+        );
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: #9ca3af;
+        text-decoration: none;
+        font-size: 14px;
+        margin-top: 20px;
+        transition: color 0.2s;
+      }
+
+      .back-link:hover {
+        color: white;
+      }
+
+      /* 登录卡片 */
+      .login-card {
+        background: white;
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      }
+
+      .login-card h1 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--gray-900);
+        margin-bottom: 8px;
+      }
+
+      .login-card .subtitle {
+        color: var(--gray-500);
+        font-size: 14px;
+        margin-bottom: 32px;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-label {
+        display: block;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--gray-700);
+        margin-bottom: 8px;
+      }
+
+      .input-wrapper {
+        position: relative;
+      }
+
+      .input-icon {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--gray-400);
+        font-size: 20px;
+      }
+
+      .form-input {
+        width: 100%;
+        padding: 14px 14px 14px 46px;
+        border: 2px solid var(--gray-200);
+        border-radius: 12px;
+        font-size: 15px;
+        font-family: inherit;
+        transition: all 0.2s;
+      }
+
+      .form-input:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+      }
+
+      .submit-btn {
+        width: 100%;
+        padding: 16px;
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-dark)
+        );
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 8px;
+      }
+
+      .submit-btn:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+      }
+
+      .submit-btn:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+      }
+
+      .error-msg {
+        display: none;
+        padding: 12px 16px;
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        border-radius: 10px;
+        color: #dc2626;
+        font-size: 14px;
+        margin-bottom: 20px;
+      }
+
+      .divider {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin: 28px 0;
+        color: var(--gray-400);
+        font-size: 13px;
+      }
+
+      .divider::before,
+      .divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--gray-200);
+      }
+
+      .links {
+        text-align: center;
+        color: var(--gray-500);
+        font-size: 14px;
+      }
+
+      .links a {
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      .links a:hover {
+        text-decoration: underline;
+      }
+
+      @media (max-width: 480px) {
+        .login-card {
+          padding: 28px 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="login-container">
+      <div class="logo-area">
+        <a href="/" class="logo-card">
+          <div class="logo-icon">
+            <span class="material-icons">auto_awesome</span>
+          </div>
+          公众号智作
+        </a>
+        <a href="/" class="back-link">
+          <span class="material-icons" style="font-size: 16px">arrow_back</span>
+          返回首页
+        </a>
+      </div>
+
+      <div class="login-card">
+        <h1>欢迎回来</h1>
+        <p class="subtitle">登录您的账号继续创作</p>
+
+        <div id="errorMsg" class="error-msg"></div>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label class="form-label">QQ邮箱</label>
+            <div class="input-wrapper">
+              <span class="material-icons input-icon">mail</span>
+              <input
+                type="email"
+                id="email"
+                class="form-input"
+                placeholder="123456@qq.com"
+                required
+                autocomplete="email"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">密码</label>
+            <div class="input-wrapper">
+              <span class="material-icons input-icon">lock</span>
+              <input
+                type="password"
+                id="password"
+                class="form-input"
+                placeholder="请输入密码"
+                required
+                autocomplete="current-password"
+              />
+            </div>
+          </div>
+
+          <button type="submit" id="submitBtn" class="submit-btn">
+            <span class="material-icons">login</span>
+            登录
+          </button>
+        </form>
+
+        <div class="links">还没有账号？<a href="/register">立即注册</a></div>
+      </div>
+    </div>
+
+    <script>
+      const form = document.getElementById("loginForm");
+      const submitBtn = document.getElementById("submitBtn");
+      const errorMsg = document.getElementById("errorMsg");
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+
+        if (!email || !password) {
+          showError("请填写完整信息");
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.innerHTML =
+          '<span class="material-icons" style="font-size:18px">hourglass_empty</span>登录中...';
+        errorMsg.style.display = "none";
+
+        try {
+          const res = await fetch("/auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, password }),
+          });
+          const data = await res.json();
+
+          if (data.success) {
+            localStorage.setItem("user", JSON.stringify(data.user));
+            localStorage.setItem("isLoggedIn", "true");
+            window.location.href = "/";
+          } else {
+            showError(data.error || "登录失败");
+          }
+        } catch (err) {
+          showError("网络错误，请稍后重试");
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<span class="material-icons">login</span>登录';
+        }
+      });
+
+      function showError(msg) {
+        errorMsg.textContent = msg;
+        errorMsg.style.display = "block";
+      }
+    </script>
+  </body>
+</html>
