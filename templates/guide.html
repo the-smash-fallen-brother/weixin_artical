@@ -366,15 +366,131 @@
         text-decoration: underline;
       }
 
+      /* 导航操作区 */
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
       @media (max-width: 768px) {
         .page-header h1 {
-          font-size: 2rem;
+          font-size: 1.75rem;
+        }
+        .page-header p {
+          font-size: 0.95rem;
         }
         .section {
-          padding: 24px;
+          padding: 20px;
+          margin-bottom: 16px;
+        }
+        .section h2 {
+          font-size: 1.25rem;
+        }
+        .section h3 {
+          font-size: 1rem;
         }
         .toc-list {
           grid-template-columns: 1fr;
+        }
+        .container {
+          padding: 24px 16px;
+        }
+        .logo-sub {
+          display: none;
+        }
+        .logo-text div:first-child {
+          font-size: 16px;
+        }
+
+        /* 移动端导航 */
+        .navbar {
+          padding: 0 16px;
+        }
+        .navbar-inner {
+          height: auto;
+          padding: 12px 0;
+          gap: 12px;
+        }
+        .back-btn {
+          padding: 8px 12px;
+          font-size: 13px;
+        }
+        .back-btn .material-icons {
+          font-size: 14px;
+        }
+
+        /* 目录项移动端适配 */
+        .toc-item {
+          padding: 12px;
+        }
+        .toc-num {
+          width: 28px;
+          height: 28px;
+        }
+
+        /* 步骤移动端 */
+        .step {
+          padding-left: 40px;
+        }
+        .step::before {
+          width: 28px;
+          height: 28px;
+          font-size: 13px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .footer-grid {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+        .page-header h1 {
+          font-size: 1.5rem;
+        }
+        .section {
+          padding: 16px;
+        }
+        .step {
+          padding-left: 36px;
+          margin-bottom: 16px;
+        }
+        .step h4 {
+          font-size: 0.95rem;
+        }
+        .step p {
+          font-size: 13px;
+        }
+        .tip {
+          padding: 12px;
+        }
+        .tip p {
+          font-size: 13px;
+        }
+      }
+
+      /* 触摸优化 */
+      @media (hover: none) and (pointer: coarse) {
+        .back-btn:active {
+          opacity: 0.7;
+        }
+        .toc-item:active {
+          background: var(--primary);
+          color: white;
+        }
+        .section a:active {
+          opacity: 0.7;
+        }
+      }
+
+      /* 安全区域适配 */
+      @supports (padding-bottom: env(safe-area-inset-bottom)) {
+        .navbar {
+          padding-left: env(safe-area-inset-left);
+          padding-right: env(safe-area-inset-right);
+        }
+        footer {
+          padding-bottom: calc(24px + env(safe-area-inset-bottom));
         }
       }
     </style>
@@ -392,7 +508,7 @@
         </a>
         <a href="/" class="back-btn">
           <span class="material-icons" style="font-size: 16px">arrow_back</span>
-          返回首页
+          <span>返回首页</span>
         </a>
       </div>
     </nav>

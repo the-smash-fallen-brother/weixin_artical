@@ -263,13 +263,69 @@
 
       @media (max-width: 480px) {
         .register-card {
-          padding: 24px 20px;
+          padding: 20px 16px;
         }
         .code-row {
           flex-direction: column;
         }
         .code-row .code-btn {
           width: 100%;
+        }
+        .logo-icon {
+          width: 40px;
+          height: 40px;
+          font-size: 16px;
+        }
+        .logo-card {
+          font-size: 20px;
+        }
+        .register-card h1 {
+          font-size: 1.3rem;
+        }
+        .section-title {
+          font-size: 12px;
+          margin: 20px 0 12px;
+        }
+        .form-input {
+          padding: 12px 10px 12px 38px;
+          font-size: 16px;
+        }
+        .form-label {
+          font-size: 12px;
+        }
+        .submit-btn {
+          padding: 14px;
+          font-size: 15px;
+        }
+        .code-btn {
+          padding: 12px;
+        }
+        body {
+          padding: 16px;
+        }
+      }
+
+      /* 触摸优化 */
+      @media (hover: none) and (pointer: coarse) {
+        .back-link:active {
+          opacity: 0.7;
+        }
+        .submit-btn:active {
+          transform: scale(0.98);
+        }
+        .code-btn:active {
+          background: var(--gray-200);
+        }
+        .links a:active {
+          opacity: 0.7;
+        }
+      }
+
+      /* 安全区域适配 */
+      @supports (padding-bottom: env(safe-area-inset-bottom)) {
+        body {
+          padding: 16px;
+          padding-bottom: calc(24px + env(safe-area-inset-bottom));
         }
       }
     </style>
@@ -532,6 +588,7 @@
 
           if (data.success) {
             localStorage.setItem("user", JSON.stringify(data.user));
+            localStorage.setItem("token", data.token || "");
             localStorage.setItem("isLoggedIn", "true");
             window.location.href = "/";
           } else {

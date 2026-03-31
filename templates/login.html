@@ -2,7 +2,10 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
     <title>登录 - 公众号智作</title>
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
@@ -16,14 +19,26 @@
       :root {
         --primary: #2563eb;
         --primary-dark: #1d4ed8;
+        --primary-light: #3b82f6;
+        --success: #10b981;
         --gray-50: #f9fafb;
         --gray-100: #f3f4f6;
         --gray-200: #e5e7eb;
+        --gray-300: #d1d5db;
         --gray-500: #6b7280;
         --gray-600: #4b5563;
         --gray-700: #374151;
         --gray-800: #1f2937;
         --gray-900: #111827;
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+        --shadow:
+          0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        --shadow-lg:
+          0 10px 15px -3px rgba(0, 0, 0, 0.1),
+          0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        --shadow-xl:
+          0 20px 25px -5px rgba(0, 0, 0, 0.1),
+          0 10px 10px -5px rgba(0, 0, 0, 0.04);
       }
 
       * {
@@ -33,13 +48,18 @@
       }
 
       body {
-        font-family: "Inter", "Noto Sans SC", system-ui, sans-serif;
-        background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+        font-family:
+          "Inter",
+          "Noto Sans SC",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
         min-height: 100vh;
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 24px;
+        padding: 20px;
       }
 
       .login-container {
@@ -47,69 +67,56 @@
         max-width: 420px;
       }
 
-      /* Logo区域 */
-      .logo-area {
+      .login-card {
+        background: white;
+        border-radius: 24px;
+        padding: 40px;
+        box-shadow: var(--shadow-xl);
+      }
+
+      .login-header {
         text-align: center;
         margin-bottom: 32px;
       }
 
-      .logo-card {
-        display: inline-flex;
+      .logo {
+        display: flex;
         align-items: center;
+        justify-content: center;
         gap: 12px;
-        color: white;
-        font-size: 24px;
-        font-weight: 700;
+        margin-bottom: 24px;
+        text-decoration: none;
       }
 
       .logo-icon {
         width: 48px;
         height: 48px;
-        background: linear-gradient(
-          135deg,
-          var(--primary),
-          var(--primary-dark)
-        );
-        border-radius: 14px;
+        background: linear-gradient(135deg, #1a1a2e, #16213e);
+        border-radius: 12px;
         display: flex;
         align-items: center;
         justify-content: center;
-      }
-
-      .back-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        color: #9ca3af;
-        text-decoration: none;
-        font-size: 14px;
-        margin-top: 20px;
-        transition: color 0.2s;
-      }
-
-      .back-link:hover {
         color: white;
+        font-size: 20px;
+        font-weight: 700;
       }
 
-      /* 登录卡片 */
-      .login-card {
-        background: white;
-        border-radius: 20px;
-        padding: 40px;
-        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      .logo-text {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--gray-900);
       }
 
-      .login-card h1 {
-        font-size: 1.5rem;
-        font-weight: 600;
+      .login-header h1 {
+        font-size: 24px;
+        font-weight: 700;
         color: var(--gray-900);
         margin-bottom: 8px;
       }
 
-      .login-card .subtitle {
+      .login-header p {
         color: var(--gray-500);
         font-size: 14px;
-        margin-bottom: 32px;
       }
 
       .form-group {
@@ -124,33 +131,51 @@
         margin-bottom: 8px;
       }
 
-      .input-wrapper {
-        position: relative;
-      }
-
-      .input-icon {
-        position: absolute;
-        left: 14px;
-        top: 50%;
-        transform: translateY(-50%);
-        color: var(--gray-400);
-        font-size: 20px;
-      }
-
       .form-input {
         width: 100%;
-        padding: 14px 14px 14px 46px;
+        padding: 14px 16px;
         border: 2px solid var(--gray-200);
         border-radius: 12px;
         font-size: 15px;
-        font-family: inherit;
         transition: all 0.2s;
+        font-family: inherit;
       }
 
       .form-input:focus {
         outline: none;
         border-color: var(--primary);
         box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+      }
+
+      .form-options {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+      }
+
+      .remember-me {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        color: var(--gray-600);
+      }
+
+      .remember-me input {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+      }
+
+      .forgot-link {
+        font-size: 14px;
+        color: var(--primary);
+        text-decoration: none;
+      }
+
+      .forgot-link:hover {
+        text-decoration: underline;
       }
 
       .submit-btn {
@@ -172,37 +197,29 @@
         align-items: center;
         justify-content: center;
         gap: 8px;
-        margin-top: 8px;
       }
 
-      .submit-btn:hover:not(:disabled) {
+      .submit-btn:hover {
         transform: translateY(-2px);
-        box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .submit-btn:active {
+        transform: translateY(0);
       }
 
       .submit-btn:disabled {
         opacity: 0.7;
         cursor: not-allowed;
-      }
-
-      .error-msg {
-        display: none;
-        padding: 12px 16px;
-        background: #fef2f2;
-        border: 1px solid #fecaca;
-        border-radius: 10px;
-        color: #dc2626;
-        font-size: 14px;
-        margin-bottom: 20px;
+        transform: none;
       }
 
       .divider {
         display: flex;
         align-items: center;
-        gap: 16px;
-        margin: 28px 0;
+        margin: 24px 0;
         color: var(--gray-400);
-        font-size: 13px;
+        font-size: 14px;
       }
 
       .divider::before,
@@ -213,111 +230,221 @@
         background: var(--gray-200);
       }
 
-      .links {
-        text-align: center;
-        color: var(--gray-500);
-        font-size: 14px;
+      .divider span {
+        padding: 0 16px;
       }
 
-      .links a {
+      .register-link {
+        text-align: center;
+        margin-top: 24px;
+      }
+
+      .register-link p {
+        font-size: 14px;
+        color: var(--gray-500);
+      }
+
+      .register-link a {
         color: var(--primary);
         text-decoration: none;
         font-weight: 500;
       }
 
-      .links a:hover {
+      .register-link a:hover {
         text-decoration: underline;
       }
 
+      .back-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 24px;
+        color: var(--gray-500);
+        text-decoration: none;
+        font-size: 14px;
+      }
+
+      .back-link:hover {
+        color: var(--gray-700);
+      }
+
+      .error-msg {
+        background: #fee2e2;
+        color: #dc2626;
+        padding: 12px 16px;
+        border-radius: 10px;
+        font-size: 14px;
+        margin-bottom: 20px;
+        display: none;
+      }
+
+      .error-msg.show {
+        display: block;
+      }
+
+      /* Toast */
+      .toast {
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 12px 24px;
+        background: var(--gray-800);
+        color: white;
+        border-radius: 8px;
+        font-size: 14px;
+        z-index: 1000;
+        animation: slideDown 0.3s ease;
+      }
+
+      .toast.success {
+        background: var(--success);
+      }
+
+      @keyframes slideDown {
+        from {
+          opacity: 0;
+          transform: translateX(-50%) translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(-50%) translateY(0);
+        }
+      }
+
+      /* 移动端适配 */
       @media (max-width: 480px) {
+        body {
+          padding: 16px;
+          align-items: flex-start;
+          padding-top: 40px;
+        }
+
         .login-card {
-          padding: 28px 24px;
+          padding: 32px 24px;
+          border-radius: 20px;
+        }
+
+        .login-header h1 {
+          font-size: 22px;
+        }
+
+        .logo-icon {
+          width: 42px;
+          height: 42px;
+          font-size: 18px;
+        }
+
+        .logo-text {
+          font-size: 20px;
+        }
+
+        .form-options {
+          flex-direction: column;
+          gap: 12px;
+          align-items: flex-start;
         }
       }
     </style>
   </head>
   <body>
     <div class="login-container">
-      <div class="logo-area">
-        <a href="/" class="logo-card">
-          <div class="logo-icon">
-            <span class="material-icons">auto_awesome</span>
-          </div>
-          公众号智作
-        </a>
-        <a href="/" class="back-link">
-          <span class="material-icons" style="font-size: 16px">arrow_back</span>
-          返回首页
-        </a>
-      </div>
-
       <div class="login-card">
-        <h1>欢迎回来</h1>
-        <p class="subtitle">登录您的账号继续创作</p>
+        <div class="login-header">
+          <a href="/" class="logo">
+            <div class="logo-icon">YLR</div>
+            <div class="logo-text">公众号智作</div>
+          </a>
+          <h1>欢迎回来</h1>
+          <p>登录您的账号继续创作</p>
+        </div>
 
-        <div id="errorMsg" class="error-msg"></div>
+        <div class="error-msg" id="errorMsg"></div>
 
-        <form id="loginForm">
+        <form id="loginForm" onsubmit="handleLogin(event)">
           <div class="form-group">
-            <label class="form-label">QQ邮箱</label>
-            <div class="input-wrapper">
-              <span class="material-icons input-icon">mail</span>
-              <input
-                type="email"
-                id="email"
-                class="form-input"
-                placeholder="123456@qq.com"
-                required
-                autocomplete="email"
-              />
-            </div>
+            <label class="form-label" for="email">邮箱</label>
+            <input
+              type="email"
+              id="email"
+              class="form-input"
+              placeholder="请输入邮箱"
+              required
+              autocomplete="email"
+            />
           </div>
 
           <div class="form-group">
-            <label class="form-label">密码</label>
-            <div class="input-wrapper">
-              <span class="material-icons input-icon">lock</span>
-              <input
-                type="password"
-                id="password"
-                class="form-input"
-                placeholder="请输入密码"
-                required
-                autocomplete="current-password"
-              />
-            </div>
+            <label class="form-label" for="password">密码</label>
+            <input
+              type="password"
+              id="password"
+              class="form-input"
+              placeholder="请输入密码"
+              required
+              autocomplete="current-password"
+            />
           </div>
 
-          <button type="submit" id="submitBtn" class="submit-btn">
+          <div class="form-options">
+            <label class="remember-me">
+              <input type="checkbox" id="remember" checked />
+              <span>记住登录状态（7天）</span>
+            </label>
+          </div>
+
+          <button type="submit" class="submit-btn" id="submitBtn">
             <span class="material-icons">login</span>
-            登录
+            <span>登录</span>
           </button>
         </form>
 
-        <div class="links">还没有账号？<a href="/register">立即注册</a></div>
+        <div class="divider"><span>或</span></div>
+
+        <div class="register-link">
+          <p>还没有账号？<a href="/register">立即注册</a></p>
+        </div>
+
+        <a href="/" class="back-link">
+          <span class="material-icons">arrow_back</span>
+          <span>返回首页</span>
+        </a>
       </div>
     </div>
 
     <script>
-      const form = document.getElementById("loginForm");
-      const submitBtn = document.getElementById("submitBtn");
-      const errorMsg = document.getElementById("errorMsg");
+      // 检查是否已登录
+      const savedToken = localStorage.getItem("token");
+      const savedUser = localStorage.getItem("user");
+      if (savedToken && savedUser) {
+        location.href = "/workspace";
+      }
 
-      form.addEventListener("submit", async (e) => {
+      function showError(msg) {
+        const el = document.getElementById("errorMsg");
+        el.textContent = msg;
+        el.classList.add("show");
+        setTimeout(() => el.classList.remove("show"), 5000);
+      }
+
+      function showToast(msg, isSuccess = false) {
+        const toast = document.createElement("div");
+        toast.className = "toast" + (isSuccess ? " success" : "");
+        toast.textContent = msg;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 3000);
+      }
+
+      async function handleLogin(e) {
         e.preventDefault();
+        const btn = document.getElementById("submitBtn");
+        btn.disabled = true;
+        btn.innerHTML =
+          '<span class="material-icons">hourglass_empty</span><span>登录中...</span>';
 
         const email = document.getElementById("email").value.trim();
         const password = document.getElementById("password").value;
-
-        if (!email || !password) {
-          showError("请填写完整信息");
-          return;
-        }
-
-        submitBtn.disabled = true;
-        submitBtn.innerHTML =
-          '<span class="material-icons" style="font-size:18px">hourglass_empty</span>登录中...';
-        errorMsg.style.display = "none";
 
         try {
           const res = await fetch("/auth/login", {
@@ -325,26 +452,31 @@
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ email, password }),
           });
+
           const data = await res.json();
 
           if (data.success) {
+            // 保存登录信息（7天有效期）
+            localStorage.setItem("token", data.token);
             localStorage.setItem("user", JSON.stringify(data.user));
             localStorage.setItem("isLoggedIn", "true");
-            window.location.href = "/";
+
+            showToast("登录成功！", true);
+            setTimeout(() => {
+              location.href = "/workspace";
+            }, 500);
           } else {
-            showError(data.error || "登录失败");
+            showError(data.message || "登录失败，请检查邮箱和密码");
+            btn.disabled = false;
+            btn.innerHTML =
+              '<span class="material-icons">login</span><span>登录</span>';
           }
         } catch (err) {
           showError("网络错误，请稍后重试");
-        } finally {
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = '<span class="material-icons">login</span>登录';
+          btn.disabled = false;
+          btn.innerHTML =
+            '<span class="material-icons">login</span><span>登录</span>';
         }
-      });
-
-      function showError(msg) {
-        errorMsg.textContent = msg;
-        errorMsg.style.display = "block";
       }
     </script>
   </body>

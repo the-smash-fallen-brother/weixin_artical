@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>充值中心 - 公众号智作</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #2563eb;
+        --primary-dark: #1d4ed8;
+        --primary-light: #3b82f6;
+        --success: #10b981;
+        --warning: #f59e0b;
+        --gray-50: #f9fafb;
+        --gray-100: #f3f4f6;
+        --gray-200: #e5e7eb;
+        --gray-500: #6b7280;
+        --gray-600: #4b5563;
+        --gray-700: #374151;
+        --gray-800: #1f2937;
+        --gray-900: #111827;
+        --shadow:
+          0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        --shadow-lg:
+          0 10px 15px -3px rgba(0, 0, 0, 0.1),
+          0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        --shadow-xl:
+          0 20px 25px -5px rgba(0, 0, 0, 0.1),
+          0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", "Noto Sans SC", system-ui, sans-serif;
+        background: var(--gray-50);
+        color: var(--gray-800);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow-x: hidden;
+      }
+
+      /* 移动端底部导航（默认隐藏） */
+      .bottom-nav {
+        display: none;
+      }
+
+      /* 导航栏 */
+      .navbar {
+        background: white;
+        border-bottom: 1px solid var(--gray-200);
+        padding: 0 24px;
+      }
+      .navbar-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--gray-900);
+        text-decoration: none;
+      }
+      .logo-icon {
+        width: 42px;
+        height: 42px;
+        background: linear-gradient(135deg, #1a1a2e, #16213e);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 18px;
+        font-weight: 700;
+      }
+      .nav-links {
+        display: flex;
+        gap: 16px;
+      }
+      .nav-link {
+        padding: 8px 16px;
+        color: var(--gray-600);
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        border-radius: 8px;
+        transition: all 0.2s;
+      }
+      .nav-link:hover {
+        background: var(--gray-100);
+        color: var(--gray-900);
+      }
+      .nav-link.primary {
+        background: var(--primary);
+        color: white;
+      }
+      .nav-link.primary:hover {
+        background: var(--primary-dark);
+      }
+
+      /* 主内容 */
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 48px 24px;
+      }
+
+      /* 头部 */
+      .header {
+        text-align: center;
+        margin-bottom: 48px;
+      }
+      .header h1 {
+        font-size: 36px;
+        font-weight: 700;
+        color: var(--gray-900);
+        margin-bottom: 16px;
+      }
+      .header p {
+        font-size: 18px;
+        color: var(--gray-500);
+      }
+
+      /* 会员状态卡片 */
+      .membership-status {
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-dark)
+        );
+        border-radius: 20px;
+        padding: 32px;
+        color: white;
+        margin-bottom: 48px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .membership-info h3 {
+        font-size: 24px;
+        margin-bottom: 8px;
+      }
+      .membership-info p {
+        opacity: 0.9;
+        font-size: 14px;
+      }
+      .membership-stats {
+        display: flex;
+        gap: 32px;
+      }
+      .stat-item {
+        text-align: center;
+      }
+      .stat-value {
+        font-size: 32px;
+        font-weight: 700;
+      }
+      .stat-label {
+        font-size: 12px;
+        opacity: 0.8;
+      }
+
+      /* 套餐卡片 */
+      .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        margin-bottom: 48px;
+        max-width: 900px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      @media (max-width: 900px) {
+        .pricing-grid {
+          grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+          max-width: 100%;
+        }
+      }
+
+      .pricing-card {
+        background: white;
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: var(--shadow);
+        border: 2px solid var(--gray-200);
+        transition: all 0.3s;
+        position: relative;
+        overflow: hidden;
+      }
+      .pricing-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lg);
+        border-color: var(--primary-light);
+      }
+      .pricing-card.popular {
+        border-color: var(--primary);
+      }
+      .pricing-card.popular::before {
+        content: "推荐";
+        position: absolute;
+        top: 16px;
+        right: -32px;
+        background: var(--primary);
+        color: white;
+        padding: 4px 40px;
+        font-size: 12px;
+        transform: rotate(45deg);
+      }
+
+      .card-badge {
+        display: inline-block;
+        padding: 4px 12px;
+        background: #dbeafe;
+        color: var(--primary);
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        margin-bottom: 16px;
+      }
+
+      .card-name {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--gray-900);
+        margin-bottom: 8px;
+      }
+
+      .card-desc {
+        font-size: 14px;
+        color: var(--gray-500);
+        margin-bottom: 24px;
+      }
+
+      .card-price {
+        margin-bottom: 24px;
+      }
+      .price-value {
+        font-size: 40px;
+        font-weight: 700;
+        color: var(--gray-900);
+      }
+      .price-unit {
+        font-size: 14px;
+        color: var(--gray-500);
+      }
+
+      .card-features {
+        list-style: none;
+        margin-bottom: 24px;
+      }
+      .card-features li {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 0;
+        font-size: 14px;
+        color: var(--gray-600);
+      }
+      .card-features li .material-icons {
+        font-size: 18px;
+        color: var(--success);
+      }
+
+      .card-btn {
+        width: 100%;
+        padding: 14px 24px;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+      .btn-primary {
+        background: var(--primary);
+        color: white;
+        border: none;
+      }
+      .btn-primary:hover {
+        background: var(--primary-dark);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+      }
+      .btn-outline {
+        background: white;
+        color: var(--primary);
+        border: 2px solid var(--primary);
+      }
+      .btn-outline:hover {
+        background: #eff6ff;
+      }
+
+      /* 充值卡激活 */
+      .card-activate {
+        background: white;
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: var(--shadow);
+        max-width: 500px;
+        margin: 0 auto;
+      }
+      .card-activate h2 {
+        font-size: 24px;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 24px;
+        color: var(--gray-900);
+      }
+      .card-input-group {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+      .card-input {
+        flex: 1;
+        padding: 16px;
+        border: 2px solid var(--gray-200);
+        border-radius: 12px;
+        font-size: 16px;
+        font-family: monospace;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        transition: all 0.2s;
+      }
+      .card-input:focus {
+        outline: none;
+        border-color: var(--primary);
+      }
+      .activate-btn {
+        padding: 16px 32px;
+        background: var(--primary);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .activate-btn:hover {
+        background: var(--primary-dark);
+      }
+      .card-hint {
+        text-align: center;
+        font-size: 13px;
+        color: var(--gray-500);
+      }
+
+      /* 错误/成功提示 */
+      .alert {
+        padding: 16px 20px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        display: none;
+      }
+      .alert.error {
+        background: #fef2f2;
+        color: #dc2626;
+        border: 1px solid #fecaca;
+      }
+      .alert.success {
+        background: #ecfdf5;
+        color: #059669;
+        border: 1px solid #a7f3d0;
+      }
+
+      /* Toast */
+      .toast {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 12px 24px;
+        background: var(--gray-800);
+        color: white;
+        border-radius: 8px;
+        font-size: 14px;
+        z-index: 1000;
+        animation: slideUp 0.3s ease;
+      }
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateX(-50%) translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(-50%) translateY(0);
+        }
+      }
+
+      /* 响应式 */
+      @media (max-width: 768px) {
+        .container {
+          padding: 16px 12px 80px;
+        }
+
+        /* 导航栏改成底部固定一行 */
+        .navbar {
+          display: none;
+        }
+
+        .header h1 {
+          font-size: 24px;
+        }
+        .header p {
+          font-size: 14px;
+        }
+
+        .membership-status {
+          flex-direction: column;
+          text-align: center;
+          gap: 16px;
+          padding: 20px;
+        }
+        .membership-stats {
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 16px;
+        }
+        .stat-value {
+          font-size: 24px;
+        }
+
+        .pricing-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 16px;
+          max-width: 100%;
+        }
+
+        .pricing-card {
+          padding: 14px;
+        }
+        .card-badge {
+          font-size: 10px;
+          padding: 2px 8px;
+        }
+        .card-name {
+          font-size: 14px;
+        }
+        .card-desc {
+          font-size: 11px;
+          margin-bottom: 10px;
+        }
+        .price-value {
+          font-size: 22px;
+        }
+        .price-unit {
+          font-size: 11px;
+        }
+        .card-features li {
+          font-size: 11px;
+          padding: 4px 0;
+        }
+        .card-btn {
+          padding: 10px;
+          font-size: 12px;
+        }
+
+        .card-activate {
+          padding: 20px;
+        }
+        .card-input-group {
+          flex-direction: column;
+        }
+        .card-input {
+          font-size: 14px;
+        }
+        .activate-btn {
+          width: 100%;
+        }
+
+        /* 隐藏顶部导航 */
+        .navbar {
+          display: none;
+        }
+
+        /* 底部导航 */
+        .bottom-nav {
+          display: flex !important;
+          position: fixed;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          height: 60px;
+          background: white;
+          border-top: 1px solid var(--gray-200);
+          z-index: 100;
+          box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .bottom-nav a {
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 2px;
+          padding: 6px;
+          color: var(--gray-500);
+          text-decoration: none;
+          font-size: 11px;
+        }
+
+        .bottom-nav a .material-icons {
+          font-size: 22px;
+        }
+
+        .bottom-nav a.active {
+          color: var(--primary);
+        }
+
+        /* 内容底部留白 */
+        .container {
+          padding-bottom: 80px;
+        }
+      }
+
+      /* 更小屏幕适配 */
+      @media (max-width: 480px) {
+        .pricing-grid {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+      }
+
+      @supports (padding-bottom: env(safe-area-inset-bottom)) {
+        .navbar {
+          padding-left: env(safe-area-inset-left);
+          padding-right: env(safe-area-inset-right);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+      <div class="navbar-inner">
+        <a href="/" class="logo">
+          <div class="logo-icon">YLR</div>
+          <div>公众号智作</div>
+        </a>
+        <div class="nav-links">
+          <a href="/" class="nav-link">首页</a>
+          <a href="/workspace" class="nav-link">工作区</a>
+          <a href="/pricing" class="nav-link primary">充值</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- 主内容 -->
+    <div class="container">
+      <!-- 头部 -->
+      <div class="header">
+        <h1>充值中心</h1>
+        <p>解锁专属功能，享受更优质的服务</p>
+      </div>
+
+      <!-- 会员状态 -->
+      <div
+        class="membership-status"
+        id="membershipStatus"
+        style="display: none"
+      >
+        <div class="membership-info">
+          <h3 id="membershipTitle">尊贵会员</h3>
+          <p id="membershipExpire">有效期至：-</p>
+        </div>
+        <div class="membership-stats">
+          <div class="stat-item">
+            <div class="stat-value" id="creditsCount">0</div>
+            <div class="stat-label">剩余积分</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" id="totalCredits">0</div>
+            <div class="stat-label">累计积分</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 套餐列表 -->
+      <h2
+        style="
+          text-align: center;
+          margin-bottom: 24px;
+          font-size: 24px;
+          color: var(--gray-900);
+        "
+      >
+        选择套餐
+      </h2>
+      <div class="pricing-grid" id="pricingGrid">
+        <!-- 套餐卡片将通过 JS 动态生成 -->
+      </div>
+
+      <!-- 充值卡激活 -->
+      <div class="card-activate">
+        <h2>激活充值卡</h2>
+        <div class="alert" id="alertBox"></div>
+        <div class="card-input-group">
+          <input
+            type="text"
+            class="card-input"
+            id="cardCode"
+            placeholder="XXXX-XXXX-XXXX-XXXX"
+            maxlength="24"
+          />
+          <button class="activate-btn" onclick="activateCard()">激活</button>
+        </div>
+        <p class="card-hint">输入充值卡密码即可激活会员权限</p>
+      </div>
+    </div>
+
+    <script>
+      // 检查登录状态
+      async function checkLogin() {
+        const savedToken = localStorage.getItem("token");
+        if (!savedToken) {
+          alert("请先登录");
+          location.href = "/login";
+          return;
+        }
+
+        try {
+          const res = await fetch("/auth/membership", {
+            headers: { Authorization: "Bearer " + savedToken },
+          });
+          const data = await res.json();
+          if (data.success) {
+            updateMembershipStatus(data.membership);
+          }
+        } catch (e) {
+          console.error(e);
+        }
+
+        loadPackages();
+      }
+
+      // 更新会员状态显示
+      function updateMembershipStatus(membership) {
+        const statusEl = document.getElementById("membershipStatus");
+
+        if (membership && membership.is_vip_valid) {
+          statusEl.style.display = "flex";
+          document.getElementById("membershipTitle").textContent =
+            membership.card_type ? `尊贵${membership.card_type}` : "尊贵会员";
+          document.getElementById("membershipExpire").textContent =
+            `有效期至：${formatDate(membership.vip_expires_at)}`;
+          document.getElementById("creditsCount").textContent =
+            membership.credits || 0;
+          document.getElementById("totalCredits").textContent =
+            membership.total_credits || 0;
+        } else {
+          statusEl.style.display = "flex";
+          statusEl.style.background =
+            "linear-gradient(135deg, #6b7280, #4b5563)";
+          document.getElementById("membershipTitle").textContent = "普通用户";
+          document.getElementById("membershipExpire").textContent =
+            "充值解锁更多功能";
+          document.getElementById("creditsCount").textContent = "0";
+          document.getElementById("totalCredits").textContent = "0";
+        }
+      }
+
+      // 加载套餐列表
+      async function loadPackages() {
+        try {
+          const res = await fetch("/auth/packages");
+          const data = await res.json();
+          if (data.success) {
+            renderPackages(data.packages);
+          }
+        } catch (e) {
+          console.error(e);
+        }
+      }
+
+      // 渲染套餐卡片
+      function renderPackages(packages) {
+        const grid = document.getElementById("pricingGrid");
+
+        grid.innerHTML = packages
+          .map(
+            (p, idx) => `
+          <div class="pricing-card" onclick="selectPackage(${p.id})">
+            <span class="card-badge">${p.name}</span>
+            <div class="card-name">${p.name}</div>
+            <div class="card-desc">${p.description || ""}</div>
+            <div class="card-price">
+              <span class="price-value">¥${p.price}</span>
+              <span class="price-unit">/ ${p.days}天</span>
+            </div>
+            <ul class="card-features">
+              <li>
+                <span class="material-icons">check_circle</span>
+                ${p.days}天会员
+              </li>
+              <li>
+                <span class="material-icons">check_circle</span>
+                ${p.credits}积分
+              </li>
+            </ul>
+            <button class="card-btn btn-primary">
+              <span class="material-icons">credit_card</span>
+              ${idx === 1 ? "立即购买" : "选择套餐"}
+            </button>
+          </div>
+        `,
+          )
+          .join("");
+      }
+
+      // 选择套餐（模拟支付）
+      function selectPackage(packageId) {
+        alert("支付功能开发中，请使用充值卡激活");
+      }
+
+      // 激活充值卡
+      async function activateCard() {
+        const cardCode = document
+          .getElementById("cardCode")
+          .value.trim()
+          .toUpperCase();
+        const alertBox = document.getElementById("alertBox");
+
+        if (!cardCode) {
+          showAlert("error", "请输入充值卡密码");
+          return;
+        }
+
+        const token = localStorage.getItem("token");
+        if (!token) {
+          alert("请先登录");
+          location.href = "/login";
+          return;
+        }
+
+        try {
+          const res = await fetch("/auth/activate-card", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: "Bearer " + token,
+            },
+            body: JSON.stringify({ card_code: cardCode }),
+          });
+
+          const data = await res.json();
+
+          if (data.success) {
+            showAlert("success", data.message);
+            updateMembershipStatus(data.membership);
+            document.getElementById("cardCode").value = "";
+            showToast("✓ 激活成功");
+          } else {
+            showAlert("error", data.error || "激活失败");
+          }
+        } catch (e) {
+          showAlert("error", "网络错误，请重试");
+        }
+      }
+
+      function showAlert(type, message) {
+        const alertBox = document.getElementById("alertBox");
+        alertBox.className = `alert ${type}`;
+        alertBox.textContent = message;
+        alertBox.style.display = "block";
+        setTimeout(() => {
+          alertBox.style.display = "none";
+        }, 5000);
+      }
+
+      function formatDate(dateStr) {
+        if (!dateStr) return "-";
+        const d = new Date(dateStr);
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      }
+
+      function showToast(msg) {
+        const toast = document.createElement("div");
+        toast.className = "toast";
+        toast.textContent = msg;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 3000);
+      }
+
+      // 输入框自动格式化
+      document
+        .getElementById("cardCode")
+        .addEventListener("input", function (e) {
+          let value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+          let formatted = "";
+          for (let i = 0; i < value.length && i < 16; i++) {
+            if (i > 0 && i % 4 === 0) formatted += "-";
+            formatted += value[i];
+          }
+          e.target.value = formatted;
+        });
+
+      // 页面加载
+      checkLogin();
+    </script>
+
+    <!-- 移动端底部导航 -->
+    <nav class="bottom-nav">
+      <a href="/" class="nav-link">
+        <span class="material-icons">home</span>
+        首页
+      </a>
+      <a href="/workspace" class="nav-link">
+        <span class="material-icons">dashboard</span>
+        工作区
+      </a>
+      <a href="/pricing" class="nav-link active">
+        <span class="material-icons">credit_card</span>
+        充值
+      </a>
+    </nav>
+  </body>
+</html>

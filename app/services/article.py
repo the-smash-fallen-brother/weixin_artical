@@ -39,24 +39,107 @@ def generate_article(topic, config):
             }
         ]
     }
-    
+
     try:
         print(f"正在调用 OLLAMA → URL: {ollama_url} | 模型: {model_name}")
         res = requests.post(ollama_url, json=payload, timeout=120).json()
-        
+
         if "choices" not in res or not res["choices"]:
             raise Exception(f"OLLAMA 返回格式错误: {res}")
-            
+
         article = res["choices"][0]["message"]["content"]
         print("✅ OLLAMA 文章生成成功（长度: {} 字符）".format(len(article)))
         return article
-        
+
     except requests.exceptions.ConnectionError:
         raise Exception("无法连接到 OLLAMA 服务。请确认 ollama serve 已运行，且地址为 http://localhost:11434")
     except requests.exceptions.Timeout:
         raise Exception("OLLAMA 请求超时，可能是模型正在加载或资源不足")
     except Exception as e:
         raise Exception(f"OLLAMA 调用失败: {str(e)}")
+
+
+def generate_article_with_template(topic, category, template_id, config, extra_prompt="", word_count=1500):
+    """调用 OLLAMA 生成带模板风格的文章"""
+    ollama_url = config.get('OLLAMA_URL', "http://localhost:11434/v1/chat/completions")
+    model_name = config.get('MODEL_NAME', "qwen2.5:7b-instruct")
+
+    # 分类和模板配置
+    category_names = {
+        'news': '新闻资讯', 'tech': '科技数码', 'life': '生活百科',
+        'business': '商业财经', 'education': '教育培训', 'food': '美食烹饪',
+        'travel': '旅游攻略', 'health': '健康养生'
+    }
+
+    template_structures = {
+        'hot': {
+            'name': '热点追踪',
+            'sections': '事件回顾、关键细节、影响分析、专家观点'
+        },
+        'in_depth': {
+            'name': '深度解读',
+            'sections': '背景介绍、核心问题、解决方案、实施路径、总结展望'
+        },
+        'industry': {
+            'name': '行业观察',
+            'sections': '行业现状、痛点分析、机遇挑战、发展趋势、建议总结'
+        }
+    }
+
+    cat_name = category_names.get(category, '一般文章')
+    template_info = template_structures.get(template_id, template_structures['hot'])
+    template_name = template_info['name']
+    sections = template_info['sections']
+
+    # 构建提示词
+    prompt = f"""请写一篇微信公众号文章，使用「{template_name}」模板风格。
+
+主题：{topic}
+分类：{cat_name}
+字数要求：不少于{word_count}字
+
+文章结构（按此顺序展开）：
+{sections}
+
+{"额外要求：" + extra_prompt if extra_prompt else ""}
+
+写作要求：
+- 使用Markdown格式输出
+- 一级标题用 # （文章大标题）
+- 二级标题用 ## （章节小标题）
+- 三级标题用 ### （如有需要）
+- 无序列表用 - 开头
+- 有序列表用 1. 2. 3. 开头
+- 引用用 > 开头
+- 重点文字用 **加粗**
+- 段落之间用空行分隔
+- 内容要充实、有深度、逻辑清晰
+- 开头要吸引读者，结尾要有力
+
+请直接输出Markdown文本，不要包含代码块。"""
+
+    payload = {
+        "model": model_name,
+        "messages": [{"role": "user", "content": prompt}]
+    }
+
+    try:
+        print(f"[模板生成] 分类: {cat_name} | 模板: {template_name} | 主题: {topic}")
+        res = requests.post(ollama_url, json=payload, timeout=180).json()
+
+        if "choices" not in res or not res["choices"]:
+            raise Exception(f"OLLAMA 返回格式错误: {res}")
+
+        article = res["choices"][0]["message"]["content"]
+        print(f"✅ 模板文章生成成功（长度: {len(article)} 字符）")
+        return article
+
+    except requests.exceptions.ConnectionError:
+        raise Exception("无法连接到 OLLAMA 服务")
+    except requests.exceptions.Timeout:
+        raise Exception("OLLAMA 请求超时")
+    except Exception as e:
+        raise Exception(f"生成失败: {str(e)}")
 
 
 ########################################

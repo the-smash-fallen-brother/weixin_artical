@@ -1,0 +1,2600 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>工作区 - 公众号智作</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #2563eb;
+        --primary-dark: #1d4ed8;
+        --primary-light: #3b82f6;
+        --success: #10b981;
+        --warning: #f59e0b;
+        --gray-50: #f9fafb;
+        --gray-100: #f3f4f6;
+        --gray-200: #e5e7eb;
+        --gray-500: #6b7280;
+        --gray-600: #4b5563;
+        --gray-700: #374151;
+        --gray-800: #1f2937;
+        --gray-900: #111827;
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+        --shadow:
+          0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        --shadow-lg:
+          0 10px 15px -3px rgba(0, 0, 0, 0.1),
+          0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        --shadow-xl:
+          0 20px 25px -5px rgba(0, 0, 0, 0.1),
+          0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          "Inter",
+          "Noto Sans SC",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        background: var(--gray-50);
+        color: var(--gray-800);
+        line-height: 1.6;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      /* ===== 导航栏 ===== */
+      .navbar {
+        background: white;
+        border-bottom: 1px solid var(--gray-200);
+        padding: 0 24px;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .navbar-inner {
+        max-width: 1400px;
+        margin: 0 auto;
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--gray-900);
+        text-decoration: none;
+      }
+
+      .logo-icon {
+        width: 42px;
+        height: 42px;
+        background: linear-gradient(135deg, #1a1a2e, #16213e);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      .logo-icon::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.2),
+          transparent
+        );
+        animation: shine 3s infinite;
+      }
+
+      @keyframes shine {
+        0% {
+          left: -100%;
+        }
+        50%,
+        100% {
+          left: 200%;
+        }
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .nav-link {
+        padding: 8px 16px;
+        color: var(--gray-600);
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        border-radius: 8px;
+        transition: all 0.2s;
+      }
+
+      .nav-link:hover {
+        background: var(--gray-100);
+        color: var(--gray-900);
+      }
+
+      .nav-link.primary {
+        background: var(--primary);
+        color: white;
+      }
+
+      .nav-link.primary:hover {
+        background: var(--primary-dark);
+      }
+
+      .user-area {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .user-info {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        background: var(--gray-100);
+        border-radius: 20px;
+        font-size: 13px;
+      }
+
+      .user-email {
+        color: var(--gray-700);
+        font-weight: 500;
+      }
+
+      .user-appid {
+        color: var(--success);
+        font-size: 12px;
+      }
+
+      .btn-logout {
+        padding: 6px 14px;
+        background: white;
+        border: 1px solid var(--gray-200);
+        border-radius: 20px;
+        color: var(--gray-600);
+        font-size: 13px;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .btn-logout:hover {
+        background: #fee2e2;
+        border-color: #fecaca;
+        color: #dc2626;
+      }
+
+      /* ===== 主容器 ===== */
+      .workspace-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 32px 24px;
+      }
+
+      .workspace-header {
+        margin-bottom: 32px;
+      }
+
+      .workspace-header h1 {
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--gray-900);
+        margin-bottom: 8px;
+      }
+
+      .workspace-header p {
+        color: var(--gray-500);
+        font-size: 15px;
+      }
+
+      /* ===== 工作区布局 ===== */
+      .workspace-layout {
+        /* 单列全宽布局，适配所有屏幕 */
+        width: 100%;
+      }
+
+      /* ===== 主内容区 ===== */
+      .main-content {
+        background: white;
+        border-radius: 16px;
+        padding: 28px;
+        box-shadow: var(--shadow-sm);
+        border: 1px solid var(--gray-100);
+      }
+
+      .content-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--gray-200);
+      }
+
+      .content-header h2 {
+        font-size: 20px;
+        font-weight: 600;
+        color: var(--gray-900);
+      }
+
+      /* ===== 按钮样式 ===== */
+      .btn {
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.2s;
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        border: none;
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background: var(--primary-dark);
+      }
+
+      .btn-outline {
+        background: white;
+        border: 1px solid var(--gray-300);
+        color: var(--gray-700);
+      }
+
+      .btn-outline:hover {
+        background: var(--gray-50);
+      }
+
+      .btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+
+        font-size: 20px;
+        font-weight: 600;
+        color: var(--gray-900);
+      }
+
+      /* ===== 草稿卡片 ===== */
+      .draft-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+      }
+
+      .draft-card {
+        background: var(--gray-50);
+        border: 1px solid var(--gray-200);
+        border-radius: 12px;
+        padding: 20px;
+        transition: all 0.2s;
+        cursor: pointer;
+      }
+
+      .draft-card:hover {
+        border-color: var(--primary-light);
+        box-shadow: var(--shadow);
+        transform: translateY(-2px);
+      }
+
+      .draft-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--gray-900);
+        margin-bottom: 8px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .draft-meta {
+        display: flex;
+        gap: 12px;
+        font-size: 12px;
+        color: var(--gray-500);
+        margin-bottom: 12px;
+      }
+
+      .draft-preview {
+        height: 120px;
+        background: var(--gray-100);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 12px;
+        overflow: hidden;
+      }
+
+      .draft-preview img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .draft-actions {
+        display: flex;
+        gap: 8px;
+      }
+
+      .draft-actions button {
+        flex: 1;
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-size: 13px;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+      }
+
+      .btn-edit {
+        background: white;
+        border: 1px solid var(--gray-200);
+        color: var(--gray-700);
+      }
+
+      .btn-edit:hover {
+        background: var(--primary);
+        color: white;
+        border-color: var(--primary);
+      }
+
+      .btn-delete {
+        background: white;
+        border: 1px solid var(--gray-200);
+        color: var(--gray-700);
+      }
+
+      .btn-delete:hover {
+        background: #fee2e2;
+        color: #dc2626;
+        border-color: #fecaca;
+      }
+
+      /* ===== 模板列表 ===== */
+      .template-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 16px;
+      }
+
+      .template-card {
+        background: var(--gray-50);
+        border: 2px solid var(--gray-200);
+        border-radius: 12px;
+        padding: 16px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .template-card:hover {
+        border-color: var(--primary);
+        background: #eff6ff;
+      }
+
+      .template-card.selected {
+        border-color: var(--primary);
+        background: #dbeafe;
+      }
+
+      .template-icon {
+        width: 48px;
+        height: 48px;
+        background: linear-gradient(
+          135deg,
+          var(--primary-light),
+          var(--primary)
+        );
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 12px;
+        color: white;
+        font-size: 24px;
+      }
+
+      .template-name {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--gray-900);
+      }
+
+      /* ===== 文章生成器 ===== */
+      .generator-form {
+        background: white;
+        border-radius: 16px;
+        padding: 28px;
+        box-shadow: var(--shadow-sm);
+        border: 1px solid var(--gray-100);
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--gray-700);
+        margin-bottom: 10px;
+      }
+
+      .form-label .material-icons {
+        font-size: 18px;
+        color: var(--primary);
+      }
+
+      .form-input {
+        width: 100%;
+        padding: 14px 16px;
+        border: 2px solid var(--gray-200);
+        border-radius: 10px;
+        font-size: 15px;
+        transition: all 0.2s;
+        font-family: inherit;
+      }
+
+      .form-input:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+      }
+
+      .form-textarea {
+        width: 100%;
+        padding: 14px 16px;
+        border: 2px solid var(--gray-200);
+        border-radius: 10px;
+        font-size: 15px;
+        transition: all 0.2s;
+        font-family: inherit;
+        resize: vertical;
+        min-height: 80px;
+      }
+
+      .form-textarea:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+      }
+
+      .form-select {
+        width: 100%;
+        padding: 12px 14px;
+        border: 2px solid var(--gray-200);
+        border-radius: 10px;
+        font-size: 14px;
+        background: white;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .form-select:focus {
+        outline: none;
+        border-color: var(--primary);
+      }
+
+      /* 类别选择器 */
+      .category-selector {
+        position: relative;
+      }
+
+      .category-btn {
+        width: 100%;
+        padding: 14px 16px;
+        background: white;
+        border: 2px solid var(--gray-200);
+        border-radius: 10px;
+        font-size: 15px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        transition: all 0.2s;
+      }
+
+      .category-btn:hover {
+        border-color: var(--primary);
+      }
+
+      .category-btn.selected {
+        border-color: var(--primary);
+        background: #eff6ff;
+      }
+
+      .category-btn .material-icons {
+        color: var(--gray-500);
+      }
+
+      /* 模板选择器 */
+      .template-selector {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 12px;
+      }
+
+      .template-item {
+        background: var(--gray-50);
+        border: 2px solid var(--gray-200);
+        border-radius: 10px;
+        padding: 14px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .template-item:hover {
+        border-color: var(--primary-light);
+        background: #eff6ff;
+      }
+
+      .template-item.selected {
+        border-color: var(--primary);
+        background: #dbeafe;
+      }
+
+      .template-item .material-icons {
+        font-size: 28px;
+        color: var(--primary);
+        margin-bottom: 8px;
+      }
+
+      .template-item .template-title {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--gray-800);
+        margin-bottom: 4px;
+      }
+
+      .template-item .template-desc {
+        font-size: 11px;
+        color: var(--gray-500);
+        margin-bottom: 10px;
+        line-height: 1.4;
+      }
+
+      .template-item .template-actions {
+        display: flex;
+        gap: 6px;
+        justify-content: center;
+      }
+
+      .template-item .template-select-btn,
+      .template-item .template-preview-btn {
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-size: 12px;
+        cursor: pointer;
+        transition: all 0.2s;
+        border: none;
+      }
+
+      .template-item .template-select-btn {
+        background: var(--gray-200);
+        color: var(--gray-700);
+      }
+
+      .template-item .template-select-btn:hover {
+        background: var(--primary);
+        color: white;
+      }
+
+      .template-item.selected .template-select-btn {
+        background: var(--primary);
+        color: white;
+      }
+
+      .template-item .template-preview-btn {
+        background: white;
+        border: 1px solid var(--gray-300);
+        color: var(--gray-600);
+      }
+
+      .template-item .template-preview-btn:hover {
+        background: var(--gray-100);
+        border-color: var(--primary);
+        color: var(--primary);
+      }
+
+      /* 参数网格 */
+      .param-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+
+      .param-item label {
+        display: block;
+        font-size: 12px;
+        color: var(--gray-500);
+        margin-bottom: 6px;
+      }
+
+      /* 生成按钮 */
+      .generate-btn {
+        width: 100%;
+        padding: 16px;
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-dark)
+        );
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        transition: all 0.3s;
+        margin-top: 8px;
+      }
+
+      .generate-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .generate-btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      /* 生成结果列表 */
+      .result-list {
+        display: grid;
+        gap: 16px;
+      }
+
+      .result-card {
+        background: white;
+        border: 1px solid var(--gray-200);
+        border-radius: 12px;
+        padding: 20px;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .result-card:hover {
+        border-color: var(--primary);
+        box-shadow: var(--shadow);
+      }
+
+      .result-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 12px;
+      }
+
+      .result-card-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--gray-900);
+        flex: 1;
+      }
+
+      .result-card-badge {
+        padding: 4px 10px;
+        background: #dbeafe;
+        color: var(--primary);
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 500;
+      }
+
+      .result-card-preview {
+        font-size: 14px;
+        color: var(--gray-500);
+        line-height: 1.6;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .result-card-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid var(--gray-100);
+      }
+
+      .result-card-time {
+        font-size: 12px;
+        color: var(--gray-400);
+      }
+
+      .result-card-actions {
+        display: flex;
+        gap: 8px;
+      }
+
+      .result-card-actions button {
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-size: 12px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .result-card-actions .preview-btn {
+        background: var(--gray-100);
+        border: none;
+        color: var(--gray-700);
+      }
+
+      .result-card-actions .delete-btn {
+        background: #fee2e2;
+        border: none;
+        color: #dc2626;
+      }
+
+      /* 类别选择弹窗 */
+      .category-modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 1000;
+      }
+
+      .category-modal.show {
+        display: block;
+      }
+
+      .category-modal-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+      }
+
+      .category-modal-content {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: white;
+        border-radius: 20px 20px 0 0;
+        max-height: 80vh;
+        overflow-y: auto;
+        animation: slideUp 0.3s ease;
+      }
+
+      @media (min-width: 769px) {
+        .category-modal-content {
+          top: 50%;
+          left: 50%;
+          bottom: auto;
+          transform: translate(-50%, -50%);
+          width: 90%;
+          max-width: 800px;
+          max-height: 70vh;
+          border-radius: 20px;
+          animation: fadeIn 0.3s ease;
+        }
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .loading-spinner {
+        width: 40px;
+        height: 40px;
+        border: 3px solid var(--gray-200);
+        border-top-color: var(--primary);
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+        margin: 0 auto;
+      }
+
+      .category-modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 24px;
+        border-bottom: 1px solid var(--gray-200);
+        position: sticky;
+        top: 0;
+        background: white;
+      }
+
+      .category-modal-header h3 {
+        font-size: 18px;
+        font-weight: 600;
+      }
+
+      .category-modal-header button {
+        width: 36px;
+        height: 36px;
+        border: none;
+        background: var(--gray-100);
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .category-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 16px;
+        padding: 24px;
+      }
+
+      .category-card {
+        background: var(--gray-50);
+        border: 2px solid var(--gray-200);
+        border-radius: 16px;
+        padding: 20px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .category-card:hover {
+        border-color: var(--primary);
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .category-card.selected {
+        border-color: var(--primary);
+        background: #eff6ff;
+      }
+
+      .category-card .category-icon {
+        width: 56px;
+        height: 56px;
+        background: linear-gradient(
+          135deg,
+          var(--primary-light),
+          var(--primary)
+        );
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 12px;
+      }
+
+      .category-card .category-icon .material-icons {
+        font-size: 28px;
+        color: white;
+      }
+
+      .category-card .category-name {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--gray-900);
+        margin-bottom: 4px;
+      }
+
+      .category-card .category-desc {
+        font-size: 12px;
+        color: var(--gray-500);
+      }
+
+      /* 预览弹窗 */
+      .preview-modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 1001;
+      }
+
+      .preview-modal.show {
+        display: block;
+      }
+
+      .preview-modal-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.7);
+      }
+
+      .preview-modal-content {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 95%;
+        max-width: 480px;
+        max-height: 90vh;
+        background: white;
+        border-radius: 20px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      .preview-modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--gray-200);
+        background: var(--gray-50);
+      }
+
+      .preview-modal-header h3 {
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      .preview-modal-header button {
+        width: 32px;
+        height: 32px;
+        border: none;
+        background: var(--gray-200);
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .preview-modal-body {
+        flex: 1;
+        overflow-y: auto;
+        padding: 20px;
+      }
+
+      .preview-modal-body h1 {
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--gray-900);
+        margin-bottom: 16px;
+        line-height: 1.4;
+      }
+
+      .preview-modal-body .article-content {
+        font-size: 15px;
+        line-height: 1.8;
+        color: var(--gray-700);
+      }
+
+      .preview-modal-body .article-content p {
+        margin-bottom: 16px;
+      }
+
+      .preview-modal-body .article-image {
+        width: 100%;
+        border-radius: 8px;
+        margin: 16px 0;
+      }
+
+      .preview-modal-footer {
+        display: flex;
+        gap: 12px;
+        padding: 16px 20px;
+        border-top: 1px solid var(--gray-200);
+        background: var(--gray-50);
+      }
+
+      .preview-modal-footer .btn {
+        flex: 1;
+        padding: 12px;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+      }
+
+      /* ===== 空状态 ===== */
+      .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        color: var(--gray-500);
+      }
+
+      .empty-state .material-icons {
+        font-size: 64px;
+        margin-bottom: 16px;
+        opacity: 0.5;
+      }
+
+      .empty-state h3 {
+        font-size: 18px;
+        margin-bottom: 8px;
+        color: var(--gray-700);
+      }
+
+      .empty-state p {
+        font-size: 14px;
+      }
+
+      /* ===== 配置弹窗 ===== */
+      .modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        padding: 20px;
+      }
+
+      .modal.show {
+        display: flex;
+      }
+
+      .modal-content {
+        background: white;
+        border-radius: 16px;
+        width: 100%;
+        max-width: 420px;
+        box-shadow: var(--shadow-xl);
+      }
+
+      .modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 24px;
+        border-bottom: 1px solid var(--gray-200);
+      }
+
+      .modal-header h3 {
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--gray-900);
+      }
+
+      .modal-close {
+        width: 32px;
+        height: 32px;
+        border: none;
+        background: var(--gray-100);
+        border-radius: 8px;
+        font-size: 20px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--gray-500);
+      }
+
+      .modal-close:hover {
+        background: var(--gray-200);
+        color: var(--gray-700);
+      }
+
+      .modal-body {
+        padding: 24px;
+      }
+
+      .modal-body .form-group {
+        margin-bottom: 16px;
+      }
+
+      .modal-body .form-label {
+        display: block;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--gray-700);
+        margin-bottom: 8px;
+      }
+
+      .modal-body .form-input {
+        width: 100%;
+        padding: 12px 14px;
+        border: 2px solid var(--gray-200);
+        border-radius: 10px;
+        font-size: 14px;
+        transition: all 0.2s;
+      }
+
+      .modal-body .form-input:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+      }
+
+      .modal-body .error-text {
+        color: #dc2626;
+        font-size: 13px;
+        margin-top: 8px;
+      }
+
+      .modal-footer {
+        display: flex;
+        gap: 12px;
+        padding: 16px 24px;
+        justify-content: flex-end;
+        border-top: 1px solid var(--gray-200);
+      }
+
+      .modal-footer .btn {
+        min-width: 80px;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        transition: all 0.2s;
+      }
+
+      .modal-footer .btn-outline {
+        background: white;
+        border: 1px solid var(--gray-300);
+        color: var(--gray-700);
+      }
+
+      .modal-footer .btn-outline:hover {
+        background: var(--gray-50);
+      }
+
+      .modal-footer .btn-primary {
+        background: var(--primary);
+        border: none;
+        color: white;
+      }
+
+      .modal-footer .btn-primary:hover {
+        background: var(--primary-dark);
+      }
+
+      .modal-footer .btn-primary:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      /* ===== Toast ===== */
+      .toast {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 12px 24px;
+        background: var(--gray-800);
+        color: white;
+        border-radius: 8px;
+        font-size: 14px;
+        z-index: 1000;
+        animation: slideUp 0.3s ease;
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateX(-50%) translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(-50%) translateY(0);
+        }
+      }
+
+      /* ===== 响应式 ===== */
+      @media (max-width: 768px) {
+        html,
+        body {
+          height: 100%;
+          overflow-x: hidden;
+        }
+
+        .workspace-container {
+          padding: 16px 12px;
+          padding-bottom: 80px;
+        }
+
+        /* 隐藏顶部导航 */
+        .nav-links {
+          display: none !important;
+        }
+
+        .user-area {
+          display: none;
+        }
+
+        .workspace-layout {
+          padding-bottom: 20px;
+        }
+
+        .main-content {
+          width: 100%;
+          padding: 0;
+        }
+
+        /* 草稿卡片 */
+        .draft-grid {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+
+        .draft-card {
+          padding: 14px;
+        }
+
+        /* 模板卡片 */
+        .template-grid {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 10px;
+        }
+
+        .template-card {
+          padding: 12px;
+        }
+
+        .template-icon {
+          width: 36px;
+          height: 36px;
+          font-size: 18px;
+        }
+
+        .template-name {
+          font-size: 12px;
+        }
+
+        /* 显示底部导航 */
+        .bottom-nav {
+          display: flex !important;
+          position: fixed;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          height: 60px;
+          background: white;
+          border-top: 1px solid var(--gray-200);
+          z-index: 100;
+          box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .bottom-nav a,
+        .bottom-nav .menu-trigger {
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 2px;
+          padding: 6px;
+          color: var(--gray-500);
+          font-size: 11px;
+          text-decoration: none;
+        }
+
+        .bottom-nav a .material-icons,
+        .bottom-nav .menu-trigger .material-icons {
+          font-size: 22px;
+        }
+
+        .bottom-nav a.active,
+        .bottom-nav .menu-trigger.active {
+          color: var(--primary);
+        }
+
+        .main-content {
+          padding: 16px;
+        }
+
+        .draft-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .sidebar {
+          padding: 12px;
+        }
+
+        .sidebar-section {
+          margin-bottom: 16px;
+        }
+
+        .sidebar-title {
+          font-size: 11px;
+          margin-bottom: 8px;
+        }
+
+        .sidebar-menu {
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
+        }
+
+        .sidebar-menu a {
+          padding: 8px 12px;
+          font-size: 12px;
+          white-space: nowrap;
+        }
+      }
+
+      /* 移动端底部导航（默认隐藏） */
+      .bottom-nav {
+        display: none;
+      }
+
+      .bottom-nav .menu-trigger {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        padding: 6px;
+        color: var(--gray-500);
+        font-size: 11px;
+        cursor: pointer;
+        background: none;
+        border: none;
+      }
+
+      .bottom-nav .menu-trigger .material-icons {
+        font-size: 22px;
+      }
+
+      /* 工作区弹出菜单 */
+      .workspace-menu {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 9999;
+      }
+
+      .workspace-menu.active {
+        display: block;
+      }
+
+      .menu-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+      }
+
+      .menu-content {
+        position: absolute;
+        bottom: 70px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 280px;
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        overflow: hidden;
+        animation: slideUp 0.25s ease;
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateX(-50%) translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(-50%) translateY(0);
+        }
+      }
+
+      .menu-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--gray-200);
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--gray-900);
+      }
+
+      .menu-close {
+        width: 32px;
+        height: 32px;
+        border: none;
+        background: var(--gray-100);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        color: var(--gray-500);
+      }
+
+      .menu-close:hover {
+        background: var(--gray-200);
+        color: var(--gray-700);
+      }
+
+      .menu-list {
+        padding: 8px;
+      }
+
+      .menu-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 16px;
+        color: var(--gray-700);
+        text-decoration: none;
+        font-size: 15px;
+        border-radius: 10px;
+        transition: all 0.2s;
+      }
+
+      .menu-item:hover {
+        background: var(--gray-100);
+        color: var(--gray-900);
+      }
+
+      .menu-item.active {
+        background: #dbeafe;
+        color: var(--primary);
+      }
+
+      .menu-item .material-icons {
+        font-size: 22px;
+      }
+
+      /* 安全区域适配 */
+      @supports (padding-bottom: env(safe-area-inset-bottom)) {
+        .navbar {
+          padding-left: env(safe-area-inset-left);
+          padding-right: env(safe-area-inset-right);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+      <div class="navbar-inner">
+        <a href="/" class="logo">
+          <div class="logo-icon">YLR</div>
+          <div>公众号智作</div>
+        </a>
+        <div class="nav-links">
+          <a href="/" class="nav-link">首页</a>
+          <a href="/workspace" class="nav-link active">工作区</a>
+          <a href="/pricing" class="nav-link" id="navPricing">充值</a>
+        </div>
+        <div class="user-area">
+          <div
+            class="user-info"
+            id="userInfoBtn"
+            onclick="showConfigModal()"
+            style="cursor: pointer"
+          >
+            <span class="user-email" id="navUserEmail"></span>
+            <span class="user-appid" id="navUserAppid"></span>
+          </div>
+          <button class="btn-logout" onclick="logout()">退出</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- 主内容 -->
+    <div class="workspace-container">
+      <div class="workspace-header">
+        <h1>专属工作区</h1>
+        <p>AI 智能创作，一键生成精彩文章</p>
+      </div>
+
+      <div class="workspace-layout">
+        <!-- 主内容区 -->
+        <main class="main-content">
+          <!-- 文章生成器 -->
+          <div id="sectionGenerator">
+            <div class="generator-form">
+              <!-- 主题输入 -->
+              <div class="form-group">
+                <label class="form-label">
+                  <span class="material-icons">edit</span>
+                  文章主题
+                </label>
+                <input
+                  type="text"
+                  id="articleTopic"
+                  class="form-input"
+                  placeholder="输入文章主题，如：2024年最值得购买的新能源汽车推荐"
+                />
+              </div>
+
+              <!-- 类别选择 -->
+              <div class="form-group">
+                <label class="form-label">
+                  <span class="material-icons">category</span>
+                  选择类别
+                </label>
+                <div class="category-selector">
+                  <button
+                    type="button"
+                    class="category-btn"
+                    id="categoryBtn"
+                    onclick="toggleCategoryMenu()"
+                  >
+                    <span class="category-btn-text">请选择类别</span>
+                    <span class="material-icons">expand_more</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- 模板选择（选中类别后显示） -->
+              <div class="form-group" id="templateGroup" style="display: none">
+                <label class="form-label">
+                  <span class="material-icons">dashboard</span>
+                  选择模板
+                </label>
+                <div class="template-selector" id="templateSelector">
+                  <!-- 模板将通过 JS 动态生成 -->
+                </div>
+              </div>
+
+              <!-- 参数设置 -->
+              <div class="form-group">
+                <label class="form-label">
+                  <span class="material-icons">tune</span>
+                  生成参数
+                </label>
+                <div class="param-grid">
+                  <div class="param-item">
+                    <label>字数要求</label>
+                    <select id="wordCount" class="form-select">
+                      <option value="">不限</option>
+                      <option value="500">500字左右</option>
+                      <option value="800">800字左右</option>
+                      <option value="1000">1000字左右</option>
+                      <option value="1500">1500字左右</option>
+                      <option value="2000">2000字左右</option>
+                    </select>
+                  </div>
+                  <div class="param-item">
+                    <label>图片数量</label>
+                    <select id="imageCount" class="form-select">
+                      <option value="">自动</option>
+                      <option value="0">无图片</option>
+                      <option value="1">1张图片</option>
+                      <option value="3">3张图片</option>
+                      <option value="5">5张图片</option>
+                      <option value="8">8张图片</option>
+                    </select>
+                  </div>
+                  <div class="param-item">
+                    <label>风格</label>
+                    <select id="articleStyle" class="form-select">
+                      <option value="">默认</option>
+                      <option value="professional">专业严谨</option>
+                      <option value="casual">轻松活泼</option>
+                      <option value="humor">幽默风趣</option>
+                      <option value="emotional">情感共鸣</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 额外提示 -->
+              <div class="form-group">
+                <label class="form-label">
+                  <span class="material-icons">info</span>
+                  额外要求（可选）
+                </label>
+                <textarea
+                  id="extraPrompt"
+                  class="form-textarea"
+                  rows="2"
+                  placeholder="输入额外要求，如：突出性价比、加入对比分析等"
+                ></textarea>
+              </div>
+
+              <!-- 生成按钮 -->
+              <button
+                type="button"
+                class="generate-btn"
+                id="generateBtn"
+                onclick="generateArticle()"
+              >
+                <span class="material-icons">auto_awesome</span>
+                <span>开始生成</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 生成结果列表 -->
+          <div id="sectionResults" style="display: none">
+            <div class="content-header">
+              <h2>生成结果</h2>
+              <button
+                class="btn btn-outline"
+                onclick="showSection('generator')"
+              >
+                <span class="material-icons">add</span>
+                新建
+              </button>
+            </div>
+            <div class="result-list" id="resultList">
+              <!-- 结果将通过 JS 动态生成 -->
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- 类别选择弹窗 -->
+    <div class="category-modal" id="categoryModal">
+      <div class="category-modal-overlay" onclick="toggleCategoryMenu()"></div>
+      <div class="category-modal-content">
+        <div class="category-modal-header">
+          <h3>选择文章类别</h3>
+          <button onclick="toggleCategoryMenu()">
+            <span class="material-icons">close</span>
+          </button>
+        </div>
+        <div class="category-grid" id="categoryGrid">
+          <!-- 类别卡片将通过 JS 动态生成 -->
+        </div>
+      </div>
+    </div>
+
+    <!-- 预览弹窗 -->
+    <div class="preview-modal" id="previewModal">
+      <div class="preview-modal-overlay" onclick="closePreview()"></div>
+      <div class="preview-modal-content">
+        <div class="preview-modal-header">
+          <h3>文章预览</h3>
+          <button onclick="closePreview()">
+            <span class="material-icons">close</span>
+          </button>
+        </div>
+        <div class="preview-modal-body" id="previewContent">
+          <!-- 预览内容 -->
+        </div>
+        <div class="preview-modal-footer">
+          <button class="btn btn-outline" onclick="closePreview()">关闭</button>
+          <button class="btn btn-primary" onclick="publishArticle()">
+            <span class="material-icons">send</span>
+            发布
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // 检查登录状态
+      async function checkLogin() {
+        const savedUser = localStorage.getItem("user");
+        const savedToken = localStorage.getItem("token");
+        const isLoggedIn = localStorage.getItem("isLoggedIn");
+
+        if (isLoggedIn === "true" && savedUser && savedToken) {
+          try {
+            const res = await fetch("/auth/check-session", {
+              headers: { Authorization: "Bearer " + savedToken },
+            });
+            const data = await res.json();
+            if (data.success && data.logged_in) {
+              showUserInfo(data.user);
+              renderResultList(); // 初始化结果列表
+              return;
+            }
+          } catch (e) {}
+        }
+
+        // 未登录，跳转首页
+        alert("请先登录");
+        location.href = "/login";
+      }
+
+      function showUserInfo(user) {
+        document.getElementById("navUserEmail").textContent = user.email;
+        if (user.wechat_appid) {
+          document.getElementById("navUserAppid").textContent =
+            " | " + user.wechat_appid;
+        }
+      }
+
+      async function logout() {
+        try {
+          const token = localStorage.getItem("token");
+          await fetch("/auth/logout", {
+            method: "POST",
+            headers: token ? { Authorization: "Bearer " + token } : {},
+          });
+        } catch (e) {}
+        localStorage.removeItem("user");
+        localStorage.removeItem("token");
+        localStorage.removeItem("isLoggedIn");
+        location.href = "/";
+      }
+
+      // 切换内容区
+      function showSection(section) {
+        document.querySelectorAll('[id^="section"]').forEach((el) => {
+          el.style.display = "none";
+        });
+        document.querySelectorAll(".menu-item").forEach((el) => {
+          el.classList.remove("active");
+        });
+
+        const targetEl = document.getElementById(
+          "section" + section.charAt(0).toUpperCase() + section.slice(1),
+        );
+        if (targetEl) {
+          targetEl.style.display = "block";
+        }
+        // 更新菜单选中状态
+        const menuItem = document.querySelector(
+          `.menu-item[onclick*="${section}"]`,
+        );
+        if (menuItem) {
+          menuItem.classList.add("active");
+        }
+      }
+
+      // 类别数据
+      const categories = [
+        {
+          id: "news",
+          name: "新闻资讯",
+          icon: "newspaper",
+          desc: "实时热点、行业动态",
+        },
+        {
+          id: "tech",
+          name: "科技评测",
+          icon: "science",
+          desc: "产品测评、技术解析",
+        },
+        {
+          id: "life",
+          name: "生活分享",
+          icon: "favorite",
+          desc: "日常分享、经验心得",
+        },
+        {
+          id: "business",
+          name: "商业财经",
+          icon: "trending_up",
+          desc: "财经分析、商业洞察",
+        },
+        {
+          id: "education",
+          name: "教育知识",
+          icon: "school",
+          desc: "学习方法、知识科普",
+        },
+        {
+          id: "food",
+          name: "美食推荐",
+          icon: "restaurant",
+          desc: "美食探店、食谱分享",
+        },
+        {
+          id: "travel",
+          name: "旅游攻略",
+          icon: "flight",
+          desc: "景点推荐、旅行日记",
+        },
+        {
+          id: "health",
+          name: "健康养生",
+          icon: "healing",
+          desc: "健康知识、养生建议",
+        },
+      ];
+
+      // 模板数据
+      const templates = {
+        news: [
+          {
+            id: "hot",
+            name: "热点追踪",
+            icon: "local_fire_department",
+            desc: "紧跟时事热点，快速产出吸引眼球的文章",
+          },
+          {
+            id: "report",
+            name: "深度报道",
+            icon: "article",
+            desc: "深入分析事件，提供有深度的内容",
+          },
+          {
+            id: "interview",
+            name: "人物专访",
+            icon: "person",
+            desc: "讲述人物故事，传递价值观点",
+          },
+        ],
+        tech: [
+          {
+            id: "review",
+            name: "产品评测",
+            icon: "devices",
+            desc: "客观公正的产品测评报告",
+          },
+          {
+            id: "tutorial",
+            name: "教程攻略",
+            icon: "menu_book",
+            desc: " step by step 详细教程",
+          },
+          {
+            id: "analysis",
+            name: "技术分析",
+            icon: "analytics",
+            desc: "深度技术解读与趋势分析",
+          },
+        ],
+        life: [
+          {
+            id: "daily",
+            name: "日常分享",
+            icon: "home",
+            desc: "记录生活点滴，分享真实体验",
+          },
+          {
+            id: "diy",
+            name: "好物推荐",
+            icon: "thumb_up",
+            desc: "种草好物，带货转化",
+          },
+          {
+            id: "vlog",
+            name: "vlog记录",
+            icon: "videocam",
+            desc: "视频脚本与图文记录",
+          },
+        ],
+        business: [
+          {
+            id: "market",
+            name: "市场分析",
+            icon: "show_chart",
+            desc: "行业数据与市场洞察",
+          },
+          {
+            id: "case",
+            name: "案例拆解",
+            icon: "case_study",
+            desc: "成功案例详细拆解",
+          },
+          {
+            id: "trend",
+            name: "趋势预测",
+            icon: "trending_up",
+            desc: "行业趋势预测与展望",
+          },
+        ],
+        education: [
+          {
+            id: "method",
+            name: "学习方法",
+            icon: "psychology",
+            desc: "高效学习方法与经验分享",
+          },
+          {
+            id: "science",
+            name: "知识科普",
+            icon: "biotech",
+            desc: "趣味科普知识讲解",
+          },
+          {
+            id: "skill",
+            name: "技能培训",
+            icon: "construction",
+            desc: "实用技能培训教程",
+          },
+        ],
+        food: [
+          {
+            id: "explore",
+            name: "探店分享",
+            icon: "storefront",
+            desc: "餐厅探店真实体验",
+          },
+          {
+            id: "recipe",
+            name: "食谱教程",
+            icon: "restaurant_menu",
+            desc: "详细美食制作教程",
+          },
+          {
+            id: "recommend",
+            name: "美食推荐",
+            icon: "recommend",
+            desc: "美食榜单与推荐",
+          },
+        ],
+        travel: [
+          {
+            id: "guide",
+            name: "景点攻略",
+            icon: "place",
+            desc: "景点打卡路线规划",
+          },
+          {
+            id: "notes",
+            name: "旅行日记",
+            icon: "auto_stories",
+            desc: "旅行中的故事分享",
+          },
+          {
+            id: "tips",
+            name: "出行贴士",
+            icon: "luggage",
+            desc: "实用出行注意事项",
+          },
+        ],
+        health: [
+          {
+            id: "knowledge",
+            name: "健康知识",
+            icon: "medical_services",
+            desc: "健康养生科普",
+          },
+          { id: "tips", name: "养生建议", icon: "spa", desc: "日常养生小技巧" },
+          {
+            id: "exercise",
+            name: "运动健身",
+            icon: "fitness_center",
+            desc: "健身计划与指导",
+          },
+        ],
+      };
+
+      let selectedCategory = null;
+      let selectedTemplate = null;
+
+      // 渲染类别选择
+      function renderCategories() {
+        const grid = document.getElementById("categoryGrid");
+        grid.innerHTML = categories
+          .map(
+            (cat) => `
+          <div class="category-card" onclick="selectCategory('${cat.id}')">
+            <div class="category-icon">
+              <span class="material-icons">${cat.icon}</span>
+            </div>
+            <div class="category-name">${cat.name}</div>
+            <div class="category-desc">${cat.desc}</div>
+          </div>
+        `,
+          )
+          .join("");
+      }
+
+      // 切换类别菜单
+      function toggleCategoryMenu() {
+        const modal = document.getElementById("categoryModal");
+        modal.classList.toggle("show");
+        if (modal.classList.contains("show")) {
+          renderCategories();
+        }
+      }
+
+      // 选择类别
+      function selectCategory(categoryId) {
+        selectedCategory = categoryId;
+        const cat = categories.find((c) => c.id === categoryId);
+
+        // 更新按钮显示
+        const btn = document.getElementById("categoryBtn");
+        btn.querySelector(".category-btn-text").textContent = cat.name;
+        btn.classList.add("selected");
+
+        // 显示模板选择
+        const templateGroup = document.getElementById("templateGroup");
+        templateGroup.style.display = "block";
+        renderTemplates(categoryId);
+
+        // 关闭菜单
+        toggleCategoryMenu();
+      }
+
+      // 渲染模板
+      function renderTemplates(categoryId) {
+        const selector = document.getElementById("templateSelector");
+        const list = templates[categoryId] || [];
+
+        selector.innerHTML = list
+          .map(
+            (tpl) => `
+          <div class="template-item">
+            <span class="material-icons">${tpl.icon}</span>
+            <div class="template-title">${tpl.name}</div>
+            <div class="template-desc">${tpl.desc || ""}</div>
+            <div class="template-actions">
+              <button class="template-select-btn" onclick="selectTemplate('${tpl.id}')">选择</button>
+              <button class="template-preview-btn" onclick="previewTemplate('${tpl.id}', '${categoryId}')">预览</button>
+            </div>
+          </div>
+        `,
+          )
+          .join("");
+      }
+
+      // 选择模板
+      function selectTemplate(templateId) {
+        selectedTemplate = templateId;
+        document.querySelectorAll(".template-item").forEach((el) => {
+          el.classList.toggle(
+            "selected",
+            el.querySelector(`[onclick*="selectTemplate('${templateId}')"]`) !==
+              null,
+          );
+        });
+        // 更新选中状态样式
+        document.querySelectorAll(".template-select-btn").forEach((btn) => {
+          const parent = btn.closest(".template-item");
+          if (
+            parent.querySelector(`[onclick*="selectTemplate('${templateId}')"]`)
+          ) {
+            parent.classList.add("selected");
+            btn.textContent = "已选";
+          } else {
+            parent.classList.remove("selected");
+            btn.textContent = "选择";
+          }
+        });
+      }
+
+      // 预览模板 - 调用后端API生成真实预览
+      async function previewTemplate(templateId, categoryId) {
+        const tpl = templates[categoryId]?.find((t) => t.id === templateId);
+        const cat = categories.find((c) => c.id === categoryId);
+        if (!tpl || !cat) return;
+
+        const topic = document.getElementById("articleTopic")?.value?.trim();
+        const extraPrompt = document
+          .getElementById("extraPrompt")
+          ?.value?.trim();
+        const wordCount = document.getElementById("wordCount")?.value || 1500;
+        const imageCount = document.getElementById("imageCount")?.value || 3;
+
+        // 自动获取appid和密钥
+        const appid = localStorage.getItem("wechat_appid") || "";
+        const appsecret = localStorage.getItem("wechat_appsecret") || "";
+
+        if (!topic) {
+          showToast("请先输入文章主题");
+          return;
+        }
+
+        if (!appid || !appsecret) {
+          showToast("请先配置微信公众号凭证");
+          return;
+        }
+
+        const modal = document.getElementById("previewModal");
+        const content = document.getElementById("previewContent");
+
+        // 显示加载状态
+        content.innerHTML = `
+          <div style="text-align: center; padding: 60px 20px;">
+            <div class="loading-spinner"></div>
+            <p style="margin-top: 16px; color: var(--gray-500);">正在生成真实预览...</p>
+            <p style="margin-top: 8px; color: var(--gray-400); font-size: 12px;">使用「${tpl.name}」模板</p>
+          </div>
+        `;
+        modal.classList.add("show");
+
+        try {
+          // 调用真实预览API
+          const response = await fetch("/api/generate/preview", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              topic: topic,
+              category: categoryId,
+              template_id: templateId,
+              appid: appid,
+              app_secret: appsecret,
+              extra_prompt: extraPrompt,
+              word_count: parseInt(wordCount),
+              image_count: parseInt(imageCount),
+            }),
+          });
+
+          const result = await response.json();
+
+          if (result.success) {
+            // 直接显示生成的HTML预览
+            content.innerHTML = `
+              <div style="margin: -30px -30px 0; overflow: auto; max-height: calc(80vh - 120px);">
+                <iframe srcdoc="${result.html.replace(/"/g, "&quot;").replace(/\n/g, " ")}"
+                        style="width: 100%; height: 600px; border: none;"
+                        sandbox="allow-same-origin"></iframe>
+              </div>
+            `;
+          } else {
+            content.innerHTML = `
+              <div style="text-align: center; padding: 60px 20px;">
+                <span class="material-icons" style="font-size: 48px; color: var(--error);">error_outline</span>
+                <p style="margin-top: 16px; color: var(--error);">${result.error || "预览生成失败"}</p>
+              </div>
+            `;
+          }
+        } catch (error) {
+          console.error("预览失败:", error);
+          content.innerHTML = `
+            <div style="text-align: center; padding: 60px 20px;">
+              <span class="material-icons" style="font-size: 48px; color: var(--error);">wifi_off</span>
+              <p style="margin-top: 16px; color: var(--error);">网络错误，请重试</p>
+            </div>
+          `;
+        }
+
+        // 底部按钮 - 保存当前参数供发布使用
+        const publishParams = {
+          topic: topic,
+          category: categoryId,
+          template_id: templateId,
+          appid: appid,
+          app_secret: appsecret,
+          extra_prompt: extraPrompt,
+          word_count: parseInt(wordCount),
+          image_count: parseInt(imageCount),
+        };
+
+        const footer = modal.querySelector(".preview-modal-footer");
+        footer.innerHTML = `
+          <button class="btn btn-outline" onclick="closePreview()">关闭</button>
+          <button class="btn btn-success" onclick="publishToDraft(${JSON.stringify(publishParams).replace(/"/g, "&quot;")})">
+            <span class="material-icons">send</span>发布到草稿
+          </button>
+        `;
+      }
+
+      // 发布到草稿
+      async function publishToDraft(params) {
+        if (!confirm("确定要将文章发布到微信公众号草稿箱吗？")) return;
+
+        const btn = event.target.closest("button");
+        btn.disabled = true;
+        btn.innerHTML =
+          '<span class="loading-spinner" style="width:16px;height:16px;border-width:2px;"></span> 发布中...';
+
+        try {
+          const response = await fetch("/api/generate/publish", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(params),
+          });
+
+          const result = await response.json();
+
+          if (result.success) {
+            showToast("发布成功！请到微信公众号后台查看草稿");
+            closePreview();
+          } else {
+            showToast(result.error || "发布失败");
+            btn.disabled = false;
+            btn.innerHTML =
+              '<span class="material-icons">send</span>发布到草稿';
+          }
+        } catch (error) {
+          showToast("网络错误，请重试");
+          btn.disabled = false;
+          btn.innerHTML = '<span class="material-icons">send</span>发布到草稿';
+        }
+      }
+
+      // 生成文章 - 和首页一样的流程
+      async function generateArticle() {
+        const topic = document.getElementById("articleTopic").value.trim();
+        if (!topic) {
+          showToast("请输入文章主题");
+          return;
+        }
+
+        // 获取appid和密钥
+        const appid = localStorage.getItem("wechat_appid") || "";
+        const appsecret = localStorage.getItem("wechat_appsecret") || "";
+
+        if (!appid || !appsecret) {
+          showToast("请先配置微信公众号凭证");
+          return;
+        }
+
+        const btn = document.getElementById("generateBtn");
+        btn.disabled = true;
+        btn.innerHTML =
+          '<span class="material-icons">hourglass_empty</span><span>生成中...</span>';
+
+        try {
+          // 和首页一样的POST请求
+          const formData = new FormData();
+          formData.append("topic", topic);
+          formData.append("appid", appid);
+          formData.append("app_secret", appsecret);
+
+          const res = await fetch("/", {
+            method: "POST",
+            body: formData,
+          });
+
+          const data = await res.json();
+
+          if (data.success) {
+            // 添加到结果列表
+            const cat = categories.find((c) => c.id === selectedCategory);
+            addToResultList({
+              id: Date.now(),
+              title: data.title,
+              content: data.html,
+              preview_url: data.preview_url,
+              category: cat ? cat.name : "未分类",
+              time: new Date().toLocaleString(),
+            });
+
+            showToast("生成成功！", true);
+            showSection("results");
+
+            // 清空表单
+            document.getElementById("articleTopic").value = "";
+            selectedCategory = null;
+            selectedTemplate = null;
+            document.getElementById("categoryBtn").classList.remove("selected");
+            document
+              .getElementById("categoryBtn")
+              .querySelector(".category-btn-text").textContent = "请选择类别";
+            document.getElementById("templateGroup").style.display = "none";
+          } else {
+            showToast(data.error || "生成失败");
+          }
+        } catch (e) {
+          console.error(e);
+          showToast("网络错误，请稍后重试");
+        }
+
+        btn.disabled = false;
+        btn.innerHTML =
+          '<span class="material-icons">auto_awesome</span><span>开始生成</span>';
+      }
+
+      // 添加到结果列表
+      let generatedResults = [];
+      function addToResultList(result) {
+        generatedResults.unshift(result);
+        renderResultList();
+      }
+
+      // 渲染结果列表
+      function renderResultList() {
+        const list = document.getElementById("resultList");
+        if (generatedResults.length === 0) {
+          list.innerHTML = `
+            <div class="empty-state">
+              <span class="material-icons">article</span>
+              <h3>暂无生成记录</h3>
+              <p>输入主题开始创作您的第一篇文章</p>
+            </div>
+          `;
+          return;
+        }
+
+        list.innerHTML = generatedResults
+          .map(
+            (r) => `
+          <div class="result-card" onclick="previewArticle(${r.id})">
+            <div class="result-card-header">
+              <div class="result-card-title">${r.title}</div>
+              <span class="result-card-badge">${r.category}</span>
+            </div>
+            <div class="result-card-preview">${r.content.substring(0, 100)}...</div>
+            <div class="result-card-footer">
+              <span class="result-card-time">${r.time}</span>
+              <div class="result-card-actions">
+                <button class="preview-btn" onclick="event.stopPropagation(); previewArticle(${r.id})">
+                  <span class="material-icons">visibility</span>预览
+                </button>
+                <button class="delete-btn" onclick="event.stopPropagation(); deleteResult(${r.id})">
+                  <span class="material-icons">delete</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        `,
+          )
+          .join("");
+      }
+
+      // 预览文章
+      function previewArticle(id) {
+        const result = generatedResults.find((r) => r.id === id);
+        if (!result) return;
+
+        const modal = document.getElementById("previewModal");
+        const content = document.getElementById("previewContent");
+        content.innerHTML = `
+          <h1>${result.title}</h1>
+          <div class="article-content">${result.content.replace(/\n/g, "<br>")}</div>
+        `;
+        modal.classList.add("show");
+      }
+
+      // 关闭预览
+      function closePreview() {
+        document.getElementById("previewModal").classList.remove("show");
+      }
+
+      // 删除结果
+      function deleteResult(id) {
+        generatedResults = generatedResults.filter((r) => r.id !== id);
+        renderResultList();
+      }
+
+      // 发布文章（跳转首页）
+      function publishArticle() {
+        showToast("发布功能开发中...");
+        closePreview();
+      }
+
+      // 配置弹窗功能
+      function showConfigModal() {
+        const modal = document.getElementById("configModal");
+        const appidInput = document.getElementById("modalAppid");
+        const appsecretInput = document.getElementById("modalAppSecret");
+
+        // 加载当前配置
+        appidInput.value = localStorage.getItem("wechat_appid") || "";
+        appsecretInput.value = localStorage.getItem("wechat_appsecret") || "";
+
+        modal.classList.add("show");
+      }
+
+      function closeConfigModal() {
+        document.getElementById("configModal").classList.remove("show");
+      }
+
+      async function saveConfig() {
+        const appid = document.getElementById("modalAppid").value.trim();
+        const appsecret = document
+          .getElementById("modalAppSecret")
+          .value.trim();
+        const errorEl = document.getElementById("configModalError");
+        const saveBtn = document.getElementById("configSaveBtn");
+
+        errorEl.style.display = "none";
+
+        if (!appid) {
+          errorEl.textContent = "请输入 AppID";
+          errorEl.style.display = "block";
+          return;
+        }
+
+        saveBtn.disabled = true;
+        saveBtn.innerHTML =
+          '<span class="material-icons">hourglass_empty</span>保存中...';
+
+        try {
+          const token = localStorage.getItem("token");
+          const res = await fetch("/auth/update-config", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: "Bearer " + token,
+            },
+            body: JSON.stringify({ appid, appsecret }),
+          });
+
+          const data = await res.json();
+
+          if (data.success) {
+            // 保存到本地
+            localStorage.setItem("wechat_appid", appid);
+            if (appsecret) {
+              localStorage.setItem("wechat_appsecret", appsecret);
+            }
+            showToast("配置已保存");
+            setTimeout(closeConfigModal, 500);
+          } else {
+            errorEl.textContent = data.message || "保存失败";
+            errorEl.style.display = "block";
+          }
+        } catch (e) {
+          errorEl.textContent = "网络错误，请稍后重试";
+          errorEl.style.display = "block";
+        }
+
+        saveBtn.disabled = false;
+        saveBtn.innerHTML = "保存";
+      }
+
+      // 点击弹窗外部关闭
+      document.getElementById("configModal")?.addEventListener("click", (e) => {
+        if (e.target.id === "configModal") {
+          closeConfigModal();
+        }
+      });
+    </script>
+
+    <!-- 配置弹窗 -->
+    <div id="configModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>修改微信配置</h3>
+          <button class="modal-close" onclick="closeConfigModal()">
+            <span class="material-icons">close</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">
+              <span class="material-icons">article</span>
+              微信公众号 AppID
+            </label>
+            <input
+              type="text"
+              id="modalAppid"
+              class="form-input"
+              placeholder="wx开头的16位ID"
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label">
+              <span class="material-icons">lock</span>
+              AppSecret
+            </label>
+            <input
+              type="password"
+              id="modalAppSecret"
+              class="form-input"
+              placeholder="请输入 AppSecret（可选）"
+            />
+          </div>
+          <p id="configModalError" class="error-text" style="display: none"></p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline" onclick="closeConfigModal()">
+            取消
+          </button>
+          <button
+            class="btn btn-primary"
+            id="configSaveBtn"
+            onclick="saveConfig()"
+          >
+            保存
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 移动端底部导航 -->
+    <nav class="bottom-nav">
+      <a href="/" class="nav-link">
+        <span class="material-icons">home</span>
+        首页
+      </a>
+      <div class="menu-trigger" id="menuTrigger">
+        <span class="material-icons">apps</span>
+        <span class="menu-label">工作区</span>
+      </div>
+      <a href="/pricing" class="nav-link">
+        <span class="material-icons">credit_card</span>
+        充值
+      </a>
+    </nav>
+
+    <!-- 工作区弹出菜单 -->
+    <div class="workspace-menu" id="workspaceMenu">
+      <div class="menu-overlay" id="menuOverlay"></div>
+      <div class="menu-content">
+        <div class="menu-header">
+          <span>工作区</span>
+          <button class="menu-close" onclick="closeWorkspaceMenu()">
+            <span class="material-icons">close</span>
+          </button>
+        </div>
+        <div class="menu-list">
+          <a
+            href="#"
+            class="menu-item active"
+            onclick="switchSection('generator', event)"
+          >
+            <span class="material-icons">auto_awesome</span>
+            <span>生成文章</span>
+          </a>
+          <a
+            href="#"
+            class="menu-item"
+            onclick="switchSection('results', event)"
+          >
+            <span class="material-icons">history</span>
+            <span>生成记录</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
