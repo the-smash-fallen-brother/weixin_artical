@@ -1172,7 +1172,7 @@
 
           <!-- 已登录显示 -->
           <div id="navUser" class="user-area" style="display: none">
-            <a href="/workspace" class="nav-link">工作区</a>
+            <a href="/workspace" class="nav-link">草稿箱</a>
             <div
               class="user-info"
               id="userInfoBtn"
@@ -1217,7 +1217,7 @@
           <h1>AI 一键生成微信公众号文章</h1>
           <p>输入主题，自动生成封面配图、完整文章，一键创建微信草稿</p>
           <div class="hero-buttons">
-            <a href="#create" class="btn btn-primary">开始创作</a>
+            <a href="#create" class="btn btn-primary">快速体验</a>
             <a href="/guide" class="btn btn-outline">查看教程</a>
           </div>
         </section>
@@ -1435,7 +1435,7 @@
       </a>
       <a href="/workspace" class="nav-link">
         <span class="material-icons">dashboard</span>
-        工作区
+        草稿箱
       </a>
       <a href="/pricing" class="nav-link">
         <span class="material-icons">credit_card</span>
@@ -1741,6 +1741,14 @@
           if (data.success) {
             // 更新本地存储
             localStorage.setItem("user", JSON.stringify(data.user));
+
+            // 保存微信凭证到 localStorage
+            if (data.user.wechat_appid) {
+              localStorage.setItem("wechat_appid", data.user.wechat_appid);
+            }
+            if (data.user.app_secret) {
+              localStorage.setItem("wechat_appsecret", data.user.app_secret);
+            }
 
             // 更新表单值
             document.getElementById("appid").value =

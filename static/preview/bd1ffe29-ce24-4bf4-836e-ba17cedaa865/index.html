@@ -1,0 +1,163 @@
+<h1 style="font-size:20px;color:#2A2A2A;font-weight:bold;text-align:center;margin:15px 0;">OpenClaw部署指南</h1>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">OpenClaw作为一款本地化AI智能体工具，凭借其零基础、易于操作的特点吸引了众多用户的关注与实践。无论你是技术小白还是资深使用者，了解如何正确地进行OpenClaw的本地部署都将大幅提高你的工作效率。本文将详细解析从安装到使用整个流程，并提供了一系列常见问题解决方案，帮助大家顺利上手。</p>
+
+<h2 style="font-size:18px;color:#4A90E2;font-weight:bold;margin:12px 0;">开始之前的准备</h2>
+
+<p style="text-align:center;margin:10px 0;"><img src="http://mmbiz.qpic.cn/sz_mmbiz_jpg/B3DsqfUY7upciblCO8xyibKMgMkqFJjChicU9kW4gF3DHSJt6ooJcumDVxfxz5SKgQcA1CyXO3vkcyjFkAX7OWFiaEyjWRKkpFzwwcS9EOlDUQw/0?from=appmsg" style="max-width:100%;height:auto;"></p>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">在正式开始之前，建议您先做好以下准备工作：</p>
+
+<ul style="margin:10px 0;padding-left:20px;"><li style="font-size:16px;color:#333333;line-height:1.6;margin:5px 0;">CPU ≥ 2核</li><li style="font-size:16px;color:#333333;line-height:1.6;margin:5px 0;">内存 ≥ 4GB</li><li style="font-size:16px;color:#333333;line-height:1.6;margin:5px 0;">硬盘剩余空间 ≥ 10GB（对于部署大模型的用户需额外确保内存或存储资源充足）</li><li style="font-size:16px;color:#333333;line-height:1.6;margin:5px 0;">支持的操作系统版本如Windows 10/11、macOS 12+或主流Linux发行版（如Ubuntu 22.04）</li><li style="font-size:16px;color:#333333;line-height:1.6;margin:5px 0;">关闭所有可能影响下载和执行进程的杀毒软件与后台进程</li></ul>
+
+<h2 style="font-size:18px;color:#4A90E2;font-weight:bold;margin:12px 0;">核心部署步骤</h2>
+
+<p style="text-align:center;margin:10px 0;"><img src="http://mmbiz.qpic.cn/mmbiz_jpg/B3DsqfUY7uqXibtrdRfu5YhgRQpY7nKGWZydwlW3GWR5AAibdCJibnh1U6TT1diaICfqyk7b3nOxGelQS7QOv8I0QYCo6piaZjx4ibiaLdUsVvia2X8/0?from=appmsg" style="max-width:100%;height:auto;"></p>
+
+<h3 style="font-size:16px;color:#2A2A2A;font-weight:bold;margin:10px 0;">Step 1: 下载最新版OpenClaw安装文件</h3>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">在官方网站或者开源平台获取最新的OpenClaw安装包，确保是安全且未经篡改的源。</p>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">```bash</p>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">https://github.com/openclaw-project/download/releases/latest</p>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">```</p>
+
+<h3 style="font-size:16px;color:#2A2A2A;font-weight:bold;margin:10px 0;">Step 2: 选择合适的安装路径</h3>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">考虑到资源管理及程序兼容性问题，请将下载到的压缩包解压至一个<strong>纯英文路径</strong>中。推荐路径如D:\OpenClaw或~/openclaw（Mac/Linux用户）。</p>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">注意：绝对禁止包含中文字符、空格以及其他特殊符号，否则可能导致部署失败。</p>
+
+<h2 style="font-size:18px;color:#4A90E2;font-weight:bold;margin:12px 0;">核心内容说明</h2>
+
+<p style="text-align:center;margin:10px 0;"><img src="http://mmbiz.qpic.cn/mmbiz_jpg/B3DsqfUY7uo8YST0CDILriaia2ll1dSBplJI30LJG0peO6nYz7gqU1hWUib5rFPLmGEK3q4hkeJetOAChZmm1AuqoLPeCb21wstb9GJTOAwQCw/0?from=appmsg" style="max-width:100%;height:auto;"></p>
+
+<h3 style="font-size:16px;color:#2A2A2A;font-weight:bold;margin:10px 0;">2.1 设置安装路径</h3>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">在文件解压后的主目录中，打开`config.ini`配置文件，在其中指定合适的安装路径。确保该路径满足上述要求，并避免不必要的风险。</p>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">```ini</p>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">Path = "D:\OpenClaw\clawd-main"</p>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">```</p>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">此外，请不要将服务部署于C盘内。对于Linux用户可指定如下路径：</p>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">```bash</p>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">Path = "/path/to/installation/directory/clawd-main/"</p>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">```</p>
+
+<h3 style="font-size:16px;color:#2A2A2A;font-weight:bold;margin:10px 0;">2.2 启动安装程序</h3>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">通过双击`start.sh`(或相应的操作系统自包含启动脚本)来运行OpenClaw初始化服务。</p>
+
+<blockquote style="font-size:15px;color:#555555;padding:10px 15px;background:#f6f6f6;margin:10px 0;">注意：在首次执行时可能会遇到一些错误提示，特别是与依赖包缺失有关的问题。这些情况请按照错误提示来进行针对性配置。</blockquote>
+
+<h2 style="font-size:18px;color:#4A90E2;font-weight:bold;margin:12px 0;">执行部署</h2>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">#### 3.1 检测环境并补充缺失依赖</p>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">在安装过程中，系统将自动检测当前操作系统的运行环境，并根据实际情况进行必要的软件或包补全。</p>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">```log</p>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">Checking dependencies...</p>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">Dependency 'python3' is found.</p>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">Missing dependency: 'gcc'. Installing now...</p>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">```</p>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">#### 3.2 部署核心项目文件与安装浏览器控制工具</p>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">完成上述步骤后，系统将依次部署OpenClaw的核心组件，并安装所需的辅助工具用于实现自动化操作。</p>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">```log</p>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">Downloading and installing necessary packages...</p>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">Gateway service has been initialized successfully.</p>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">```</p>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">#### 3.3 生成配置文件并注册信息</p>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">这一步骤主要用于设置启动项和环境变量等参数。确保所有生成的脚本以及环境变量均符合预期，否则可能影响后续服务运行。</p>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">```bash</p>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">Creating desktop shortcut and registering with system...</p>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">Shortcut created at Desktop: OpenClaw.desktop.</p>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">```</p>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">#### 3.4 启动服务与初始化界面</p>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">最后一步是启动OpenClaw主程序及Gateway网关服务。注意观察界面上的状态提示，直至看到“Gateway 在线”字样说明完成初步配置。</p>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">```log</p>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">Starting OpenClaw...</p>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">Gateway is online now!</p>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">```</p>
+
+<h3 style="font-size:16px;color:#2A2A2A;font-weight:bold;margin:10px 0;">首次启动时的延迟现象</h3>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">首次运行OpenClaw可能会遇到加载速度较慢的问题，这是由于需要从远程服务器下载并初始化依赖项。一般情况下，整个部署过程应在3至5分钟内完成，具体时间视电脑硬件性能而定。</p>
+
+<blockquote style="font-size:15px;color:#555555;padding:10px 15px;background:#f6f6f6;margin:10px 0;">尽管此阶段可能出现较长等待时间，但在后续重新加载时将变得非常迅速。</blockquote>
+
+<h2 style="font-size:18px;color:#4A90E2;font-weight:bold;margin:12px 0;">4. 使用OpenClaw</h2>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">首次连接后需耐心等待初始化加载完成（建议保持至少1-2分钟后可开始尝试发送指令）。此时您已经可以享受到由AI驱动的高效办公助手带来的便利了！输入如文本中所示的任务描述即可让OpenClaw代为主动处理。</p>
+
+<h3 style="font-size:16px;color:#2A2A2A;font-weight:bold;margin:10px 0;">4.1 常用指令示例</h3>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">例如您可以试验类似以下操作：</p>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">```text</p>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">帮我整理 D 盘下载文件夹里的图片，按日期分类，新建对应文件夹存放。</p>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">```</p>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">或者：</p>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">```text</p>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">打开浏览器，搜索 2026 年 AI 发展趋势，将相关信息整理成 Excel 表格，保存到桌面。</p>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">```</p>
+
+<h2 style="font-size:18px;color:#4A90E2;font-weight:bold;margin:12px 0;">常见问题与解决方案</h2>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">对于初次使用者来说，有时会遇到一些小插曲。下面列出了几个常见难题及其对应解决策略：</p>
+
+<ul style="margin:10px 0;padding-left:20px;"><li style="font-size:16px;color:#333333;line-height:1.6;margin:5px 0;">**Q1: 启动被杀毒软件拦截**</li><li style="font-size:16px;color:#333333;line-height:1.6;margin:5px 0;">解决方式：彻底关闭所有相关的安全防护工具，并重新解压安装包后再次执行主启动脚本；若文件已被隔离，需手动恢复至原位置。</li></ul>
+
+<ul style="margin:10px 0;padding-left:20px;"><li style="font-size:16px;color:#333333;line-height:1.6;margin:5px 0;">**Q2: 安装路径中包含中文或特殊符号错误提示**</li><li style="font-size:16px;color:#333333;line-height:1.6;margin:5px 0;">解决方案：请务必按照手册将整个路径更改为标准英文格式并重新启动安装过程。</li></ul>
+
+<ul style="margin:10px 0;padding-left:20px;"><li style="font-size:16px;color:#333333;line-height:1.6;margin:5px 0;">**Q3: Gateway 长时间未在线状态持续离线**</li><li style="font-size:16px;color:#333333;line-height:1.6;margin:5px 0;">监控情况是否因杀毒软件或文件名中的非法字符引起；有时重启Gateway服务也会产生积极效果。</li></ul>
+
+<ul style="margin:10px 0;padding-left:20px;"><li style="font-size:16px;color:#333333;line-height:1.6;margin:5px 0;">**Q4: 第一次启动缓慢甚至卡顿**</li><li style="font-size:16px;color:#333333;line-height:1.6;margin:5px 0;">这是正常的现象，因为首次加载所需从云端拉取大量数据；重复几次应该可以加速至接近即时响应。</li></ul>
+
+<p style="font-size:16px;color:#333333;line-height:1.6;margin:8px 0;">总而言之，遵循以上指导将能大大简化OpenClaw的部署流程。当然如果您在后续使用过程中遇到更多挑战也不必担心。未来我们将继续带来更多相关支持资料并且及时更新指南来帮助大家克服一切障碍！</p><p style="margin:20px 0;border-top:1px solid #EAEAEA;"></p>
+    <p style="font-size:15px;color:#4A90E2;text-align:center;margin:15px 0;">
+        感谢阅读，喜欢本文可以点赞 + 收藏 + 转发<br>
+        关注我，持续分享更多优质内容～
+    </p>
+    
+    <p style="font-size:14px;color:#888888;text-align:right;margin:20px 0;">
+        作者：AI助手 | 编辑：AI助手<br>
+        来源：原创（如需转载请注明出处）
+    </p>
+    

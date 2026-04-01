@@ -418,7 +418,15 @@
       const savedToken = localStorage.getItem("token");
       const savedUser = localStorage.getItem("user");
       if (savedToken && savedUser) {
-        location.href = "/workspace";
+        // 自动保存微信凭证
+        try {
+          const user = JSON.parse(savedUser);
+          if (user.wechat_appid)
+            localStorage.setItem("wechat_appid", user.wechat_appid);
+          if (user.app_secret)
+            localStorage.setItem("wechat_appsecret", user.app_secret);
+        } catch (e) {}
+        location.href = "/";
       }
 
       function showError(msg) {
@@ -461,9 +469,17 @@
             localStorage.setItem("user", JSON.stringify(data.user));
             localStorage.setItem("isLoggedIn", "true");
 
+            // 自动保存微信凭证
+            if (data.user && data.user.wechat_appid) {
+              localStorage.setItem("wechat_appid", data.user.wechat_appid);
+            }
+            if (data.user && data.user.app_secret) {
+              localStorage.setItem("wechat_appsecret", data.user.app_secret);
+            }
+
             showToast("登录成功！", true);
             setTimeout(() => {
-              location.href = "/workspace";
+              location.href = "/";
             }, 500);
           } else {
             showError(data.message || "登录失败，请检查邮箱和密码");

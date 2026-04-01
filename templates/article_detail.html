@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>文章详情 - 公众号智作</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Icons&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #4a90e2;
+        --primary-dark: #3a7bc8;
+        --primary-light: #e8f1fb;
+        --success: #52c41a;
+        --error: #ff4d4f;
+        --gray-50: #fafafa;
+        --gray-100: #f5f5f5;
+        --gray-200: #e8e8e8;
+        --gray-300: #d9d9d9;
+        --gray-400: #bfbfbf;
+        --gray-500: #8c8c8c;
+        --gray-600: #595959;
+        --gray-700: #434343;
+        --gray-800: #1f1f1f;
+        --gray-900: #0a0a0a;
+        --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        --radius: 8px;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+          "Microsoft YaHei", sans-serif;
+        background: var(--gray-50);
+        color: var(--gray-800);
+        min-height: 100vh;
+      }
+
+      /* 顶部导航 */
+      .navbar {
+        background: white;
+        box-shadow: var(--shadow);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .navbar-inner {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 0 20px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .back-btn {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        text-decoration: none;
+        color: var(--gray-600);
+        padding: 8px 12px;
+        border-radius: var(--radius);
+        transition: all 0.2s;
+      }
+
+      .back-btn:hover {
+        background: var(--gray-100);
+        color: var(--primary);
+      }
+
+      .navbar-title {
+        flex: 1;
+        font-size: 16px;
+        font-weight: 500;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      /* 主容器 */
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 30px 20px;
+      }
+
+      /* 加载状态 */
+      .loading {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 60px;
+      }
+
+      .loading-spinner {
+        width: 40px;
+        height: 40px;
+        border: 3px solid var(--gray-200);
+        border-top-color: var(--primary);
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* 文章卡片 */
+      .article-card {
+        background: white;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+
+      .article-cover {
+        width: 100%;
+        height: 300px;
+        background: var(--gray-100);
+      }
+
+      .article-cover img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .article-cover-placeholder {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--gray-400);
+        font-size: 48px;
+      }
+
+      .article-header {
+        padding: 30px;
+        border-bottom: 1px solid var(--gray-100);
+      }
+
+      .article-title {
+        font-size: 24px;
+        font-weight: 600;
+        color: var(--gray-900);
+        line-height: 1.4;
+        margin-bottom: 16px;
+      }
+
+      .article-meta {
+        display: flex;
+        gap: 20px;
+        font-size: 14px;
+        color: var(--gray-500);
+      }
+
+      .article-meta span {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .article-content {
+        padding: 30px;
+        font-size: 16px;
+        line-height: 1.8;
+        color: var(--gray-700);
+      }
+
+      .article-content p {
+        margin-bottom: 16px;
+      }
+
+      .article-content img {
+        max-width: 100%;
+        height: auto;
+        margin: 20px 0;
+        border-radius: var(--radius);
+      }
+
+      /* 操作按钮 */
+      .article-actions {
+        padding: 20px 30px;
+        background: var(--gray-50);
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 20px;
+        border: none;
+        border-radius: var(--radius);
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.2s;
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background: var(--primary-dark);
+      }
+
+      .btn-outline {
+        background: white;
+        color: var(--gray-600);
+        border: 1px solid var(--gray-300);
+      }
+
+      .btn-outline:hover {
+        border-color: var(--primary);
+        color: var(--primary);
+      }
+
+      /* Toast */
+      .toast {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%) translateY(100px);
+        background: var(--gray-800);
+        color: white;
+        padding: 12px 24px;
+        border-radius: var(--radius);
+        font-size: 14px;
+        opacity: 0;
+        transition: all 0.3s;
+        z-index: 1000;
+      }
+
+      .toast.show {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+      }
+
+      .toast.success {
+        background: var(--success);
+      }
+
+      .toast.error {
+        background: var(--error);
+      }
+
+      /* 错误状态 */
+      .error-state {
+        text-align: center;
+        padding: 60px 20px;
+      }
+
+      .error-state .material-icons {
+        font-size: 64px;
+        color: var(--gray-300);
+      }
+
+      .error-state h3 {
+        font-size: 18px;
+        color: var(--gray-600);
+        margin: 16px 0 8px;
+      }
+
+      .error-state p {
+        color: var(--gray-500);
+        font-size: 14px;
+      }
+
+      /* 移动端适配 */
+      @media (max-width: 768px) {
+        .container {
+          padding: 16px 12px;
+        }
+
+        .navbar-inner {
+          padding: 0 12px;
+          height: 50px;
+        }
+
+        .back-btn {
+          padding: 8px;
+          font-size: 14px;
+        }
+
+        .back-btn .material-icons {
+          font-size: 20px;
+        }
+
+        .navbar-title {
+          font-size: 14px;
+        }
+
+        .article-cover {
+          height: 180px;
+        }
+
+        .article-header {
+          padding: 16px;
+        }
+
+        .article-title {
+          font-size: 18px;
+          line-height: 1.5;
+          margin-bottom: 12px;
+        }
+
+        .article-meta {
+          flex-direction: column;
+          gap: 8px;
+          font-size: 13px;
+        }
+
+        .article-content {
+          padding: 16px;
+          font-size: 15px;
+          line-height: 1.75;
+        }
+
+        .article-content img {
+          margin: 16px 0;
+          border-radius: 4px;
+        }
+
+        .article-actions {
+          padding: 12px 16px;
+          flex-direction: column;
+        }
+
+        .article-actions .btn {
+          width: 100%;
+          justify-content: center;
+          padding: 12px 16px;
+          font-size: 14px;
+        }
+
+        .loading {
+          padding: 40px;
+        }
+
+        .error-state {
+          padding: 40px 16px;
+        }
+
+        .error-state .material-icons {
+          font-size: 48px;
+        }
+
+        .error-state h3 {
+          font-size: 16px;
+        }
+
+        .toast {
+          left: 12px;
+          right: 12px;
+          transform: translateX(0) translateY(100px);
+          text-align: center;
+        }
+
+        .toast.show {
+          transform: translateX(0) translateY(0);
+        }
+      }
+
+      /* 超小屏幕 */
+      @media (max-width: 375px) {
+        .article-cover {
+          height: 150px;
+        }
+
+        .article-title {
+          font-size: 16px;
+        }
+
+        .article-content {
+          font-size: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 顶部导航 -->
+    <nav class="navbar">
+      <div class="navbar-inner">
+        <a href="/workspace" class="back-btn">
+          <span class="material-icons">arrow_back</span>
+          返回
+        </a>
+        <div class="navbar-title" id="navTitle">文章详情</div>
+      </div>
+    </nav>
+
+    <!-- 主内容 -->
+    <div class="container" id="content">
+      <div class="loading">
+        <div class="loading-spinner"></div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+      // 获取URL参数
+      const urlParams = new URLSearchParams(window.location.search);
+      const appid =
+        urlParams.get("appid") || localStorage.getItem("wechat_appid") || "";
+      const appsecret =
+        urlParams.get("appsecret") ||
+        localStorage.getItem("wechat_appsecret") ||
+        "";
+      const mediaId = window.location.pathname.split("/article/")[1];
+
+      // Toast提示
+      function showToast(msg, type = "info") {
+        const toast = document.getElementById("toast");
+        toast.textContent = msg;
+        toast.className = "toast " + type + " show";
+        setTimeout(() => toast.classList.remove("show"), 3000);
+      }
+
+      // 加载文章详情
+      async function loadArticle() {
+        const content = document.getElementById("content");
+
+        if (!appid || !appsecret || !mediaId) {
+          content.innerHTML = `
+                    <div class="error-state">
+                        <span class="material-icons">error</span>
+                        <h3>参数错误</h3>
+                        <p>缺少必要的请求参数</p>
+                        <a href="/workspace" class="btn btn-primary" style="margin-top:20px">返回草稿箱</a>
+                    </div>
+                `;
+          return;
+        }
+
+        try {
+          const res = await fetch(
+            `/api/draft/${mediaId}?appid=${appid}&appsecret=${appsecret}`,
+          );
+          const data = await res.json();
+
+          if (data.success) {
+            renderArticle(data);
+          } else {
+            content.innerHTML = `
+                        <div class="error-state">
+                            <span class="material-icons">error</span>
+                            <h3>加载失败</h3>
+                            <p>${data.error || "无法获取文章详情"}</p>
+                            <a href="/workspace" class="btn btn-primary" style="margin-top:20px">返回草稿箱</a>
+                        </div>
+                    `;
+          }
+        } catch (e) {
+          content.innerHTML = `
+                    <div class="error-state">
+                        <span class="material-icons">wifi_off</span>
+                        <h3>网络错误</h3>
+                        <p>请检查网络连接后重试</p>
+                        <a href="/workspace" class="btn btn-primary" style="margin-top:20px">返回草稿箱</a>
+                    </div>
+                `;
+        }
+      }
+
+      // 渲染文章
+      function renderArticle(data) {
+        const content = document.getElementById("content");
+        document.getElementById("navTitle").textContent =
+          data.title || "文章详情";
+
+        content.innerHTML = `
+                <div class="article-card">
+                    <div class="article-cover">
+                        ${
+                          data.thumb_url
+                            ? `<img src="${data.thumb_url}" alt="封面">`
+                            : `<div class="article-cover-placeholder"><span class="material-icons">image</span></div>`
+                        }
+                    </div>
+                    <div class="article-header">
+                        <h1 class="article-title">${data.title || "无标题"}</h1>
+                        <div class="article-meta">
+                            ${data.author ? `<span><span class="material-icons" style="font-size:16px">person</span> ${data.author}</span>` : ""}
+                            ${data.digest ? `<span><span class="material-icons" style="font-size:16px">notes</span> ${data.digest}</span>` : ""}
+                        </div>
+                    </div>
+                    <div class="article-content">
+                        ${data.content || "<p>暂无内容</p>"}
+                    </div>
+                    <div class="article-actions">
+                        <a href="/workspace" class="btn btn-outline">
+                            <span class="material-icons">arrow_back</span> 返回草稿箱
+                        </a>
+                        ${
+                          data.url
+                            ? `
+                            <a href="${data.url}" target="_blank" class="btn btn-primary">
+                                <span class="material-icons">open_in_new</span> 在微信中查看
+                            </a>
+                        `
+                            : ""
+                        }
+                        <button class="btn btn-outline" onclick="copyContent()">
+                            <span class="material-icons">content_copy</span> 复制内容
+                        </button>
+                    </div>
+                </div>
+            `;
+
+        // 保存内容供复制使用
+        window.articleContent = data.content;
+      }
+
+      // 复制内容
+      function copyContent() {
+        const content = window.articleContent;
+        if (!content) {
+          showToast("没有可复制的内容", "error");
+          return;
+        }
+
+        // 简单处理HTML标签
+        const tempDiv = document.createElement("div");
+        tempDiv.innerHTML = content;
+        const text = tempDiv.textContent || tempDiv.innerText;
+
+        navigator.clipboard
+          .writeText(text)
+          .then(() => {
+            showToast("内容已复制到剪贴板", "success");
+          })
+          .catch(() => {
+            showToast("复制失败，请手动选择复制", "error");
+          });
+      }
+
+      // 页面加载
+      document.addEventListener("DOMContentLoaded", loadArticle);
+    </script>
+  </body>
+</html>

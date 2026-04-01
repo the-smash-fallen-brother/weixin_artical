@@ -1,0 +1,19 @@
+# Web serving
+flask>=3.0.0
+flask-sqlalchemy>=3.1.0
+flask-login>=0.6.0
+
+# HTTP requests
+requests>=2.31.0
+
+# Image processing
+pillow>=10.0.0
+
+# AI/ML
+ollama>=0.1.0
+
+# Search
+ddgs>=5.0.0
+
+# HTML parsing
+beautifulsoup4>=4.12.0
