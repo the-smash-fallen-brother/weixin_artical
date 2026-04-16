@@ -30,6 +30,25 @@ def create_app():
     # 创建数据库表
     with app.app_context():
         db.create_all()
+        # 迁移：确保 ai_models 表有 model_type 列
+        migrate_ai_models_table()
         print("[OK] Database initialized")
 
     return app
+
+
+def migrate_ai_models_table():
+    """迁移 ai_models 表，添加 model_type 列（如果不存在）"""
+    try:
+        from sqlalchemy import inspect
+        inspector = inspect(db.engine)
+        columns = [col['name'] for col in inspector.get_columns('ai_models')]
+        if 'model_type' not in columns:
+            db.session.execute(db.text(
+                "ALTER TABLE ai_models ADD COLUMN model_type VARCHAR(20) DEFAULT 'text' NOT NULL"
+            ))
+            db.session.commit()
+            print("[Migration] Added model_type column to ai_models")
+    except Exception as e:
+        print(f"[Migration] Warning: {e}")
+        db.session.rollback()

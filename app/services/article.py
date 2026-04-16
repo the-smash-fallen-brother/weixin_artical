@@ -10,6 +10,14 @@ from bs4 import BeautifulSoup
 from app.services.cover import PremiumCoverGenerator
 from app.services.image import BaiduImageCrawler
 from app.services.wechat_api import get_access_token, upload_image_for_content, upload_image, create_draft, publish_article
+from app.services.ai_models import (
+    call_text_model,
+    call_local_ollama,
+    call_image_model,
+    generate_cover_with_ai,
+    search_with_user_config,
+    search_with_ddg
+)
 
 
 ########################################
@@ -326,19 +334,17 @@ def search_facts(topic, num_results=8, fetch_full_content=True):
 ########################################
 # 生成文章（Markdown）
 ########################################
-def generate_article(topic, config, word_count=1000, enable_search=True):
+def generate_article(topic, config, word_count=1000, enable_search=True, api_model=None):
     """
-    调用 OLLAMA 生成文章
+    调用大模型生成文章
     参数:
         topic: 文章主题
         config: Flask配置字典
         word_count: 文章字数要求
         enable_search: 是否启用联网搜索获取事实依据
+        api_model: API模型配置 dict，包含 api_url, api_key, model_id, provider
+                   如果为 None，则使用本地 Ollama
     """
-    # 使用 .get() 方法安全获取配置，支持字典式访问
-    ollama_url = config.get('OLLAMA_URL', "http://localhost:11434/v1/chat/completions")
-    model_name = config.get('MODEL_NAME', "qwen2.5:7b-instruct")
-
     # 联网搜索获取事实依据
     search_context = ""
     if enable_search:
@@ -377,33 +383,17 @@ def generate_article(topic, config, word_count=1000, enable_search=True):
 - 段落之间用空行分隔
 请直接输出Markdown文本，不要包含代码块。"""
 
-    payload = {
-        "model": model_name,
-        "messages": [
-            {
-                "role": "user",
-                "content": prompt
-            }
-        ]
-    }
+    # 判断使用本地还是API
+    if api_model:
+        # 使用API模型
+        return call_text_model(prompt, api_model)
+    else:
+        # 使用本地 Ollama
+        return call_local_ollama(prompt, config)
 
-    try:
-        print(f"正在调用 OLLAMA → URL: {ollama_url} | 模型: {model_name}")
-        res = requests.post(ollama_url, json=payload, timeout=120).json()
 
-        if "choices" not in res or not res["choices"]:
-            raise Exception(f"OLLAMA 返回格式错误: {res}")
-
-        article = res["choices"][0]["message"]["content"]
-        print("✅ OLLAMA 文章生成成功（长度: {} 字符）".format(len(article)))
-        return article
-
-    except requests.exceptions.ConnectionError:
-        raise Exception("无法连接到 OLLAMA 服务。请确认 ollama serve 已运行，且地址为 http://localhost:11434")
-    except requests.exceptions.Timeout:
-        raise Exception("OLLAMA 请求超时，可能是模型正在加载或资源不足")
-    except Exception as e:
-        raise Exception(f"OLLAMA 调用失败: {str(e)}")
+# 从 ai_models 导入搜索函数
+from app.services.ai_models import search_with_api_model, search_with_ddg
 
 
 def generate_article_with_template(topic, category, template_id, config, extra_prompt="", word_count=1500):
@@ -873,7 +863,7 @@ def build_final_html(article_html):
 ########################################
 # 主生成函数（被 routes.py 调用）
 ########################################
-def generate_full_article(topic, appid, app_secret, temp_dir, config, image_count=0, word_count=1000, enable_search=True):
+def generate_full_article(topic, appid, app_secret, temp_dir, config, image_count=0, word_count=1000, enable_search=True, api_model=None):
     """
     生成完整文章
     参数:
@@ -885,6 +875,7 @@ def generate_full_article(topic, appid, app_secret, temp_dir, config, image_coun
         image_count: 图片数量 (0表示不限，由AI自主决策)
         word_count: 文章字数要求
         enable_search: 是否启用联网搜索获取事实依据
+        api_model: API模型配置 dict，如果为 None 则使用本地 Ollama
     """
     # 1. 生成封面
     cover_gen = PremiumCoverGenerator(900, 500)
@@ -901,6 +892,11 @@ def generate_full_article(topic, appid, app_secret, temp_dir, config, image_coun
     print(f"✅ 高级封面已生成：{cover_path}")
 
     # 2. 生成文章 (传入字数要求，启用联网搜索)
+    if api_model:
+        print(f"🤖 使用 API 模型: {api_model.get('model_id', 'unknown')}")
+    else:
+        print("🖥️ 使用本地 Ollama 模型")
+    article_md = generate_article(topic, config, word_count=word_count, enable_search=enable_search, api_model=api_model)
     print("正在生成文章内容...")
     article_md = generate_article(topic, config, word_count=word_count, enable_search=enable_search)
 

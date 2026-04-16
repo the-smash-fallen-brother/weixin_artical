@@ -63,6 +63,12 @@ def pricing_page():
     return render_template('pricing.html')
 
 
+@main.route('/apikey')
+def apikey_page():
+    """密钥管理页面"""
+    return render_template('apikey.html')
+
+
 @main.route('/workspace')
 def workspace_page():
     """工作区页面 - 草稿列表"""
@@ -106,20 +112,41 @@ def get_thumb_image(thumb_media_id):
             if data.get('errcode'):
                 return f"获取失败: {data.get('errmsg', '')}", 500
 
+        # 检测图片格式
+        image_content = resp.content
+        if len(image_content) > 0:
+            # 检测PNG (PNG: 89 50 4E 47)
+            if image_content[:4] == b'\x89PNG':
+                ext = 'png'
+                mime_type = 'image/png'
+            # 检测JPEG (FF D8 FF)
+            elif image_content[:3] == b'\xff\xd8\xff':
+                ext = 'jpg'
+                mime_type = 'image/jpeg'
+            # 检测GIF (47 49 46 38)
+            elif image_content[:4] == b'GIF8':
+                ext = 'gif'
+                mime_type = 'image/gif'
+            else:
+                ext = 'jpg'
+                mime_type = 'image/jpeg'
+        else:
+            return "图片内容为空", 500
+
         # 保存到本地
         thumb_dir = os.path.join(current_app.root_path, '../static/thumbs')
         os.makedirs(thumb_dir, exist_ok=True)
 
         # 检查是否有缓存
-        cache_file = os.path.join(thumb_dir, f"{thumb_media_id}.jpg")
+        cache_file = os.path.join(thumb_dir, f"{thumb_media_id}.{ext}")
         if os.path.exists(cache_file):
-            return send_file(cache_file)
+            return send_file(cache_file, mimetype=mime_type)
 
         # 保存新文件
         with open(cache_file, 'wb') as f:
-            f.write(resp.content)
+            f.write(image_content)
 
-        return send_file(cache_file)
+        return send_file(cache_file, mimetype=mime_type)
 
     except Exception as e:
         import traceback
@@ -343,9 +370,293 @@ def draft_count():
         return response, 500
 
 
+# ============ AI模型管理 API ============
+
+def get_current_user_id():
+    """获取当前用户ID"""
+    # 从session获取
+    user_id = session.get('user_id')
+    if user_id:
+        return user_id
+
+    # 从请求头Authorization获取
+    from flask import request as flask_request
+    auth_header = flask_request.headers.get('Authorization', '')
+
+    if auth_header.startswith('Bearer '):
+        token = auth_header[7:]
+        user = User.query.filter_by(auth_token=token).first()
+        if user and user.token_expires_at and user.token_expires_at > datetime.utcnow():
+            return user.id
+    return None
+
+
+@main.route('/api/models', methods=['GET'])
+def get_models():
+    """获取用户所有AI模型配置"""
+    user_id = get_current_user_id()
+    if not user_id:
+        return jsonify({"error": "请先登录"}), 401
+
+    model_type = request.args.get('type')  # 可选：text, generation, search
+
+    from app.models import AIModel
+    models = AIModel.get_all(user_id, model_type=model_type)
+
+    return jsonify({
+        "success": True,
+        "models": [m.to_dict() for m in models]
+    })
+
+
+@main.route('/api/models', methods=['POST'])
+def create_model():
+    """创建AI模型配置"""
+    user_id = get_current_user_id()
+    if not user_id:
+        return jsonify({"error": "请先登录"}), 401
+
+    data = request.get_json() or {}
+    name = data.get('name', '').strip()
+    model_type = data.get('model_type', 'text').strip()  # text, generation, search
+    provider = data.get('provider', '').strip()
+    api_url = data.get('api_url', '').strip()
+    api_key = data.get('api_key', '').strip()
+    model_id = data.get('model_id', '').strip()
+    is_default = data.get('is_default', False)
+
+    # 验证model_type
+    if model_type not in ['text', 'generation', 'search']:
+        model_type = 'text'
+
+    if not name or not provider or not api_url or not api_key or not model_id:
+        return jsonify({"error": "缺少必要参数"}), 400
+
+    from app.models import AIModel, db
+    import base64
+
+    # 加密存储密钥
+    encrypted_key = base64.b64encode(api_key.encode()).decode()
+
+    model = AIModel(
+        user_id=user_id,
+        name=name,
+        model_type=model_type,
+        provider=provider,
+        api_url=api_url,
+        api_key=encrypted_key,
+        model_id=model_id,
+        is_default=is_default
+    )
+
+    # 如果设为默认，先取消其他同类型的默认
+    if is_default:
+        AIModel.query.filter_by(user_id=user_id, model_type=model_type, is_default=True).update({'is_default': False})
+
+    db.session.add(model)
+    db.session.commit()
+
+    return jsonify({
+        "success": True,
+        "model": model.to_dict()
+    })
+
+
+@main.route('/api/models/<int:model_id>', methods=['PUT'])
+def update_model(model_id):
+    """更新AI模型配置"""
+    user_id = get_current_user_id()
+    if not user_id:
+        return jsonify({"error": "请先登录"}), 401
+
+    from app.models import AIModel, db
+    import base64
+
+    model = AIModel.query.filter_by(id=model_id, user_id=user_id).first()
+    if not model:
+        return jsonify({"error": "模型不存在"}), 404
+
+    data = request.get_json() or {}
+    if 'name' in data:
+        model.name = data['name'].strip()
+    if 'model_type' in data:
+        model.model_type = data['model_type'].strip()
+    if 'provider' in data:
+        model.provider = data['provider'].strip()
+    if 'api_url' in data:
+        model.api_url = data['api_url'].strip()
+    if 'api_key' in data and data['api_key']:
+        model.api_key = base64.b64encode(data['api_key'].encode()).decode()
+    if 'model_id' in data:
+        model.model_id = data['model_id'].strip()
+    if 'is_default' in data:
+        if data['is_default']:
+            AIModel.query.filter_by(user_id=user_id, model_type=model.model_type, is_default=True).update({'is_default': False})
+        model.is_default = data['is_default']
+    if 'is_active' in data:
+        model.is_active = data['is_active']
+
+    db.session.commit()
+
+    return jsonify({
+        "success": True,
+        "model": model.to_dict()
+    })
+
+
+@main.route('/api/models/<int:model_id>', methods=['DELETE'])
+def delete_model(model_id):
+    """删除AI模型配置"""
+    user_id = get_current_user_id()
+    if not user_id:
+        return jsonify({"error": "请先登录"}), 401
+
+    from app.models import AIModel, db
+
+    model = AIModel.query.filter_by(id=model_id, user_id=user_id).first()
+    if not model:
+        return jsonify({"error": "模型不存在"}), 404
+
+    db.session.delete(model)
+    db.session.commit()
+
+    return jsonify({
+        "success": True,
+        "message": "删除成功"
+    })
+
+
+@main.route('/api/models/<int:model_id>/set-default', methods=['POST'])
+def set_default_model(model_id):
+    """设为默认模型"""
+    user_id = get_current_user_id()
+    if not user_id:
+        return jsonify({"error": "请先登录"}), 401
+
+    from app.models import AIModel
+
+    model = AIModel.query.filter_by(id=model_id, user_id=user_id).first()
+    if not model:
+        return jsonify({"error": "模型不存在"}), 404
+
+    model.set_as_default()
+
+    return jsonify({
+        "success": True,
+        "message": "已设为默认模型"
+    })
+
+
+@main.route('/api/models/<int:model_id>/test', methods=['POST'])
+def test_model(model_id):
+    """测试API模型连接"""
+    user_id = get_current_user_id()
+    if not user_id:
+        return jsonify({"error": "请先登录"}), 401
+
+    from app.models import AIModel
+
+    model = AIModel.query.filter_by(id=model_id, user_id=user_id).first()
+    if not model:
+        return jsonify({"error": "模型不存在"}), 404
+
+    api_url = model.api_url
+    api_key = model.decrypt_key()
+    model_id_str = model.model_id
+    provider = model.provider
+    model_type = model.model_type
+
+    headers = {"Content-Type": "application/json"}
+    if provider in ['openai', 'qwen', 'deepseek', 'zhipu']:
+        headers["Authorization"] = f"Bearer {api_key}"
+
+    try:
+        # 根据模型类型选择测试方式
+        if model_type == 'generation':
+            # 测试图片生成模型
+            from app.services.ai_models import call_image_model
+            api_model = {
+                'api_url': api_url,
+                'api_key': api_key,
+                'model_id': model_id_str,
+                'provider': provider
+            }
+            # 使用简单的测试提示词
+            test_prompt = "A cute cat sitting on a windowsill, sunny day, photorealistic"
+            image = call_image_model(test_prompt, api_model, size=(512, 512))
+            if image:
+                # 返回图片的 base64 预览
+                import base64
+                from io import BytesIO
+                buffered = BytesIO()
+                image.save(buffered, format="PNG")
+                img_base64 = base64.b64encode(buffered.getvalue()).decode()
+                return jsonify({
+                    "success": True,
+                    "message": "图片生成成功！",
+                    "model_type": "generation",
+                    "image": f"data:image/png;base64,{img_base64}"
+                })
+            else:
+                return jsonify({"success": False, "error": "图片生成失败，请检查配置"})
+
+        elif model_type == 'search':
+            # 测试搜索API
+            from app.services.ai_models import call_search_api
+            api_model = {
+                'api_url': api_url,
+                'api_key': api_key,
+                'model_id': model_id_str,
+                'provider': provider
+            }
+            results = call_search_api("人工智能", api_model, max_results=3)
+            if results:
+                return jsonify({
+                    "success": True,
+                    "message": f"搜索成功，获得 {len(results)} 条结果",
+                    "model_type": "search",
+                    "results": results[:3]
+                })
+            else:
+                return jsonify({"success": False, "error": "搜索失败，请检查配置"})
+
+        else:
+            # 测试文本模型 (默认)
+            if provider == 'anthropic':
+                res = requests.post(
+                    f"{api_url}/v1/messages",
+                    headers={**headers, "x-api-key": api_key, "anthropic-version": "2023-06-01"},
+                    json={"model": model_id_str, "max_tokens": 100, "messages": [{"role": "user", "content": "你好，回复'测试成功'即可"}]},
+                    timeout=60
+                )
+                if res.status_code == 200:
+                    data = res.json()
+                    content = data.get("content", [{}])[0].get("text", "")
+                    return jsonify({"success": True, "message": "连接成功", "model_type": "text", "response": content})
+            else:
+                res = requests.post(
+                    f"{api_url}/v1/chat/completions",
+                    headers=headers,
+                    json={"model": model_id_str, "messages": [{"role": "user", "content": "你好，回复'测试成功'即可"}]},
+                    timeout=60
+                )
+
+            if res.status_code == 200:
+                data = res.json()
+                content = ""
+                if "choices" in data and data["choices"]:
+                    content = data["choices"][0].get("message", {}).get("content", "")
+                return jsonify({"success": True, "message": "连接成功", "model_type": "text", "response": content})
+            else:
+                return jsonify({"success": False, "error": f"HTTP {res.status_code}: {res.text[:200]}"})
+
+    except Exception as e:
+        return jsonify({"success": False, "error": str(e)})
+
+
 @main.route('/api/generate', methods=['POST'])
 def generate_article():
-    """生成文章API - 支持自定义图片数量和字数"""
+    """生成文章API - 支持自定义图片数量和字数和API模型"""
     data = request.get_json() or {}
 
     topic = data.get('topic', '').strip()
@@ -353,6 +664,8 @@ def generate_article():
     app_secret = data.get('appsecret', '').strip()
     image_count = data.get('image_count', 0)  # 0表示不限
     word_count = data.get('word_count', 1000)
+    use_api_model = data.get('use_api_model', False)  # 是否使用API模型
+    model_id = data.get('model_id')  # API模型ID
 
     if not topic or not appid or not app_secret:
         return jsonify({"error": "缺少必要参数"}), 400
@@ -364,12 +677,30 @@ def generate_article():
     if not can_use:
         return jsonify({"error": error_msg}), 429
 
+    # 获取API模型配置
+    api_model = None
+    if use_api_model and model_id:
+        from app.models import AIModel
+        user_id = get_current_user_id()
+        model = AIModel.query.filter_by(id=model_id, user_id=user_id, is_active=True).first()
+        if model:
+            api_model = {
+                'provider': model.provider,
+                'api_url': model.api_url,
+                'api_key': model.decrypt_key(),
+                'model_id': model.model_id,
+                'name': model.name
+            }
+            print(f"将使用API模型: {model.name}")
+        else:
+            print("指定的API模型不存在或未启用，将使用本地Ollama")
+
     request_id = str(uuid.uuid4())
     temp_dir = os.path.join(current_app.root_path, '../instance/temp_images', request_id)
     os.makedirs(temp_dir, exist_ok=True)
 
     try:
-        print(f"[API生成开始] 主题: {topic}, 图片: {image_count}, 字数: {word_count}")
+        print(f"[API生成开始] 主题: {topic}, 图片: {image_count}, 字数: {word_count}, 使用API: {use_api_model}")
         result = generate_full_article(
             topic=topic,
             appid=appid,
@@ -377,7 +708,8 @@ def generate_article():
             temp_dir=temp_dir,
             config=current_app.config,
             image_count=image_count,
-            word_count=word_count
+            word_count=word_count,
+            api_model=api_model
         )
 
         if email:

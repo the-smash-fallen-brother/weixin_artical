@@ -554,6 +554,7 @@
         <div class="nav-links">
           <a href="/" class="nav-link">首页</a>
           <a href="/workspace" class="nav-link active">工作区</a>
+          <a href="/apikey" class="nav-link">密钥管理</a>
           <a href="/pricing" class="nav-link">充值</a>
         </div>
       </div>
@@ -640,6 +641,41 @@
               </select>
             </div>
           </div>
+
+          <!-- AI模型选择 -->
+          <div class="form-group">
+            <label class="form-label">AI 模型</label>
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                flex-wrap: wrap;
+              "
+            >
+              <select
+                class="form-input form-select"
+                id="aiModel"
+                style="flex: 1; min-width: 150px"
+              >
+                <option value="">加载中...</option>
+              </select>
+              <a
+                href="/apikey"
+                class="btn btn-outline btn-sm"
+                style="text-decoration: none"
+              >
+                <span class="material-icons" style="font-size: 14px"
+                  >settings</span
+                >
+                管理密钥
+              </a>
+            </div>
+            <div class="form-hint" id="aiModelHint">
+              默认使用本地 Ollama 模型
+            </div>
+          </div>
+
           <div class="modal-actions">
             <button
               type="button"
@@ -680,6 +716,12 @@
       const appid = localStorage.getItem("wechat_appid") || "";
       const appsecret = localStorage.getItem("wechat_appsecret") || "";
 
+      // 获取认证token
+      function getAuthHeaders() {
+        const token = localStorage.getItem("token");
+        return token ? { Authorization: "Bearer " + token } : {};
+      }
+
       // Toast提示
       function showToast(msg, type = "info") {
         const toast = document.getElementById("toast");
@@ -688,9 +730,50 @@
         setTimeout(() => toast.classList.remove("show"), 3000);
       }
 
+      // 加载AI模型列表
+      async function loadAIModels() {
+        const select = document.getElementById("aiModel");
+        const hint = document.getElementById("aiModelHint");
+
+        try {
+          // 只加载文本模型
+          const res = await fetch("/api/models?type=text", {
+            headers: getAuthHeaders(),
+          });
+          const data = await res.json();
+
+          select.innerHTML = '<option value="">本地 Ollama（默认）</option>';
+
+          if (data.models && data.models.length > 0) {
+            data.models.forEach((m) => {
+              if (m.is_active) {
+                const providerNames = {
+                  openai: "OpenAI",
+                  anthropic: "Claude",
+                  qwen: "Qwen",
+                  deepseek: "DeepSeek",
+                  zhipu: "GLM",
+                };
+                const name = providerNames[m.provider] || m.provider;
+                const selected = m.is_default ? "selected" : "";
+                select.innerHTML += `<option value="${m.id}" ${selected}>${m.name} (${name})</option>`;
+              }
+            });
+            hint.textContent = "已配置API模型，可选择使用";
+          } else {
+            hint.textContent = "未配置API模型，默认使用本地 Ollama";
+          }
+        } catch (e) {
+          console.error("加载模型列表失败:", e);
+          select.innerHTML = '<option value="">本地 Ollama（默认）</option>';
+          hint.textContent = "加载失败，默认使用本地 Ollama";
+        }
+      }
+
       // 新建文章模态框
       function openNewArticleModal() {
         document.getElementById("newArticleModal").classList.add("show");
+        loadAIModels();
       }
 
       function closeNewArticleModal() {
@@ -711,6 +794,8 @@
           const wordCount = parseInt(
             document.getElementById("wordCount").value,
           );
+          const modelId = document.getElementById("aiModel").value;
+          const useApiModel = modelId !== "";
 
           // 检查登录状态
           const savedAppid = localStorage.getItem("wechat_appid");
@@ -737,6 +822,8 @@
             word_count: wordCount,
             appid: savedAppid,
             appsecret: savedAppsecret,
+            use_api_model: useApiModel,
+            model_id: useApiModel ? parseInt(modelId) : null,
           };
 
           console.log("新建文章:", formData);
@@ -746,6 +833,7 @@
               method: "POST",
               headers: {
                 "Content-Type": "application/json",
+                ...getAuthHeaders(),
               },
               body: JSON.stringify(formData),
             });

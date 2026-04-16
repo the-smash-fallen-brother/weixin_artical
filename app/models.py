@@ -359,3 +359,86 @@ class ConfigUpdateRecord(db.Model):
         record = ConfigUpdateRecord(user_id=user_id)
         db.session.add(record)
         db.session.commit()
+
+
+class AIModel(db.Model):
+    """AI模型配置表"""
+    __tablename__ = 'ai_models'
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False, index=True)
+    name = db.Column(db.String(50), nullable=False)  # 模型名称，如 "Qwen2.5-7B"
+    model_type = db.Column(db.String(20), nullable=False, default='text')  # 模型类型：text(文本)/generation(图片生成)/search(搜索)
+    provider = db.Column(db.String(30), nullable=False)  # 提供商，如 "openai", "anthropic", "qwen"
+    api_url = db.Column(db.String(200), nullable=False)  # API地址
+    api_key = db.Column(db.String(256), nullable=False)  # API密钥（加密存储）
+    model_id = db.Column(db.String(100), nullable=False)  # 模型ID，如 "qwen-turbo"
+    is_default = db.Column(db.Boolean, default=False)  # 是否为默认模型
+    is_active = db.Column(db.Boolean, default=True)  # 是否启用
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+    def to_dict(self, include_key=False):
+        """转换为字典"""
+        result = {
+            'id': self.id,
+            'name': self.name,
+            'model_type': self.model_type,
+            'provider': self.provider,
+            'api_url': self.api_url,
+            'model_id': self.model_id,
+            'is_default': self.is_default,
+            'is_active': self.is_active,
+            'created_at': self.created_at.isoformat() if self.created_at else None
+        }
+        if include_key:
+            result['api_key'] = self.api_key
+        else:
+            result['api_key'] = None  # 不返回密钥
+        return result
+
+    @staticmethod
+    def get_default(user_id, model_type='text'):
+        """获取用户指定类型的默认模型"""
+        model = AIModel.query.filter_by(
+            user_id=user_id,
+            model_type=model_type,
+            is_default=True,
+            is_active=True
+        ).first()
+        if not model:
+            # 如果没有默认模型，返回该类型第一个启用的
+            model = AIModel.query.filter_by(
+                user_id=user_id,
+                model_type=model_type,
+                is_active=True
+            ).first()
+        return model
+
+    @staticmethod
+    def get_all(user_id, model_type=None):
+        """获取用户所有模型，可按类型过滤"""
+        query = AIModel.query.filter_by(user_id=user_id)
+        if model_type:
+            query = query.filter_by(model_type=model_type)
+        return query.order_by(AIModel.is_default.desc(), AIModel.created_at.desc()).all()
+
+    def set_as_default(self):
+        """设为默认模型"""
+        # 取消同类型的其他默认
+        AIModel.query.filter_by(
+            user_id=self.user_id,
+            model_type=self.model_type,
+            is_default=True
+        ).update({'is_default': False})
+        self.is_default = True
+        db.session.commit()
+
+    def decrypt_key(self):
+        """解密密钥（用于API调用）"""
+        # 简单的Base64解码（实际生产应使用更强的加密）
+        import base64
+        try:
+            return base64.b64decode(self.api_key.encode()).decode()
+        except:
+            return self.api_key
