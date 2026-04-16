@@ -9,7 +9,7 @@ import uuid
 import os
 import shutil
 
-from app.services.article import generate_full_article
+from app.services.article import generate_full_article_with_ai_decision, generate_full_article
 from app.services.wechat_api import (
     get_access_token, get_draft_list, get_draft_detail,
     delete_draft, get_draft_count
@@ -656,7 +656,7 @@ def test_model(model_id):
 
 @main.route('/api/generate', methods=['POST'])
 def generate_article():
-    """生成文章API - 支持自定义图片数量和字数和API模型"""
+    """生成文章API - 支持三种AI模型的智能组合"""
     data = request.get_json() or {}
 
     topic = data.get('topic', '').strip()
@@ -664,8 +664,7 @@ def generate_article():
     app_secret = data.get('appsecret', '').strip()
     image_count = data.get('image_count', 0)  # 0表示不限
     word_count = data.get('word_count', 1000)
-    use_api_model = data.get('use_api_model', False)  # 是否使用API模型
-    model_id = data.get('model_id')  # API模型ID
+    model_config = data.get('model_config', {})  # 新结构：三种模型配置
 
     if not topic or not appid or not app_secret:
         return jsonify({"error": "缺少必要参数"}), 400
@@ -677,39 +676,75 @@ def generate_article():
     if not can_use:
         return jsonify({"error": error_msg}), 429
 
-    # 获取API模型配置
-    api_model = None
-    if use_api_model and model_id:
-        from app.models import AIModel
-        user_id = get_current_user_id()
-        model = AIModel.query.filter_by(id=model_id, user_id=user_id, is_active=True).first()
+    # 智能获取三种模型配置
+    from app.models import AIModel
+    user_id = get_current_user_id()
+    
+    # 决策模型配置
+    decision_model = None
+    decision_model_id = model_config.get('decision_model_id')
+    if decision_model_id:
+        model = AIModel.query.filter_by(id=decision_model_id, user_id=user_id, is_active=True).first()
         if model:
-            api_model = {
+            decision_model = {
                 'provider': model.provider,
                 'api_url': model.api_url,
                 'api_key': model.decrypt_key(),
                 'model_id': model.model_id,
                 'name': model.name
             }
-            print(f"将使用API模型: {model.name}")
-        else:
-            print("指定的API模型不存在或未启用，将使用本地Ollama")
+    
+    # 文本模型配置
+    text_model = None
+    text_model_id = model_config.get('text_model_id')
+    if text_model_id:
+        model = AIModel.query.filter_by(id=text_model_id, user_id=user_id, is_active=True).first()
+        if model:
+            text_model = {
+                'provider': model.provider,
+                'api_url': model.api_url,
+                'api_key': model.decrypt_key(),
+                'model_id': model.model_id,
+                'name': model.name
+            }
+    
+    # 图片模型配置
+    image_model = None
+    image_model_id = model_config.get('image_model_id')
+    if image_model_id:
+        model = AIModel.query.filter_by(id=image_model_id, user_id=user_id, is_active=True).first()
+        if model:
+            image_model = {
+                'provider': model.provider,
+                'api_url': model.api_url,
+                'api_key': model.decrypt_key(),
+                'model_id': model.model_id,
+                'name': model.name
+            }
+    
+    print(f"模型配置: 决策={decision_model is not None}, 文本={text_model is not None}, 图片={image_model is not None}")
 
     request_id = str(uuid.uuid4())
     temp_dir = os.path.join(current_app.root_path, '../instance/temp_images', request_id)
     os.makedirs(temp_dir, exist_ok=True)
 
     try:
-        print(f"[API生成开始] 主题: {topic}, 图片: {image_count}, 字数: {word_count}, 使用API: {use_api_model}")
-        result = generate_full_article(
+        print(f"[AI决策生成开始] 主题: {topic}, 图片: {image_count}, 字数: {word_count}")
+        print(f"使用模型: 决策={decision_model is not None}, 文本={text_model is not None}, 图片={image_model is not None}")
+        
+        result = generate_full_article_with_ai_decision(
             topic=topic,
             appid=appid,
             app_secret=app_secret,
             temp_dir=temp_dir,
             config=current_app.config,
+            user_id=user_id,
             image_count=image_count,
             word_count=word_count,
-            api_model=api_model
+            # 传递三种模型配置给AI决策函数
+            decision_model=decision_model,
+            text_model=text_model,
+            image_model=image_model
         )
 
         if email:
@@ -762,6 +797,7 @@ def index():
 
         # 获取用户邮箱进行双重验证
         email = get_current_user_email()
+        user_id = get_current_user_id()
 
         # 限流检查（邮箱+AppID双重验证）
         can_use, error_msg = Usage.can_use(appid, email or '', current_app.config.get('DAILY_LIMIT', 10))
@@ -774,12 +810,13 @@ def index():
 
         try:
             print(f"[生成开始] 主题: {topic}")
-            result = generate_full_article(
+            result = generate_full_article_with_ai_decision(
                 topic=topic,
                 appid=appid,
                 app_secret=app_secret,
                 temp_dir=temp_dir,
-                config=current_app.config
+                config=current_app.config,
+                user_id=user_id
             )
 
             # 只在生成成功后计数

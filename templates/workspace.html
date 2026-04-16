@@ -642,24 +642,53 @@
             </div>
           </div>
 
-          <!-- AI模型选择 -->
+          <!-- 模型组合选择 -->
           <div class="form-group">
-            <label class="form-label">AI 模型</label>
+            <label class="form-label" style="margin-bottom: 10px"
+              >AI 模型组合</label
+            >
+
+            <!-- 决策模型（规划模板和提示词） -->
+            <div class="form-row" style="margin-bottom: 8px">
+              <div class="form-group" style="flex: 1">
+                <label class="form-label">决策模型</label>
+                <select class="form-input form-select" id="decisionModel">
+                  <option value="">加载中...</option>
+                </select>
+                <div class="form-hint">规划文章结构和提示词</div>
+              </div>
+            </div>
+
+            <!-- 文本生成模型 -->
+            <div class="form-row" style="margin-bottom: 8px">
+              <div class="form-group" style="flex: 1">
+                <label class="form-label">文本模型</label>
+                <select class="form-input form-select" id="textModel">
+                  <option value="">加载中...</option>
+                </select>
+                <div class="form-hint">生成文章内容</div>
+              </div>
+            </div>
+
+            <!-- 图片生成模型 -->
+            <div class="form-row" style="margin-bottom: 8px">
+              <div class="form-group" style="flex: 1">
+                <label class="form-label">图片模型</label>
+                <select class="form-input form-select" id="imageModel">
+                  <option value="">加载中...</option>
+                </select>
+                <div class="form-hint">生成文章图片</div>
+              </div>
+            </div>
+
             <div
               style="
                 display: flex;
                 align-items: center;
                 gap: 12px;
-                flex-wrap: wrap;
+                margin-top: 10px;
               "
             >
-              <select
-                class="form-input form-select"
-                id="aiModel"
-                style="flex: 1; min-width: 150px"
-              >
-                <option value="">加载中...</option>
-              </select>
               <a
                 href="/apikey"
                 class="btn btn-outline btn-sm"
@@ -670,9 +699,9 @@
                 >
                 管理密钥
               </a>
-            </div>
-            <div class="form-hint" id="aiModelHint">
-              默认使用本地 Ollama 模型
+              <span class="form-hint" id="modelConfigHint">
+                有配置使用配置模型，无配置使用本地模型
+              </span>
             </div>
           </div>
 
@@ -730,44 +759,105 @@
         setTimeout(() => toast.classList.remove("show"), 3000);
       }
 
-      // 加载AI模型列表
+      // 加载AI模型列表（三种类型）
       async function loadAIModels() {
-        const select = document.getElementById("aiModel");
-        const hint = document.getElementById("aiModelHint");
+        const decisionSelect = document.getElementById("decisionModel");
+        const textSelect = document.getElementById("textModel");
+        const imageSelect = document.getElementById("imageModel");
+        const hint = document.getElementById("modelConfigHint");
+
+        const providerNames = {
+          openai: "OpenAI",
+          anthropic: "Claude",
+          qwen: "Qwen",
+          deepseek: "DeepSeek",
+          zhipu: "GLM",
+        };
+
+        // 为每种类型设置默认选项
+        decisionSelect.innerHTML =
+          '<option value="">智能决策（自动选择）</option>';
+        textSelect.innerHTML = '<option value="">本地 Ollama（默认）</option>';
+        imageSelect.innerHTML = '<option value="">默认图片生成</option>';
 
         try {
-          // 只加载文本模型
-          const res = await fetch("/api/models?type=text", {
-            headers: getAuthHeaders(),
-          });
-          const data = await res.json();
+          // 并行加载三种模型类型
+          const [decisionRes, textRes, imageRes] = await Promise.all([
+            fetch("/api/models?type=text", { headers: getAuthHeaders() }),
+            fetch("/api/models?type=text", { headers: getAuthHeaders() }),
+            fetch("/api/models?type=generation", { headers: getAuthHeaders() }),
+          ]);
 
-          select.innerHTML = '<option value="">本地 Ollama（默认）</option>';
+          const [decisionData, textData, imageData] = await Promise.all([
+            decisionRes.json(),
+            textRes.json(),
+            imageRes.json(),
+          ]);
 
-          if (data.models && data.models.length > 0) {
-            data.models.forEach((m) => {
-              if (m.is_active) {
-                const providerNames = {
-                  openai: "OpenAI",
-                  anthropic: "Claude",
-                  qwen: "Qwen",
-                  deepseek: "DeepSeek",
-                  zhipu: "GLM",
-                };
-                const name = providerNames[m.provider] || m.provider;
-                const selected = m.is_default ? "selected" : "";
-                select.innerHTML += `<option value="${m.id}" ${selected}>${m.name} (${name})</option>`;
-              }
-            });
-            hint.textContent = "已配置API模型，可选择使用";
-          } else {
-            hint.textContent = "未配置API模型，默认使用本地 Ollama";
-          }
+          // 填充决策模型选择器（默认使用文本模型）
+          fillModelSelect(decisionSelect, decisionData.models, providerNames);
+
+          // 填充文本模型选择器
+          fillModelSelect(textSelect, textData.models, providerNames);
+
+          // 填充图片模型选择器
+          fillModelSelect(imageSelect, imageData.models, providerNames);
+
+          // 更新提示信息
+          checkModelConfiguration(
+            decisionData.models,
+            textData.models,
+            imageData.models,
+            hint,
+          );
         } catch (e) {
           console.error("加载模型列表失败:", e);
-          select.innerHTML = '<option value="">本地 Ollama（默认）</option>';
-          hint.textContent = "加载失败，默认使用本地 Ollama";
+          setDefaultOptions(decisionSelect, textSelect, imageSelect, hint);
         }
+      }
+
+      function fillModelSelect(selectElement, models, providerNames) {
+        if (models && models.length > 0) {
+          models.forEach((m) => {
+            if (m.is_active) {
+              const name = providerNames[m.provider] || m.provider;
+              const selected = m.is_default ? "selected" : "";
+              selectElement.innerHTML += `<option value="${m.id}" ${selected}>${m.name} (${name})</option>`;
+            }
+          });
+        }
+      }
+
+      function checkModelConfiguration(
+        decisionModels,
+        textModels,
+        imageModels,
+        hint,
+      ) {
+        const hasDecision = decisionModels && decisionModels.length > 0;
+        const hasText = textModels && textModels.length > 0;
+        const hasImage = imageModels && imageModels.length > 0;
+
+        if (hasDecision && hasText && hasImage) {
+          hint.textContent = "✓ 三模型完整配置，使用AI智能创作流程";
+        } else if (hasText || hasImage) {
+          hint.textContent = "⚠ 部分模型已配置，混合使用本地和API模型";
+        } else {
+          hint.textContent = "默认使用本地模型，无API配置";
+        }
+      }
+
+      function setDefaultOptions(
+        decisionSelect,
+        textSelect,
+        imageSelect,
+        hint,
+      ) {
+        decisionSelect.innerHTML =
+          '<option value="">智能决策（自动选择）</option>';
+        textSelect.innerHTML = '<option value="">本地 Ollama（默认）</option>';
+        imageSelect.innerHTML = '<option value="">默认图片生成</option>';
+        hint.textContent = "模型加载失败，使用本地默认配置";
       }
 
       // 新建文章模态框
@@ -794,8 +884,10 @@
           const wordCount = parseInt(
             document.getElementById("wordCount").value,
           );
-          const modelId = document.getElementById("aiModel").value;
-          const useApiModel = modelId !== "";
+          const decisionModelId =
+            document.getElementById("decisionModel").value;
+          const textModelId = document.getElementById("textModel").value;
+          const imageModelId = document.getElementById("imageModel").value;
 
           // 检查登录状态
           const savedAppid = localStorage.getItem("wechat_appid");
@@ -815,15 +907,20 @@
           btn.disabled = true;
           btn.textContent = "创作中...";
 
-          // 收集表单数据
+          // 收集表单数据（三种模型配置）
           const formData = {
             topic: topic,
             image_count: imageCount,
             word_count: wordCount,
             appid: savedAppid,
             appsecret: savedAppsecret,
-            use_api_model: useApiModel,
-            model_id: useApiModel ? parseInt(modelId) : null,
+            model_config: {
+              decision_model_id: decisionModelId
+                ? parseInt(decisionModelId)
+                : null,
+              text_model_id: textModelId ? parseInt(textModelId) : null,
+              image_model_id: imageModelId ? parseInt(imageModelId) : null,
+            },
           };
 
           console.log("新建文章:", formData);

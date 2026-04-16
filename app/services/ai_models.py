@@ -336,8 +336,114 @@ def call_image_model(prompt, api_model, size=(1024, 1024)):
             if img_url:
                 img_response = requests.get(img_url, timeout=30)
                 return Image.open(BytesIO(img_response.content))
+    
+    except Exception as e:
+        print(f"[ERROR] 图片生成失败: {e}")
+        return None
 
-        raise Exception(f"图片生成失败: {res}")
+
+def generate_images_with_ai_prompts(image_decisions, user_id, temp_dir, size=(1024, 1024)):
+    """
+    根据AI决策生成的提示词进行图片生成
+    
+    参数:
+        image_decisions: AI决策中的图片决策列表
+        user_id: 用户ID
+        temp_dir: 临时文件目录
+        size: 图片尺寸
+    返回:
+        图片路径列表，按插入位置排序
+    """
+    # 智能选择图片模型
+    image_model = get_model_for_user(user_id, 'generation')
+    
+    image_paths = []
+    
+    for index, img_decision in enumerate(image_decisions):
+        prompt = img_decision.get('prompt', '')
+        position = img_decision.get('position', index)
+        img_type = img_decision.get('type', f'图片{index+1}')
+        
+        if not prompt:
+            print(f"[WARNING] 第{index+1}张图片缺少提示词，跳过生成")
+            continue
+        
+        try:
+            image_url = None
+            
+            if image_model:
+                # 使用配置的图片API模型
+                print(f"[INFO] 使用图片API模型生成 {img_type}")
+                image = call_image_model(prompt, image_model, size=size)
+                if image:
+                    image_path = f"{temp_dir}/ai_generated_{index+1}.png"
+                    image.save(image_path, "PNG")
+                    image_url = image_path
+            else:
+                # 使用备用图片生成方式
+                print(f"[INFO] 使用本地方式生成 {img_type}")
+                # 这里可以调用现有的generate_cover_with_ai等函数
+                # 或者实现简单的本地图片生成/搜索
+                from app.services import search
+                keyword = f"{img_type} {prompt[:30]}..."
+                image_url = search.baidu_search_image(keyword, temp_dir)
+            
+            if image_url:
+                image_paths.append({
+                    'url': image_url,
+                    'type': img_type,
+                    'position': position
+                })
+                print(f"[OK] {img_type} 生成成功: {image_url}")
+            else:
+                print(f"[WARNING] {img_type} 生成失败，将使用默认图片")
+                
+        except Exception as e:
+            print(f"[ERROR] 生成 {img_type} 时出错: {e}")
+            # API失败时尝试本地方式
+            if image_model:
+                print(f"[INFO] 图片API失败，尝试本地生成 {img_type}")
+                try:
+                    from app.services import search
+                    keyword = f"{img_type} {prompt[:30]}..."
+                    image_url = search.baidu_search_image(keyword, temp_dir)
+                    if image_url:
+                        image_paths.append({
+                            'url': image_url,
+                            'type': img_type,
+                            'position': position
+                        })
+                except Exception as local_error:
+                    print(f"[ERROR] 本地生成也失败: {local_error}")
+    
+    # 按位置排序
+    image_paths.sort(key=lambda x: x['position'])
+    return image_paths
+
+
+def generate_simple_image_locally(prompt, temp_dir, size=(1024, 1024)):
+    """
+    简易本地图片生成（基础实现，可扩展）
+    
+    参数:
+        prompt: 图片生成提示词
+        temp_dir: 临时目录
+        size: 图片尺寸
+    返回:
+        图片路径或None
+    """
+    try:
+        # 这里可以实现简单的本地图片生成逻辑
+        # 例如：使用模板图片、调用其他本地API等
+        print(f"[INFO] 简易本地图片生成: {prompt[:50]}...")
+        
+        # 暂时返回None，表示需要外部的图片生成方式
+        return None
+        
+    except Exception as e:
+        print(f"[ERROR] 本地图片生成失败: {e}")
+        return None
+
 
     except Exception as e:
         print(f"[ERROR] 图片生成失败: {e}")
@@ -588,3 +694,155 @@ def get_text_model_config(user_id):
         'model_id': api_model_config.model_id,
         'provider': api_model_config.provider
     }
+
+
+########################################
+# 智能模型选择与决策引擎
+########################################
+
+def get_model_for_user(user_id, model_type='text'):
+    """
+    智能选择用户配置的模型
+    
+    参数:
+        user_id: 用户ID
+        model_type: 模型类型 ('text', 'generation', 'search')
+    返回:
+        API模型配置 dict，无配置时返回 None（表示使用本地）
+    """
+    from app.models import AIModel
+    
+    api_model_config = AIModel.get_default(user_id, model_type=model_type)
+    
+    if not api_model_config:
+        print(f"[INFO] 用户 {user_id} 未配置 {model_type} 模型，将使用本地方式")
+        return None
+    
+    print(f"[INFO] 使用配置的 {model_type} 模型: {api_model_config.name}")
+    
+    return {
+        'api_url': api_model_config.api_url,
+        'api_key': api_model_config.decrypt_key(),
+        'model_id': api_model_config.model_id,
+        'provider': api_model_config.provider
+    }
+
+
+def call_decision_model(topic, user_id, config, decision_model=None):
+    """
+    使用用户配置的模型或本地模型进行AI决策
+    
+    参数:
+        topic: 文章主题
+        user_id: 用户ID  
+        config: 应用配置
+        decision_model: 指定的决策模型配置（可选）
+    返回:
+        AI决策结果 (JSON格式字符串)
+    """
+    # 智能选择模型：优先使用传入的决策模型，否则智能选择
+    if decision_model:
+        text_model = decision_model
+    else:
+        text_model = get_model_for_user(user_id, 'text')
+    
+    # AI统一决策提示词
+    decision_prompt = f"""
+请为微信公众号文章创作提供完整的AI决策。
+
+文章主题：{topic}
+
+请分析主题并生成如下JSON格式的决策结果：
+
+{{
+  "template_decision": {{
+    "type": "最合适的模板类型", 
+    "structure": ["各章节标题"],
+    "reasoning": "选择理由"
+  }},
+  "text_prompt": "详细的正文写作提示词，包含专业性和可读性要求",
+  "image_decisions": [
+    {{
+      "type": "封面图",
+      "prompt": "详细的图片生成提示词，包含风格、配色、元素等具体要求",
+      "style": "图片风格描述",
+      "position": 0
+    }},
+    {{
+      "type": "内容图1",
+      "prompt": "详细的图片生成提示词",
+      "style": "图片风格描述", 
+      "position": 文章中间位置（数字）
+    }}
+  ]
+}}
+
+要求：
+1. 根据主题选择最合适的文章结构模板
+2. 生成专业的写作提示词，体现深度思考
+3. 为每张图片提供详细、具体的生成提示词
+4. 确保JSON格式正确，可直接解析
+"""
+    
+    try:
+        if text_model:
+            # 使用配置的API模型
+            result = call_text_model(decision_prompt, text_model)
+        else:
+            # 使用本地Ollama模型
+            result = call_local_ollama(decision_prompt, config)
+        
+        print(f"[INFO] AI决策完成，结果长度：{len(result)} 字符")
+        return result
+        
+    except Exception as e:
+        print(f"[ERROR] AI决策调用失败: {e}")
+        # API失败时自动回退到本地
+        if text_model and config:
+            print("[INFO] API失败，自动回退到本地Ollama模型")
+            return call_local_ollama(decision_prompt, config)
+        raise Exception(f"AI决策调用失败，且无本地后备: {e}")
+
+
+def parse_decision_result(decision_text):
+    """
+    解析AI决策结果的JSON格式
+    
+    参数:
+        decision_text: AI返回的决策文本
+    返回:
+        解析后的字典对象
+    """
+    import json
+    
+    try:
+        # 尝试直接解析JSON
+        return json.loads(decision_text)
+    except json.JSONDecodeError:
+        # 如果直接解析失败，尝试提取JSON部分
+        import re
+        json_match = re.search(r'\{[\s\S]*\}', decision_text)
+        if json_match:
+            try:
+                extracted_json = json_match.group(0)
+                return json.loads(extracted_json)
+            except:
+                pass
+        
+        # 如果还是失败，创建默认决策
+        print("[WARNING] 无法解析AI决策JSON，使用默认决策")
+        return {
+            "template_decision": {
+                "type": "深度解读",
+                "structure": ["背景介绍", "核心问题", "解决方案", "总结展望"]
+            },
+            "text_prompt": f"请以专业视角详细分析主题：{decision_text[:100]}...",
+            "image_decisions": [
+                {
+                    "type": "封面图",
+                    "prompt": f"专业的微信公众号封面图，主题：{decision_text[:50]}...",
+                    "style": "现代简洁风格",
+                    "position": 0
+                }
+            ]
+        }
