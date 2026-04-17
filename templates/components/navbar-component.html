@@ -1,0 +1,787 @@
+<!-- components/navbar-component.html -->
+<style>
+  /* 导航组件完全隔离样式，使用特定前缀 .gzz-nav */
+  .gzz-nav {
+    --gzz-primary: #2563eb;
+    --gzz-primary-dark: #1d4ed8;
+    --gzz-primary-light: #3b82f6;
+    --gzz-success: #10b981;
+    --gzz-gray-100: #f3f4f6;
+    --gzz-gray-200: #e5e7eb;
+    --gzz-gray-500: #6b7280;
+    --gzz-gray-600: #4b5563;
+    --gzz-gray-700: #374151;
+    --gzz-gray-800: #1f2937;
+    --gzz-gray-900: #111827;
+    --gzz-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    --gzz-shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.12);
+    --gzz-radius: 8px;
+    --gzz-radius-lg: 12px;
+    font-family:
+      -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Microsoft YaHei", sans-serif;
+  }
+
+  .gzz-nav .navbar {
+    background: white;
+    border-bottom: 1px solid var(--gzz-gray-200);
+    padding: 0 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .gzz-nav .navbar-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .gzz-nav .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--gzz-gray-900);
+    text-decoration: none;
+  }
+
+  .gzz-nav .logo-icon {
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .gzz-nav .logo-icon::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.2),
+      transparent
+    );
+    animation: gzz-shine 3s infinite;
+  }
+
+  @keyframes gzz-shine {
+    0% {
+      left: -100%;
+    }
+
+    50%,
+    100% {
+      left: 200%;
+    }
+  }
+
+  .gzz-nav .logo-sub {
+    font-size: 10px;
+    color: var(--gzz-gray-500);
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .gzz-nav .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .gzz-nav .nav-link {
+    padding: 8px 16px;
+    color: var(--gzz-gray-600);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: var(--gzz-radius);
+    transition: all 0.2s;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+  }
+
+  .gzz-nav .nav-link:hover {
+    background: var(--gzz-gray-100);
+    color: var(--gzz-gray-900);
+  }
+
+  .gzz-nav .nav-link.active {
+    background: var(--gzz-primary);
+    color: white;
+  }
+
+  .gzz-nav .nav-link.primary {
+    background: var(--gzz-primary);
+    color: white;
+  }
+
+  .gzz-nav .nav-link.primary:hover {
+    background: var(--gzz-primary-dark);
+  }
+
+  .gzz-nav .user-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .gzz-nav .user-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    background: var(--gzz-gray-100);
+    border-radius: 20px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  .gzz-nav .user-email {
+    color: var(--gzz-gray-700);
+    font-weight: 500;
+  }
+
+  .gzz-nav .user-appid {
+    color: var(--gzz-success);
+    font-size: 12px;
+  }
+
+  .gzz-nav .btn-logout {
+    padding: 6px 14px;
+    background: white;
+    border: 1px solid var(--gzz-gray-200);
+    border-radius: 20px;
+    color: var(--gzz-gray-600);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .gzz-nav .btn-logout:hover {
+    background: #fee2e2;
+    border-color: #fecaca;
+    color: #dc2626;
+  }
+
+  .gzz-nav .mobile-menu-btn {
+    display: none;
+  }
+
+  /* 配置弹窗 */
+  .gzz-nav .modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+  }
+
+  .gzz-nav .modal-content {
+    background: white;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow:
+      0 20px 25px -5px rgba(0, 0, 0, 0.1),
+      0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  }
+
+  .gzz-nav .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--gzz-gray-200);
+  }
+
+  .gzz-nav .modal-header h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--gzz-gray-900);
+  }
+
+  .gzz-nav .modal-close {
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: var(--gzz-gray-100);
+    border-radius: 8px;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gzz-gray-500);
+  }
+
+  .gzz-nav .modal-close:hover {
+    background: var(--gzz-gray-200);
+    color: var(--gzz-gray-700);
+  }
+
+  .gzz-nav .modal-body {
+    padding: 24px;
+  }
+
+  .gzz-nav .modal-footer {
+    display: flex;
+    gap: 12px;
+    padding: 16px 24px 24px;
+    justify-content: flex-end;
+  }
+
+  .gzz-nav .modal-footer .btn {
+    min-width: 80px;
+    justify-content: center;
+  }
+
+  .gzz-nav .error-text {
+    color: #dc2626;
+    font-size: 13px;
+    margin-top: 12px;
+    padding: 10px 12px;
+    background: #fef2f2;
+    border-radius: 8px;
+  }
+
+  .gzz-nav .form-group {
+    margin-bottom: 20px;
+  }
+
+  .gzz-nav .form-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--gzz-gray-700);
+    margin-bottom: 8px;
+  }
+
+  .gzz-nav .form-input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid var(--gzz-gray-200);
+    border-radius: 10px;
+    font-size: 15px;
+    transition: all 0.2s;
+    font-family: inherit;
+    background: white;
+  }
+
+  .gzz-nav .form-input:focus {
+    outline: none;
+    border-color: var(--gzz-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  }
+
+  .gzz-nav .btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+  }
+
+  .gzz-nav .btn-primary {
+    background: var(--gzz-primary);
+    color: white;
+  }
+
+  .gzz-nav .btn-primary:hover {
+    background: var(--gzz-primary-dark);
+  }
+
+  .gzz-nav .btn-outline {
+    background: white;
+    color: var(--gzz-gray-700);
+    border: 1px solid var(--gzz-gray-200);
+  }
+
+  .gzz-nav .btn-outline:hover {
+    background: var(--gzz-gray-100);
+    border-color: var(--gzz-gray-300);
+  }
+
+  .gzz-nav .loading-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: gzz-spin 0.6s linear infinite;
+    display: inline-block;
+  }
+
+  @keyframes gzz-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* 移动端 */
+  @media (max-width: 768px) {
+    .gzz-nav .navbar {
+      padding: 0 12px;
+    }
+
+    .gzz-nav .nav-links {
+      gap: 4px;
+    }
+
+    .gzz-nav .nav-link {
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+
+    .gzz-nav .user-area {
+      gap: 6px;
+    }
+
+    .gzz-nav .user-info {
+      padding: 4px 8px;
+      font-size: 12px;
+    }
+
+    .gzz-nav .btn-logout {
+      padding: 4px 10px;
+      font-size: 12px;
+    }
+
+    .gzz-nav .mobile-menu-btn {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 40px;
+      height: 40px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      gap: 5px;
+      border-radius: 8px;
+    }
+
+    .gzz-nav .mobile-menu-btn span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--gzz-gray-700);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    .gzz-nav .mobile-menu-btn.active span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .gzz-nav .mobile-menu-btn.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .gzz-nav .mobile-menu-btn.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -5px);
+    }
+
+    .gzz-nav .mobile-menu-btn:active {
+      background: var(--gzz-gray-100);
+    }
+
+    .gzz-nav .nav-links {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: white;
+      flex-direction: column;
+      padding: 16px;
+      gap: 8px;
+      border-bottom: 1px solid var(--gzz-gray-200);
+      box-shadow: var(--gzz-shadow-lg);
+      display: none;
+      z-index: 99;
+    }
+
+    .gzz-nav .nav-links.active {
+      display: flex;
+    }
+
+    .gzz-nav .nav-links a,
+    .gzz-nav .nav-links .nav-link {
+      width: 100%;
+      text-align: center;
+      padding: 12px 16px;
+    }
+
+    .gzz-nav #navGuest,
+    .gzz-nav #navUser {
+      width: 100%;
+      flex-direction: column;
+    }
+
+    .gzz-nav .user-info {
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+
+    .gzz-nav .btn-logout {
+      width: 100%;
+    }
+
+    .gzz-nav .navbar-inner {
+      position: relative;
+    }
+  }
+</style>
+
+<!-- 导航栏结构，包裹在 .gzz-nav 内 -->
+<div class="gzz-nav">
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="/" class="logo">
+        <div class="logo-icon">YLR</div>
+        <div>
+          <div>公众号智作</div>
+          <div class="logo-sub">AI Content Studio</div>
+        </div>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <!-- 未登录显示 -->
+        <div id="navGuest">
+          <a href="/login" class="nav-link">登录</a>
+          <a href="/register" class="nav-link primary">注册</a>
+        </div>
+
+        <!-- 已登录显示 -->
+        <div id="navUser" class="user-area" style="display: none">
+          <a href="/" class="nav-link" data-nav="home">首页</a>
+          <a href="/workspace" class="nav-link" data-nav="workspace">草稿箱</a>
+          <a href="/apikey" class="nav-link" data-nav="apikey">密钥管理</a>
+          <a href="/pricing" class="nav-link" data-nav="pricing">充值</a>
+          <div
+            class="user-info"
+            id="userInfoBtn"
+            onclick="openConfigModal()"
+            title="点击修改配置"
+          >
+            <span class="user-email" id="navUserEmail"></span>
+            <span class="user-appid" id="navUserAppid"></span>
+            <span class="material-icons" style="font-size: 16px; color: #2563eb"
+              >edit</span
+            >
+          </div>
+          <button class="btn-logout" onclick="logout()">退出</button>
+        </div>
+      </div>
+
+      <!-- 移动端菜单按钮 -->
+      <button
+        class="mobile-menu-btn"
+        id="mobileMenuBtn"
+        onclick="toggleMobileMenu()"
+        aria-label="菜单"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 修改配置弹窗 -->
+  <div id="configModal" class="modal" style="display: none">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>修改微信配置</h3>
+        <button class="modal-close" onclick="closeConfigModal()">
+          &times;
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">
+            <span class="material-icons">article</span>
+            微信公众号 AppID
+          </label>
+          <input
+            type="text"
+            id="modalAppid"
+            class="form-input"
+            placeholder="wx开头的16位ID"
+          />
+        </div>
+        <div class="form-group">
+          <label class="form-label">
+            <span class="material-icons">lock</span>
+            AppSecret
+          </label>
+          <input
+            type="password"
+            id="modalAppSecret"
+            class="form-input"
+            placeholder="请输入 AppSecret"
+          />
+        </div>
+        <p id="configModalError" class="error-text" style="display: none"></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeConfigModal()">
+          取消
+        </button>
+        <button
+          class="btn btn-primary"
+          id="configSaveBtn"
+          onclick="saveConfig()"
+        >
+          保存
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    let currentUser = null;
+
+    // 高亮当前页面
+    function setActiveNav() {
+      const path = window.location.pathname;
+      const navLinks = document.querySelectorAll(
+        ".gzz-nav .nav-link[data-nav]",
+      );
+      navLinks.forEach((link) => {
+        link.classList.remove("active");
+        const nav = link.dataset.nav;
+        if (
+          nav === "home" &&
+          (path === "/" || path === "/index.html" || path === "")
+        ) {
+          link.classList.add("active");
+        } else if (nav === "workspace" && path.startsWith("/workspace")) {
+          link.classList.add("active");
+        } else if (nav === "apikey" && path.startsWith("/apikey")) {
+          link.classList.add("active");
+        } else if (nav === "pricing" && path.startsWith("/pricing")) {
+          link.classList.add("active");
+        }
+      });
+    }
+
+    async function checkLoginStatus() {
+      const savedUser = localStorage.getItem("user");
+      const isLoggedIn = localStorage.getItem("isLoggedIn");
+
+      if (savedUser && isLoggedIn === "true") {
+        try {
+          currentUser = JSON.parse(savedUser);
+          showUserInfo(currentUser);
+          setActiveNav();
+          return;
+        } catch (e) {}
+      }
+
+      if (isLoggedIn === "true") {
+        try {
+          const savedToken = localStorage.getItem("token");
+          if (savedToken) {
+            const res = await fetch("/auth/check-session", {
+              headers: { Authorization: "Bearer " + savedToken },
+            });
+            const data = await res.json();
+            if (data.success && data.logged_in) {
+              currentUser = data.user;
+              localStorage.setItem("user", JSON.stringify(data.user));
+              showUserInfo(data.user);
+              setActiveNav();
+            }
+          }
+        } catch (e) {}
+      }
+      setActiveNav();
+    }
+
+    function showUserInfo(user) {
+      document.getElementById("navGuest").style.display = "none";
+      document.getElementById("navUser").style.display = "flex";
+      document.getElementById("navUserEmail").textContent = user.email;
+      if (user.wechat_appid) {
+        document.getElementById("navUserAppid").textContent =
+          " | " + user.wechat_appid;
+      }
+      window.dispatchEvent(
+        new CustomEvent("userInfoUpdated", { detail: user }),
+      );
+      setActiveNav();
+    }
+
+    window.logout = async function () {
+      try {
+        const token = localStorage.getItem("token");
+        await fetch("/auth/logout", {
+          method: "POST",
+          headers: token ? { Authorization: "Bearer " + token } : {},
+        });
+      } catch (e) {}
+      localStorage.removeItem("user");
+      localStorage.removeItem("token");
+      localStorage.removeItem("isLoggedIn");
+      currentUser = null;
+      window.location.reload();
+    };
+
+    window.toggleMobileMenu = function () {
+      const menu = document.querySelector(".gzz-nav .nav-links");
+      const btn = document.querySelector(".gzz-nav .mobile-menu-btn");
+      if (menu && btn) {
+        menu.classList.toggle("active");
+        btn.classList.toggle("active");
+      }
+    };
+
+    document.addEventListener("click", function (e) {
+      const menu = document.querySelector(".gzz-nav .nav-links");
+      const btn = document.querySelector(".gzz-nav .mobile-menu-btn");
+      if (
+        menu &&
+        btn &&
+        !e.target.closest(".gzz-nav") &&
+        menu.classList.contains("active")
+      ) {
+        menu.classList.remove("active");
+        btn.classList.remove("active");
+      }
+    });
+
+    document.querySelectorAll(".gzz-nav .nav-link").forEach((link) => {
+      link.addEventListener("click", function () {
+        const menu = document.querySelector(".gzz-nav .nav-links");
+        const btn = document.querySelector(".gzz-nav .mobile-menu-btn");
+        if (menu && btn) {
+          menu.classList.remove("active");
+          btn.classList.remove("active");
+        }
+      });
+    });
+
+    window.openConfigModal = function () {
+      const modal = document.querySelector(".gzz-nav #configModal");
+      const appidInput = document.querySelector(".gzz-nav #modalAppid");
+      const appSecretInput = document.querySelector(".gzz-nav #modalAppSecret");
+      const errorEl = document.querySelector(".gzz-nav #configModalError");
+      errorEl.style.display = "none";
+
+      const user = JSON.parse(localStorage.getItem("user") || "{}");
+      appidInput.value = user.wechat_appid || "";
+      appSecretInput.value = user.app_secret || "";
+
+      modal.style.display = "flex";
+      document.body.style.overflow = "hidden";
+    };
+
+    window.closeConfigModal = function () {
+      document.querySelector(".gzz-nav #configModal").style.display = "none";
+      document.body.style.overflow = "";
+    };
+
+    window.saveConfig = async function () {
+      const appidInput = document.querySelector(".gzz-nav #modalAppid");
+      const appSecretInput = document.querySelector(".gzz-nav #modalAppSecret");
+      const errorEl = document.querySelector(".gzz-nav #configModalError");
+      const saveBtn = document.querySelector(".gzz-nav #configSaveBtn");
+
+      const appid = appidInput.value.trim();
+      const app_secret = appSecretInput.value.trim();
+
+      if (!appid && !app_secret) {
+        errorEl.textContent = "请至少填写 AppID 或 AppSecret";
+        errorEl.style.display = "block";
+        return;
+      }
+      if (appid && !/^wx[a-f0-9]{16}$/.test(appid)) {
+        errorEl.textContent = "AppID 格式错误，应为 wx 开头 16 位字符";
+        errorEl.style.display = "block";
+        return;
+      }
+
+      saveBtn.disabled = true;
+      saveBtn.innerHTML = '<span class="loading-spinner"></span>保存中...';
+
+      try {
+        const res = await fetch("/auth/update", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ wechat_appid: appid, app_secret: app_secret }),
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          localStorage.setItem("user", JSON.stringify(data.user));
+          if (data.user.wechat_appid)
+            localStorage.setItem("wechat_appid", data.user.wechat_appid);
+          if (data.user.app_secret)
+            localStorage.setItem("wechat_appsecret", data.user.app_secret);
+
+          document.querySelector(".gzz-nav #navUserAppid").textContent =
+            data.user.wechat_appid || "";
+          window.dispatchEvent(
+            new CustomEvent("userInfoUpdated", { detail: data.user }),
+          );
+
+          closeConfigModal();
+          alert("配置已保存");
+        } else {
+          errorEl.textContent = data.error || "保存失败";
+          errorEl.style.display = "block";
+        }
+      } catch (err) {
+        errorEl.textContent = "网络错误，请重试";
+        errorEl.style.display = "block";
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.innerHTML = "保存";
+      }
+    };
+
+    document
+      .querySelector(".gzz-nav #configModal")
+      .addEventListener("click", function (e) {
+        if (e.target === this) closeConfigModal();
+      });
+
+    checkLoginStatus();
+  })();
+</script>

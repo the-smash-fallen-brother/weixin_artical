@@ -120,10 +120,6 @@
         box-sizing: border-box;
       }
 
-      * {
-        box-sizing: border-box;
-      }
-
       body {
         font-family:
           "Inter",
@@ -143,158 +139,6 @@
       /* 移动端底部导航（默认隐藏） */
       .bottom-nav {
         display: none;
-      }
-
-      /* ===== 导航栏 ===== */
-      .navbar {
-        background: white;
-        border-bottom: 1px solid var(--gray-200);
-        padding: 0 24px;
-        position: sticky;
-        top: 0;
-        z-index: 100;
-      }
-
-      .navbar-inner {
-        max-width: 1200px;
-        margin: 0 auto;
-        height: 64px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-      }
-
-      .logo {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        font-size: 20px;
-        font-weight: 700;
-        color: var(--gray-900);
-        text-decoration: none;
-      }
-
-      .logo-icon {
-        width: 42px;
-        height: 42px;
-        background: linear-gradient(135deg, #1a1a2e, #16213e);
-        border-radius: 10px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: white;
-        font-size: 18px;
-        font-weight: 700;
-        letter-spacing: -1px;
-        position: relative;
-        overflow: hidden;
-      }
-
-      .logo-icon::after {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: -100%;
-        width: 50%;
-        height: 100%;
-        background: linear-gradient(
-          90deg,
-          transparent,
-          rgba(255, 255, 255, 0.2),
-          transparent
-        );
-        animation: shine 3s infinite;
-      }
-
-      @keyframes shine {
-        0% {
-          left: -100%;
-        }
-        50%,
-        100% {
-          left: 200%;
-        }
-      }
-
-      .logo-sub {
-        font-size: 10px;
-        color: var(--gray-500);
-        font-weight: 400;
-        letter-spacing: 2px;
-        text-transform: uppercase;
-      }
-
-      .nav-links {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-      }
-
-      .nav-link {
-        padding: 8px 16px;
-        color: var(--gray-600);
-        text-decoration: none;
-        font-size: 14px;
-        font-weight: 500;
-        border-radius: 8px;
-        transition: all 0.2s;
-      }
-
-      .nav-link:hover {
-        background: var(--gray-100);
-        color: var(--gray-900);
-      }
-
-      .nav-link.primary {
-        background: var(--primary);
-        color: white;
-      }
-
-      .nav-link.primary:hover {
-        background: var(--primary-dark);
-      }
-
-      /* 用户信息区 */
-      .user-area {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-      }
-
-      .user-info {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 6px 12px;
-        background: var(--gray-100);
-        border-radius: 20px;
-        font-size: 13px;
-      }
-
-      .user-email {
-        color: var(--gray-700);
-        font-weight: 500;
-      }
-      .user-appid {
-        color: var(--success);
-        font-size: 12px;
-      }
-
-      .btn-logout {
-        padding: 6px 14px;
-        background: white;
-        border: 1px solid var(--gray-200);
-        border-radius: 20px;
-        color: var(--gray-600);
-        font-size: 13px;
-        cursor: pointer;
-        transition: all 0.2s;
-      }
-
-      .btn-logout:hover {
-        background: #fee2e2;
-        border-color: #fecaca;
-        color: #dc2626;
       }
 
       /* ===== 主内容 ===== */
@@ -592,6 +436,7 @@
           opacity: 0;
           transform: translateY(12px);
         }
+
         to {
           opacity: 1;
           transform: translateY(0);
@@ -858,41 +703,22 @@
         .hero h1 {
           font-size: 1.75rem;
         }
+
         .hero p {
           font-size: 0.95rem;
         }
+
         .footer-grid {
           grid-template-columns: 1fr 1fr;
           gap: 24px;
         }
+
         .main-form-card {
           padding: 24px;
         }
+
         .guide-section {
           padding: 28px 20px;
-        }
-
-        /* 移动端导航 */
-        .navbar {
-          padding: 0 12px;
-        }
-        .nav-links {
-          gap: 4px;
-        }
-        .nav-link {
-          padding: 8px 10px;
-          font-size: 13px;
-        }
-        .user-area {
-          gap: 6px;
-        }
-        .user-info {
-          padding: 4px 8px;
-          font-size: 12px;
-        }
-        .btn-logout {
-          padding: 4px 10px;
-          font-size: 12px;
         }
       }
 
@@ -902,17 +728,21 @@
           gap: 16px;
           text-align: center;
         }
+
         .footer-col h4 {
           font-size: 12px;
           margin-bottom: 8px;
         }
+
         .footer-col a {
           font-size: 11px;
           padding: 4px 0;
         }
+
         .footer-brand {
           display: none;
         }
+
         .hero-buttons {
           flex-wrap: wrap;
           gap: 12px 16px;
@@ -926,23 +756,21 @@
           max-width: 160px;
           justify-content: center;
         }
+
         .result-actions {
           flex-direction: column;
         }
+
         .features {
           grid-template-columns: 1fr;
         }
+
         .guide-steps {
           grid-template-columns: 1fr;
         }
+
         .container {
           padding: 32px 16px;
-        }
-        .logo-sub {
-          display: none;
-        }
-        .logo-text div:first-child {
-          font-size: 16px;
         }
 
         /* 移动端表单优化 */
@@ -950,6 +778,7 @@
           padding: 14px 12px;
           font-size: 16px;
         }
+
         .submit-btn {
           padding: 16px;
           font-size: 15px;
@@ -959,13 +788,16 @@
         #previewModal {
           padding: 12px;
         }
+
         .preview-card {
           padding: 12px;
         }
+
         .preview-frame {
           height: 70vh;
           border-width: 6px;
         }
+
         .preview-content {
           padding: 12px;
         }
@@ -975,133 +807,6 @@
           bottom: 24px;
           padding: 10px 20px;
           font-size: 13px;
-        }
-      }
-
-      /* 移动端导航样式（768px断点） */
-      .mobile-menu-btn {
-        display: none;
-      }
-
-      @media (max-width: 768px) {
-        .mobile-menu-btn {
-          display: flex;
-          flex-direction: column;
-          justify-content: center;
-          align-items: center;
-          width: 40px;
-          height: 40px;
-          background: none;
-          border: none;
-          cursor: pointer;
-          padding: 8px;
-          gap: 5px;
-          border-radius: 8px;
-        }
-
-        .mobile-menu-btn span {
-          display: block;
-          width: 22px;
-          height: 2px;
-          background: var(--gray-700);
-          border-radius: 2px;
-          transition: all 0.3s;
-        }
-
-        .mobile-menu-btn.active span:nth-child(1) {
-          transform: rotate(45deg) translate(5px, 5px);
-        }
-
-        .mobile-menu-btn.active span:nth-child(2) {
-          opacity: 0;
-        }
-
-        .mobile-menu-btn.active span:nth-child(3) {
-          transform: rotate(-45deg) translate(5px, -5px);
-        }
-
-        .mobile-menu-btn:active {
-          background: var(--gray-100);
-        }
-
-        .nav-links {
-          position: absolute;
-          top: 100%;
-          left: 0;
-          right: 0;
-          background: white;
-          flex-direction: column;
-          padding: 16px;
-          gap: 8px;
-          border-bottom: 1px solid var(--gray-200);
-          box-shadow: var(--shadow-lg);
-          display: none;
-          z-index: 99;
-        }
-
-        .nav-links.active {
-          display: flex;
-        }
-
-        .nav-links a,
-        .nav-links .nav-link {
-          width: 100%;
-          text-align: center;
-          padding: 12px 16px;
-        }
-
-        #navGuest,
-        #navUser {
-          width: 100%;
-          flex-direction: column;
-        }
-
-        .user-info {
-          justify-content: center;
-          margin-bottom: 8px;
-        }
-
-        .btn-logout {
-          width: 100%;
-        }
-
-        .navbar-inner {
-          position: relative;
-        }
-
-        /* 底部导航 */
-        .bottom-nav {
-          display: flex !important;
-          position: fixed;
-          bottom: 0;
-          left: 0;
-          right: 0;
-          height: 60px;
-          background: white;
-          border-top: 1px solid var(--gray-200);
-          z-index: 100;
-          box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
-        }
-
-        .bottom-nav a {
-          flex: 1;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          gap: 2px;
-          padding: 6px;
-          color: var(--gray-500);
-          font-size: 11px;
-          text-decoration: none;
-        }
-
-        .bottom-nav a .material-icons {
-          font-size: 22px;
-        }
-
-        .bottom-nav a.active {
-          color: var(--primary);
         }
 
         /* 内容区底部留白 */
@@ -1122,12 +827,11 @@
         .feature-card:hover {
           transform: none;
         }
+
         .btn:hover {
           transform: none;
         }
-        .nav-link:active {
-          background: var(--gray-100);
-        }
+
         .feature-card:active {
           transform: scale(0.98);
         }
@@ -1135,151 +839,16 @@
 
       /* 安全区域适配 (iPhone X等) */
       @supports (padding-bottom: env(safe-area-inset-bottom)) {
-        .navbar {
-          padding-left: env(safe-area-inset-left);
-          padding-right: env(safe-area-inset-right);
-        }
         footer {
           padding-bottom: calc(24px + env(safe-area-inset-bottom));
         }
       }
-
-      /* 修改配置弹窗样式 */
-      .modal {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: rgba(0, 0, 0, 0.5);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 1000;
-        padding: 20px;
-      }
-
-      .modal-content {
-        background: white;
-        border-radius: 16px;
-        width: 100%;
-        max-width: 420px;
-        box-shadow: var(--shadow-xl);
-      }
-
-      .modal-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 20px 24px;
-        border-bottom: 1px solid var(--gray-200);
-      }
-
-      .modal-header h3 {
-        font-size: 18px;
-        font-weight: 600;
-        color: var(--gray-900);
-      }
-
-      .modal-close {
-        width: 32px;
-        height: 32px;
-        border: none;
-        background: var(--gray-100);
-        border-radius: 8px;
-        font-size: 20px;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: var(--gray-500);
-      }
-
-      .modal-close:hover {
-        background: var(--gray-200);
-        color: var(--gray-700);
-      }
-
-      .modal-body {
-        padding: 24px;
-      }
-
-      .modal-footer {
-        display: flex;
-        gap: 12px;
-        padding: 16px 24px 24px;
-        justify-content: flex-end;
-      }
-
-      .modal-footer .btn {
-        min-width: 80px;
-        justify-content: center;
-      }
-
-      .error-text {
-        color: #dc2626;
-        font-size: 13px;
-        margin-top: 12px;
-        padding: 10px 12px;
-        background: #fef2f2;
-        border-radius: 8px;
-      }
     </style>
   </head>
+
   <body>
-    <!-- 导航栏 -->
-    <nav class="navbar">
-      <div class="navbar-inner">
-        <a href="/" class="logo">
-          <div class="logo-icon">YLR</div>
-          <div>
-            <div>公众号智作</div>
-            <div class="logo-sub">AI Content Studio</div>
-          </div>
-        </a>
-        <div class="nav-links" id="navLinks">
-          <!-- 未登录显示 -->
-          <div id="navGuest">
-            <a href="/login" class="nav-link">登录</a>
-            <a href="/register" class="nav-link primary">注册</a>
-          </div>
-
-          <!-- 已登录显示 -->
-          <div id="navUser" class="user-area" style="display: none">
-            <a href="/workspace" class="nav-link">草稿箱</a>
-            <a href="/apikey" class="nav-link">密钥管理</a>
-            <div
-              class="user-info"
-              id="userInfoBtn"
-              onclick="openConfigModal()"
-              style="cursor: pointer"
-              title="点击修改配置"
-            >
-              <span class="user-email" id="navUserEmail"></span>
-              <span class="user-appid" id="navUserAppid"></span>
-              <span
-                class="material-icons"
-                style="font-size: 16px; color: var(--primary)"
-                >edit</span
-              >
-            </div>
-            <button class="btn-logout" onclick="logout()">退出</button>
-          </div>
-        </div>
-
-        <!-- 移动端汉堡菜单按钮 -->
-        <button
-          class="mobile-menu-btn"
-          id="mobileMenuBtn"
-          onclick="toggleMobileMenu()"
-          aria-label="菜单"
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
-    </nav>
+    <!-- 导航栏组件 -->
+    {% include "components/navbar-component.html" %}
 
     <main>
       <div class="container">
@@ -1451,57 +1020,6 @@
       </div>
     </main>
 
-    <!-- 修改配置弹窗 -->
-    <div id="configModal" class="modal" style="display: none">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h3>修改微信配置</h3>
-          <button class="modal-close" onclick="closeConfigModal()">
-            &times;
-          </button>
-        </div>
-        <div class="modal-body">
-          <div class="form-group">
-            <label class="form-label">
-              <span class="material-icons">article</span>
-              微信公众号 AppID
-            </label>
-            <input
-              type="text"
-              id="modalAppid"
-              class="form-input"
-              placeholder="wx开头的16位ID"
-            />
-          </div>
-          <div class="form-group">
-            <label class="form-label">
-              <span class="material-icons">lock</span>
-              AppSecret
-            </label>
-            <input
-              type="password"
-              id="modalAppSecret"
-              class="form-input"
-              placeholder="请输入 AppSecret"
-            />
-          </div>
-          <p id="configModalError" class="error-text" style="display: none"></p>
-        </div>
-        <div class="modal-footer">
-          <button class="btn btn-outline" onclick="closeConfigModal()">
-            取消
-          </button>
-          <button
-            class="btn btn-primary"
-            id="configSaveBtn"
-            onclick="saveConfig()"
-          >
-            保存
-          </button>
-        </div>
-      </div>
-    </div>
-
     <!-- 移动端底部导航 -->
     <nav class="bottom-nav" id="indexBottomNav">
       <a href="/" class="nav-link active">
@@ -1531,61 +1049,10 @@
     <script>
       let currentHtml = "";
       let isSubmitting = false;
-      let currentUser = null;
 
-      // 检查登录状态
-      async function checkLoginStatus() {
-        const savedUser = localStorage.getItem("user");
-        const isLoggedIn = localStorage.getItem("isLoggedIn");
-
-        if (savedUser && isLoggedIn === "true") {
-          try {
-            currentUser = JSON.parse(savedUser);
-            showUserInfo(currentUser);
-            autoFillForm(currentUser);
-            return;
-          } catch (e) {}
-        }
-
-        if (isLoggedIn === "true") {
-          try {
-            // 优先使用本地token验证
-            const savedToken = localStorage.getItem("token");
-            const savedUser = localStorage.getItem("user");
-            if (savedToken && savedUser) {
-              const res = await fetch("/auth/check-session", {
-                headers: { Authorization: "Bearer " + savedToken },
-              });
-              const data = await res.json();
-              if (data.success && data.logged_in) {
-                currentUser = data.user;
-                localStorage.setItem("user", JSON.stringify(data.user));
-                showUserInfo(data.user);
-                autoFillForm(data.user);
-              }
-            }
-          } catch (e) {}
-        } else {
-          // 未登录用户显示功能卡片和快速开始指南
-          document.getElementById("featuresSection").style.display = "grid";
-          document.getElementById("guideSection").style.display = "block";
-        }
-      }
-
-      function showUserInfo(user) {
-        document.getElementById("navGuest").style.display = "none";
-        document.getElementById("navUser").style.display = "flex";
-        document.getElementById("navUserEmail").textContent = user.email;
-        // 已登录用户隐藏功能卡片和快速开始指南
-        document.getElementById("featuresSection").style.display = "none";
-        document.getElementById("guideSection").style.display = "none";
-        if (user.wechat_appid) {
-          document.getElementById("navUserAppid").textContent =
-            " | " + user.wechat_appid;
-        }
-      }
-
+      // 自动填充表单（根据用户信息）
       function autoFillForm(user) {
+        if (!user) return;
         if (user.wechat_appid) {
           document.getElementById("appid").value = user.wechat_appid;
           document.getElementById("appid").readOnly = true;
@@ -1597,23 +1064,40 @@
         }
       }
 
-      async function logout() {
-        try {
-          const token = localStorage.getItem("token");
-          await fetch("/auth/logout", {
-            method: "POST",
-            headers: token ? { Authorization: "Bearer " + token } : {},
-          });
-        } catch (e) {}
-        localStorage.removeItem("user");
-        localStorage.removeItem("token");
-        localStorage.removeItem("isLoggedIn");
-        currentUser = null;
-        location.reload();
-      }
+      // 监听导航组件发出的用户信息更新事件
+      window.addEventListener("userInfoUpdated", function (e) {
+        const user = e.detail;
+        autoFillForm(user);
+        // 根据登录状态显示/隐藏功能卡片与指南
+        if (user) {
+          document.getElementById("featuresSection").style.display = "none";
+          document.getElementById("guideSection").style.display = "none";
+        } else {
+          document.getElementById("featuresSection").style.display = "grid";
+          document.getElementById("guideSection").style.display = "block";
+        }
+      });
 
-      // 页面加载时检查登录
-      checkLoginStatus();
+      // 页面初始化：根据本地存储设置表单和区域显示
+      (function initHomePage() {
+        const savedUser = localStorage.getItem("user");
+        const isLoggedIn = localStorage.getItem("isLoggedIn");
+        let user = null;
+        if (savedUser && isLoggedIn === "true") {
+          try {
+            user = JSON.parse(savedUser);
+          } catch (e) {}
+        }
+
+        if (user) {
+          autoFillForm(user);
+          document.getElementById("featuresSection").style.display = "none";
+          document.getElementById("guideSection").style.display = "none";
+        } else {
+          document.getElementById("featuresSection").style.display = "grid";
+          document.getElementById("guideSection").style.display = "block";
+        }
+      })();
 
       // 表单提交
       document
@@ -1658,9 +1142,9 @@
             if (data.success) {
               currentHtml = data.html || "";
               document.getElementById("resultInfo").innerHTML = `
-            <strong>标题：</strong>${escapeHtml(data.title || "未命名")}<br>
-            <strong>草稿ID：</strong>${escapeHtml(data.draft_media_id || "创建成功")}
-          `;
+                <strong>标题：</strong>${escapeHtml(data.title || "未命名")}<br>
+                <strong>草稿ID：</strong>${escapeHtml(data.draft_media_id || "创建成功")}
+              `;
               document.getElementById("result").style.display = "block";
               document
                 .getElementById("result")
@@ -1717,155 +1201,12 @@
         });
       };
 
-      // 点击背景关闭弹窗
+      // 点击背景关闭预览弹窗
       document
         .getElementById("previewModal")
         ?.addEventListener("click", (e) => {
           if (e.target === e.currentTarget) closePreview();
         });
-
-      // 移动端菜单切换
-      function toggleMobileMenu() {
-        const menu = document.getElementById("navLinks");
-        const btn = document.getElementById("mobileMenuBtn");
-        menu.classList.toggle("active");
-        btn.classList.toggle("active");
-      }
-
-      // 点击菜单项后关闭菜单
-      document.querySelectorAll(".nav-link").forEach((link) => {
-        link.addEventListener("click", () => {
-          const menu = document.getElementById("navLinks");
-          const btn = document.getElementById("mobileMenuBtn");
-          menu.classList.remove("active");
-          btn.classList.remove("active");
-        });
-      });
-
-      // 点击导航栏外部关闭菜单
-      document.addEventListener("click", (e) => {
-        const menu = document.getElementById("navLinks");
-        const btn = document.getElementById("mobileMenuBtn");
-        if (!e.target.closest(".navbar") && menu.classList.contains("active")) {
-          menu.classList.remove("active");
-          btn.classList.remove("active");
-        }
-      });
-
-      // ===== 修改配置弹窗 =====
-      window.openConfigModal = function () {
-        const modal = document.getElementById("configModal");
-        const appidInput = document.getElementById("modalAppid");
-        const appSecretInput = document.getElementById("modalAppSecret");
-        const errorEl = document.getElementById("configModalError");
-
-        // 清空错误信息
-        errorEl.style.display = "none";
-
-        // 填充当前值
-        const currentUser = JSON.parse(localStorage.getItem("user") || "{}");
-        appidInput.value = currentUser.wechat_appid || "";
-        appSecretInput.value = currentUser.app_secret || "";
-
-        modal.style.display = "flex";
-        document.body.style.overflow = "hidden";
-      };
-
-      window.closeConfigModal = function () {
-        document.getElementById("configModal").style.display = "none";
-        document.body.style.overflow = "";
-      };
-
-      window.saveConfig = async function () {
-        const appidInput = document.getElementById("modalAppid");
-        const appSecretInput = document.getElementById("modalAppSecret");
-        const errorEl = document.getElementById("configModalError");
-        const saveBtn = document.getElementById("configSaveBtn");
-
-        const appid = appidInput.value.trim();
-        const app_secret = appSecretInput.value.trim();
-
-        // 简单验证
-        if (!appid && !app_secret) {
-          errorEl.textContent = "请至少填写 AppID 或 AppSecret";
-          errorEl.style.display = "block";
-          return;
-        }
-
-        if (appid && !/^wx[a-f0-9]{16}$/.test(appid)) {
-          errorEl.textContent = "AppID 格式错误，应为 wx 开头 16 位字符";
-          errorEl.style.display = "block";
-          return;
-        }
-
-        saveBtn.disabled = true;
-        saveBtn.innerHTML = '<span class="loading-spinner"></span>保存中...';
-
-        try {
-          const res = await fetch("/auth/update", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              wechat_appid: appid,
-              app_secret: app_secret,
-            }),
-          });
-
-          const data = await res.json();
-
-          if (data.success) {
-            // 更新本地存储
-            localStorage.setItem("user", JSON.stringify(data.user));
-
-            // 保存微信凭证到 localStorage
-            if (data.user.wechat_appid) {
-              localStorage.setItem("wechat_appid", data.user.wechat_appid);
-            }
-            if (data.user.app_secret) {
-              localStorage.setItem("wechat_appsecret", data.user.app_secret);
-            }
-
-            // 更新表单值
-            document.getElementById("appid").value =
-              data.user.wechat_appid || "";
-            document.getElementById("app_secret").value =
-              data.user.app_secret || "";
-
-            if (data.user.wechat_appid && data.user.app_secret) {
-              document.getElementById("appid").readOnly = true;
-              document.getElementById("app_secret").readOnly = true;
-              document.getElementById("savedTip").style.display = "flex";
-            }
-
-            // 更新导航栏显示
-            document.getElementById("navUserAppid").textContent =
-              data.user.wechat_appid || "";
-
-            closeConfigModal();
-
-            // 显示成功提示
-            const toast = document.createElement("div");
-            toast.className = "toast";
-            toast.textContent = "✓ 配置已保存";
-            document.body.appendChild(toast);
-            setTimeout(() => toast.remove(), 2000);
-          } else {
-            errorEl.textContent = data.error || "保存失败";
-            errorEl.style.display = "block";
-          }
-        } catch (err) {
-          errorEl.textContent = "网络错误，请重试";
-          errorEl.style.display = "block";
-        } finally {
-          saveBtn.disabled = false;
-          saveBtn.innerHTML = "保存";
-        }
-      };
-
-      // 点击背景关闭弹窗
-      document.getElementById("configModal")?.addEventListener("click", (e) => {
-        if (e.target === e.currentTarget) closeConfigModal();
-      });
     </script>
   </body>
 </html>

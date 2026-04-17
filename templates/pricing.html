@@ -1,8 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
   <head>
-    <script src="https://pl29023283.profitablecpmratenetwork.com/d9/39/7a/d9397a7219b8f3b61a8e6cc0959e31ca.js"></script>
-
     <meta charset="UTF-8" />
     <meta
       name="viewport"
@@ -18,6 +16,7 @@
       rel="stylesheet"
     />
     <style>
+      /* 页面专属样式（已移除导航相关） */
       :root {
         --primary: #2563eb;
         --primary-dark: #1d4ed8;
@@ -63,66 +62,6 @@
         display: none;
       }
 
-      /* 导航栏 */
-      .navbar {
-        background: white;
-        border-bottom: 1px solid var(--gray-200);
-        padding: 0 24px;
-      }
-      .navbar-inner {
-        max-width: 1200px;
-        margin: 0 auto;
-        height: 64px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-      }
-      .logo {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        font-size: 20px;
-        font-weight: 700;
-        color: var(--gray-900);
-        text-decoration: none;
-      }
-      .logo-icon {
-        width: 42px;
-        height: 42px;
-        background: linear-gradient(135deg, #1a1a2e, #16213e);
-        border-radius: 10px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: white;
-        font-size: 18px;
-        font-weight: 700;
-      }
-      .nav-links {
-        display: flex;
-        gap: 16px;
-      }
-      .nav-link {
-        padding: 8px 16px;
-        color: var(--gray-600);
-        text-decoration: none;
-        font-size: 14px;
-        font-weight: 500;
-        border-radius: 8px;
-        transition: all 0.2s;
-      }
-      .nav-link:hover {
-        background: var(--gray-100);
-        color: var(--gray-900);
-      }
-      .nav-link.primary {
-        background: var(--primary);
-        color: white;
-      }
-      .nav-link.primary:hover {
-        background: var(--primary-dark);
-      }
-
       /* 主内容 */
       .container {
         max-width: 1200px;
@@ -135,12 +74,14 @@
         text-align: center;
         margin-bottom: 48px;
       }
+
       .header h1 {
         font-size: 36px;
         font-weight: 700;
         color: var(--gray-900);
         margin-bottom: 16px;
       }
+
       .header p {
         font-size: 18px;
         color: var(--gray-500);
@@ -161,25 +102,31 @@
         justify-content: space-between;
         align-items: center;
       }
+
       .membership-info h3 {
         font-size: 24px;
         margin-bottom: 8px;
       }
+
       .membership-info p {
         opacity: 0.9;
         font-size: 14px;
       }
+
       .membership-stats {
         display: flex;
         gap: 32px;
       }
+
       .stat-item {
         text-align: center;
       }
+
       .stat-value {
         font-size: 32px;
         font-weight: 700;
       }
+
       .stat-label {
         font-size: 12px;
         opacity: 0.8;
@@ -213,14 +160,17 @@
         position: relative;
         overflow: hidden;
       }
+
       .pricing-card:hover {
         transform: translateY(-4px);
         box-shadow: var(--shadow-lg);
         border-color: var(--primary-light);
       }
+
       .pricing-card.popular {
         border-color: var(--primary);
       }
+
       .pricing-card.popular::before {
         content: "推荐";
         position: absolute;
@@ -260,11 +210,13 @@
       .card-price {
         margin-bottom: 24px;
       }
+
       .price-value {
         font-size: 40px;
         font-weight: 700;
         color: var(--gray-900);
       }
+
       .price-unit {
         font-size: 14px;
         color: var(--gray-500);
@@ -274,6 +226,7 @@
         list-style: none;
         margin-bottom: 24px;
       }
+
       .card-features li {
         display: flex;
         align-items: center;
@@ -282,6 +235,7 @@
         font-size: 14px;
         color: var(--gray-600);
       }
+
       .card-features li .material-icons {
         font-size: 18px;
         color: var(--success);
@@ -300,21 +254,25 @@
         justify-content: center;
         gap: 8px;
       }
+
       .btn-primary {
         background: var(--primary);
         color: white;
         border: none;
       }
+
       .btn-primary:hover {
         background: var(--primary-dark);
         transform: translateY(-2px);
         box-shadow: var(--shadow-lg);
       }
+
       .btn-outline {
         background: white;
         color: var(--primary);
         border: 2px solid var(--primary);
       }
+
       .btn-outline:hover {
         background: #eff6ff;
       }
@@ -328,6 +286,7 @@
         max-width: 500px;
         margin: 0 auto;
       }
+
       .card-activate h2 {
         font-size: 24px;
         font-weight: 700;
@@ -335,11 +294,13 @@
         margin-bottom: 24px;
         color: var(--gray-900);
       }
+
       .card-input-group {
         display: flex;
         gap: 12px;
         margin-bottom: 16px;
       }
+
       .card-input {
         flex: 1;
         padding: 16px;
@@ -351,10 +312,12 @@
         text-transform: uppercase;
         transition: all 0.2s;
       }
+
       .card-input:focus {
         outline: none;
         border-color: var(--primary);
       }
+
       .activate-btn {
         padding: 16px 32px;
         background: var(--primary);
@@ -366,9 +329,11 @@
         cursor: pointer;
         transition: all 0.2s;
       }
+
       .activate-btn:hover {
         background: var(--primary-dark);
       }
+
       .card-hint {
         text-align: center;
         font-size: 13px;
@@ -382,11 +347,13 @@
         margin-bottom: 20px;
         display: none;
       }
+
       .alert.error {
         background: #fef2f2;
         color: #dc2626;
         border: 1px solid #fecaca;
       }
+
       .alert.success {
         background: #ecfdf5;
         color: #059669;
@@ -407,11 +374,13 @@
         z-index: 1000;
         animation: slideUp 0.3s ease;
       }
+
       @keyframes slideUp {
         from {
           opacity: 0;
           transform: translateX(-50%) translateY(20px);
         }
+
         to {
           opacity: 1;
           transform: translateX(-50%) translateY(0);
@@ -424,14 +393,10 @@
           padding: 16px 12px 80px;
         }
 
-        /* 导航栏改成底部固定一行 */
-        .navbar {
-          display: none;
-        }
-
         .header h1 {
           font-size: 24px;
         }
+
         .header p {
           font-size: 14px;
         }
@@ -442,11 +407,13 @@
           gap: 16px;
           padding: 20px;
         }
+
         .membership-stats {
           flex-wrap: wrap;
           justify-content: center;
           gap: 16px;
         }
+
         .stat-value {
           font-size: 24px;
         }
@@ -460,27 +427,34 @@
         .pricing-card {
           padding: 14px;
         }
+
         .card-badge {
           font-size: 10px;
           padding: 2px 8px;
         }
+
         .card-name {
           font-size: 14px;
         }
+
         .card-desc {
           font-size: 11px;
           margin-bottom: 10px;
         }
+
         .price-value {
           font-size: 22px;
         }
+
         .price-unit {
           font-size: 11px;
         }
+
         .card-features li {
           font-size: 11px;
           padding: 4px 0;
         }
+
         .card-btn {
           padding: 10px;
           font-size: 12px;
@@ -489,19 +463,17 @@
         .card-activate {
           padding: 20px;
         }
+
         .card-input-group {
           flex-direction: column;
         }
+
         .card-input {
           font-size: 14px;
         }
+
         .activate-btn {
           width: 100%;
-        }
-
-        /* 隐藏顶部导航 */
-        .navbar {
-          display: none;
         }
 
         /* 底部导航 */
@@ -561,21 +533,10 @@
       }
     </style>
   </head>
+
   <body>
-    <!-- 导航栏 -->
-    <nav class="navbar">
-      <div class="navbar-inner">
-        <a href="/" class="logo">
-          <div class="logo-icon">YLR</div>
-          <div>公众号智作</div>
-        </a>
-        <div class="nav-links">
-          <a href="/" class="nav-link">首页</a>
-          <a href="/workspace" class="nav-link">草稿箱</a>
-          <a href="/pricing" class="nav-link primary">充值</a>
-        </div>
-      </div>
-    </nav>
+    <!-- 导航栏组件 -->
+    {% include "components/navbar-component.html" %}
 
     <!-- 主内容 -->
     <div class="container">
@@ -639,6 +600,22 @@
         <p class="card-hint">输入充值卡密码即可激活会员权限</p>
       </div>
     </div>
+
+    <!-- 移动端底部导航 -->
+    <nav class="bottom-nav">
+      <a href="/" class="nav-link">
+        <span class="material-icons">home</span>
+        首页
+      </a>
+      <a href="/workspace" class="nav-link">
+        <span class="material-icons">dashboard</span>
+        草稿箱
+      </a>
+      <a href="/pricing" class="nav-link active">
+        <span class="material-icons">credit_card</span>
+        充值
+      </a>
+    </nav>
 
     <script>
       // 检查登录状态
@@ -829,36 +806,5 @@
       // 页面加载
       checkLogin();
     </script>
-
-    <!-- 移动端底部导航 -->
-    <nav class="bottom-nav">
-      <a href="/" class="nav-link">
-        <span class="material-icons">home</span>
-        首页
-      </a>
-      <a href="/workspace" class="nav-link">
-        <span class="material-icons">dashboard</span>
-        草稿箱
-      </a>
-      <a href="/pricing" class="nav-link active">
-        <span class="material-icons">credit_card</span>
-        充值
-      </a>
-    </nav>
-    <script async=“async” data-cfasync=“false”
-      src=“https://pl29023284.profitablecpmratenetwork.com/3695785c326d8fe70be41bd8f5b9ddd8/invoke.js”>
-      </script>
-      <div id=“container-3695785c326d8fe70be41bd8f5b9ddd8”></div>
-      <script>
-        atOptions = {
-          'key': 'd16b509b70927227efa4c7e281568431',
-          'format': 'iframe',
-          'height': 90,
-          'width': 728,
-          'params': {}
-        };
-      </script>
-      <script src="https://www.highperformanceformat.com/d16b509b70927227efa4c7e281568431/invoke.js"></script>
-
   </body>
 </html>
